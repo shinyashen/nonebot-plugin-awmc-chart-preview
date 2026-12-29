@@ -40,12 +40,11 @@ tap 2880 0-15
 
 
 def _config(ini: str = ""):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
-        compile_judge_timing_ini,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         JudgeTimingConfig,
+    )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
+        compile_judge_timing_ini,
     )
 
     return JudgeTimingConfig.from_bytes(compile_judge_timing_ini(ini.encode()))
@@ -53,12 +52,12 @@ def _config(ini: str = ""):
 
 def _load(pattern: str = _PATTERN, ini: str = ""):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         spawn_steps,
         parse_lxchu_score,
     )
+
     from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_chart import (
         adapt_play_score,
         play_note_objects,
@@ -193,13 +192,12 @@ def test_skipped_play_matches_automatic_lifecycle_for_every_note_family():
     played = _play([], None, math.inf, chart)
     assert len({obj.class_name for obj in chart["objects"]}) == 10
     assert played["finished"]
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
-        LxchuJudgePart,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         LxchuRenderSettings,
+    )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
+        LxchuJudgePart,
     )
 
     lifecycle = LxchuLifecycle(
@@ -245,12 +243,13 @@ def test_missed_notes_sample_within_uv_range_at_sub_step(fraction):
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/chart/play/player.test.ts``。
     """
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
-        NoteSpaceState,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         LxchuRenderSettings,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
+        NoteSpaceState,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_parts import (
         GROUND_MAIN_PART,
@@ -652,6 +651,7 @@ def test_missing_first_ex_note_can_show_second_direction():
         LxchuLifecycle,
         LxchuRenderSettings,
     )
+
     from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_effects import (
         create_play_effects,
     )

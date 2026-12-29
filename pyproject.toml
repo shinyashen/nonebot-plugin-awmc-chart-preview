@@ -163,7 +163,8 @@ ignore = [
 
 [tool.ruff.lint.isort]
 length-sort = true
-known-first-party = ["tests/*"]
+known-first-party = ["tests/*", "awmc_chu_worker", "nonebot_plugin_awmc_chart_preview"]
+known-third-party = ["nonebot_plugin_awmc_helper"]
 extra-standard-library = ["typing_extensions"]
 
 [tool.ruff.lint.pyupgrade]

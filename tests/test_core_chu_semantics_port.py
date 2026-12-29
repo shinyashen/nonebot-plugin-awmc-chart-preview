@@ -35,7 +35,6 @@ def _pack_with(entries: list[dict[str, object]], payload: bytes = b"") -> bytes:
 
 def _parse_score(*body: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -381,12 +380,13 @@ def test_note_and_air_runtime_order_and_backward_seek_match_fresh_evaluation():
     CP1 将 ground note 与 AIR 拆成两个 producer；这里分别评估后再合并观察，
     验证父对象判定后 AIR 独存、反向 seek 和全新 evaluator 三者一致。
     """
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        LxchuLifecycle,
+    )
+
     from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
         create_sort_depth_camera,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        LxchuLifecycle,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AirRuntime,

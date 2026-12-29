@@ -16,16 +16,16 @@ from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
     ChuSongData,
     ChuChartData,
 )
-
-from nonebot_plugin_awmc_chart_preview.chunithm.sdvx_chart import (
-    SdvxPreview,
-    load_sdvx_preview,
-)
 from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
     CHART_PREVIEW_DIFFICULTY_LABELS,
     we_charts_of,
     select_static_chart,
     parse_static_chart_query,
+)
+
+from nonebot_plugin_awmc_chart_preview.chunithm.sdvx_chart import (
+    SdvxPreview,
+    load_sdvx_preview,
 )
 
 CHU_STATIC_USAGE = (

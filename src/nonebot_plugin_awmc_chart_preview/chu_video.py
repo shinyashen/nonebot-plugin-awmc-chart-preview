@@ -20,13 +20,6 @@ from concurrent.futures.process import BrokenProcessPool
 
 from pebble import ProcessPool, ProcessExpired
 from nonebot import logger
-from awmc_chu_worker import (
-    RenderJob,
-    RevisionJob,
-    run_job,
-    render_job,
-    revision_job,
-)
 from nonebot_plugin_awmc_helper.config import NICKNAME
 from nonebot_plugin_awmc_helper.config import plugin_config as helper_config
 from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
@@ -34,7 +27,17 @@ from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
     ChuSongData,
     ChuChartData,
 )
+from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+    parse_static_chart_query,
+)
 
+from awmc_chu_worker import (
+    RenderJob,
+    RevisionJob,
+    run_job,
+    render_job,
+    revision_job,
+)
 from nonebot_plugin_awmc_chart_preview.config import plugin_config
 from nonebot_plugin_awmc_chart_preview.chunithm.render import (
     ChartVideoResult,
@@ -43,9 +46,6 @@ from nonebot_plugin_awmc_chart_preview.chunithm.render import (
 )
 from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
     ChartVideoResourceError,
-)
-from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-    parse_static_chart_query,
 )
 from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_identity import (
     AUTOPLAY_PLAYER_NAME,
@@ -115,9 +115,9 @@ def _renderer_revision() -> str:
     """新渲染器源码内容指纹；开发期改一帧逻辑即自动失效旧视频。"""
     digest = hashlib.sha256()
     digest.update(Path(__file__).read_bytes())
-    import awmc_chu_worker
-
     from nonebot_plugin_awmc_helper.core.games.chunithm import chart_preview
+
+    import awmc_chu_worker
 
     for directory in (
         Path(__file__).parent / "chunithm",

@@ -70,7 +70,6 @@ def test_hex_byte_matches_upstream_and_rejects_invalid_pairs():
 def test_parse_chart_dispatches_lxchu_without_changing_existing_path():
     """``loadChart`` 的分派规则在 Python 入口复刻为 ``chart_format``。"""
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_chart,
         chart_format,
@@ -91,13 +90,12 @@ def test_parse_chart_dispatches_lxchu_without_changing_existing_path():
 
 def test_parse_chart_dispatches_c2s_and_uses_raw_postprocess_score():
     """C2S 分派直接返回 raw postProcess 生成的 score，不回退旧领域近似。"""
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
-        parse_c2s,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_chart,
         chart_format,
+    )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
+        parse_c2s,
     )
 
     source = _source(_C2S_LIFECYCLE_LINES)
@@ -112,12 +110,11 @@ def test_parse_chart_dispatches_c2s_and_uses_raw_postprocess_score():
 
 def test_parse_chart_normalizes_parse_error_payload_fields():
     """对应 ``handleChartRequest`` 的 ``ChartParseError`` 名称与 line 字段。"""
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
-        ChartParseError,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_chart,
+    )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
+        ChartParseError,
     )
 
     lxchu = b"&format=lxchu/1\nstray\n&chart_3=\nbpm 0 120\n"
@@ -135,15 +132,14 @@ def test_parse_chart_normalizes_parse_error_payload_fields():
 
 def test_c2s_score_binding_preserves_raw_owner_ticks_sequences_and_lines():
     """lifecycle/renderer 消费的 score 不静默丢失 raw postProcess 字段。"""
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
-        bridge,
-        parse_c2s,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuScore,
         barline_ticks,
         chart_last_tick,
+    )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
+        bridge,
+        parse_c2s,
     )
 
     parsed = parse_c2s(_source(_C2S_LIFECYCLE_LINES))
@@ -280,15 +276,15 @@ def test_c2s_lifecycle_uses_raw_ticks_and_matches_upstream_event_bake():
 
 def test_c2s_renderer_crush_samples_use_raw_sample_records():
     """renderer 的 CRUSH 插值样本直接消费 raw ``sampleJoints``。"""
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_chart,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s import (
         bridge,
     )
 
     from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         note_runtime,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_chart,
     )
 
     source = _source(
@@ -339,12 +335,13 @@ def test_c2s_type10_air_solid_fails_explicitly_in_lifecycle():
 
 def test_c2s_plain_air_on_air_ladder_fails_in_motion_build():
     """上游 ``airModelFor`` 拒绝 AIR-LADDER 上的普通 AIR 父类型。"""
-    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
-        motion_tracks,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_chart,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
+        motion_tracks,
     )
 
     score = parse_chart(

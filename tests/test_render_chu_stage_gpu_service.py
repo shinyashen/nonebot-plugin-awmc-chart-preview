@@ -1186,7 +1186,6 @@ def test_awmc_chu_worker_passes_deferred_stage_factory_and_options(
     tmp_path,
 ):
     import awmc_chu_worker
-
     from nonebot_plugin_awmc_chart_preview.chunithm.render import service
     from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         install_stage_uploader_factory,

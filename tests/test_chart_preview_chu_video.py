@@ -73,8 +73,9 @@ def _cache_files(tmp_path, name="cached.mp4"):
 
 @pytest.mark.asyncio
 async def test_bot_avatar_png_preserves_fallback_on_failure(monkeypatch):
-    from nonebot_plugin_awmc_chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.render.chu import assets
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     async def _none(_qqid):
         return None
@@ -372,7 +373,6 @@ async def test_pebble_worker_preserves_resource_status_code():
 @pytest.mark.asyncio
 async def test_render_worker_imports_core_without_nonebot(tmp_path):
     from awmc_chu_worker import RenderJob
-
     from nonebot_plugin_awmc_chart_preview import chu_video
     from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoEnvironmentError,

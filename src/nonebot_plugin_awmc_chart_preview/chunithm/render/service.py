@@ -19,7 +19,6 @@ from collections.abc import Callable
 
 import numpy as np
 from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
 from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
     LxchuScore,
     LxchuLifecycle,

@@ -269,13 +269,13 @@ def test_slide_bands_emit_three_layers_with_reference_uvs():
 
 def test_note_runtime_builds_model_packet_from_pack_metadata():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
-        read_pack,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,
@@ -341,13 +341,13 @@ tap 384 0-15
 
 def test_note_runtime_does_not_own_air_attachments():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
-        read_pack,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,
@@ -408,13 +408,13 @@ tap 384 0-15
 
 def test_note_runtime_defaults_to_lifecycle_ground_observations():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
-        read_pack,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         GROUND_MAIN_PART,
@@ -477,12 +477,12 @@ tap 384 0-15
 def test_mine_recorded_motion_uses_offline_track():
     """MINE 130–145 的 recorded clock 必须由 lifecycle motion track 提供。"""
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
     )
+
     from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_tracks import (
         MINE_PART,
         MotionTrackSet,
@@ -515,6 +515,10 @@ mine 384 0-3
 
 def test_note_runtime_skips_sla_and_nonclosing_slide_joints():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_lxchu,
+        parse_lxchu_score,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         LxchuAirModelEvent,
     )
@@ -522,10 +526,6 @@ def test_note_runtime_skips_sla_and_nonclosing_slide_joints():
     from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_lxchu,
-        parse_lxchu_score,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         GROUND_MAIN_PART,
@@ -630,17 +630,17 @@ slide 384 0-3 ~> 576 4-7 -> 768 8-11
 
 def test_production_hold_band_uses_body_end_region_and_carried_statics():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        LxchuLifecycle,
+        parse_lxchu,
+        parse_lxchu_score,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         region_key_at,
     )
 
     from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        LxchuLifecycle,
-        parse_lxchu,
-        parse_lxchu_score,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,

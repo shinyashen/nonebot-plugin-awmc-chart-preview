@@ -11,26 +11,25 @@ _SOURCE = "packages/chunithm-chart-engine/src/chart/sweep/effects.test.ts"
 
 
 def _config():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
-        compile_judge_timing_ini,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         JudgeTimingConfig,
+    )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
+        compile_judge_timing_ini,
     )
 
     return JudgeTimingConfig.from_bytes(compile_judge_timing_ini(b""))
 
 
 def _chart(body: list[str], mirror: bool):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.parse_chart import (  # noqa: E501
-        parse_chart,
-    )
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         LxchuRenderSettings,
     )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.parse_chart import (  # noqa: E501
+        parse_chart,
+    )
+
     from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_chart import (
         adapt_play_score,
     )

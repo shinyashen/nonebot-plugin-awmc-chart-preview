@@ -40,11 +40,11 @@ def _text_reply(text: str, user_id: int = 12345678) -> Message:
 
 @pytest.fixture
 async def chu_env(tmp_path: Path, monkeypatch):
+    from nonebot_plugin_awmc_helper.core import store
     from nonebot_plugin_awmc_helper.core.binding import binding_service
     from nonebot_plugin_awmc_helper.core.chunithm_songs import chu_song_service
     from nonebot_plugin_awmc_helper.core.games.protocol import GAME_CHUNITHM
 
-    from nonebot_plugin_awmc_helper.core import store
     from nonebot_plugin_awmc_chart_preview import (
         matchers,
         chu_video,

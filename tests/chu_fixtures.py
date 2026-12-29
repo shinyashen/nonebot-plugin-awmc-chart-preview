@@ -110,14 +110,13 @@ def make_chu_catalog() -> "dict[int, Any]":
     与 test_core_chunithm_db 的 respx 全链覆盖不同层。落雪侧 CN + otoge
     侧 JP 全量参与（含 WE 归原曲与 8090 独立行）。
     """
-    from nonebot_plugin_awmc_helper.core.games.chunithm.models import ChuSong
-
     from nonebot_plugin_awmc_helper.core.games.chunithm import (
         otoge as chu_otoge,
     )
     from nonebot_plugin_awmc_helper.core.games.chunithm import (
         fusion,
     )
+    from nonebot_plugin_awmc_helper.core.games.chunithm.models import ChuSong
 
     songs = [ChuSong.model_validate(s) for s in make_chu_lxns_songs()["songs"]]
     otoge_data = chu_otoge.parse_music_ex(

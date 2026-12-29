@@ -125,7 +125,6 @@ def _band_entry(name: str, layer: int) -> dict[str, object]:
 
 def _parse(chart: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -209,12 +208,13 @@ tap 384 0-3
 
 
 def test_plain_air_uses_live_part_cutoff_visibility():
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
-        read_pack,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuPlayTimeline,
         create_play_states,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         PLAIN_AIR_PART,
@@ -430,14 +430,14 @@ def test_render_rejects_pink_air_slide_before_effect_setup(tmp_path, monkeypatch
     from types import SimpleNamespace
 
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_lxchu,
+        parse_lxchu_score,
+    )
 
     from nonebot_plugin_awmc_chart_preview.chunithm.render import service
     from nonebot_plugin_awmc_chart_preview.chunithm.render.errors import (
         ChartVideoUnsupportedError,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_lxchu,
-        parse_lxchu_score,
     )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         unsupported_air_semantics,

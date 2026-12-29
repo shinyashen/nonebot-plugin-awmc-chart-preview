@@ -465,15 +465,15 @@ def test_release_curve_uses_sixty_four_point_webaudio_interpolation():
 
 def test_single_frame_sfx_sample_is_skipped_like_browser_player():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
-        SfxLibrary,
-        autoplay_sfx,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
+        SfxLibrary,
+        autoplay_sfx,
     )
 
     text = "\n".join(
@@ -728,15 +728,15 @@ def test_sfx_51_sample_gain_reaches_autoplay_event():
     from types import SimpleNamespace
 
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-
-    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
-        SfxLibrary,
-        autoplay_sfx,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
+        SfxLibrary,
+        autoplay_sfx,
     )
 
     values = np.asarray(

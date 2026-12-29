@@ -630,7 +630,6 @@ class ChartResourceStore:
             from nonebot_plugin_awmc_helper.core.games.chunithm.enums import (
                 ChuDifficulty,
             )
-
             from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
                 LxchuLifecycle,
                 JudgeTimingConfig,

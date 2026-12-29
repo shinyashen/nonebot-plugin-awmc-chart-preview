@@ -163,13 +163,13 @@ def _layer(adapted):
 
 
 def test_c2s_score_adapter_preserves_raw_rows_and_bake_columns():
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_chart,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
         LxchuLifecycle,
     )
 
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_chart,
-    )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
         adapt_note_chart,
     )
@@ -212,13 +212,13 @@ def test_c2s_score_adapter_preserves_raw_rows_and_bake_columns():
 
 
 def test_lxchu_score_adapter_synthesizes_same_record_layout():
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_chart,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
         LxchuLifecycle,
     )
 
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_chart,
-    )
     from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
         adapt_note_chart,
     )
