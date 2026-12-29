@@ -49,13 +49,13 @@ def _mesh_meta() -> dict[str, object]:
 
 
 def test_field_pack_decodes_wall_meshes_shaders_statics_and_camera():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_pack import (
         read_field_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_primitives import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_primitives import (
         wall_z,
     )
 

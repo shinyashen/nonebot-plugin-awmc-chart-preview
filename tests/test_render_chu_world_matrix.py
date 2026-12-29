@@ -15,7 +15,7 @@ def _bits(value: float) -> int:
 
 
 def test_world_multiply_identity_and_rounding_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.world_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.world_matrix import (
         multiply_affine,
     )
 
@@ -65,7 +65,7 @@ def test_world_multiply_identity_and_rounding_order():
 
 
 def test_world_affine_and_multiply_validate_exact_operands():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.world_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.world_matrix import (
         WorldMatrixError,
         affine,
         multiply_affine,
@@ -87,7 +87,7 @@ def test_world_affine_and_multiply_validate_exact_operands():
 
 
 def test_world_translation_column_and_order_dependence():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.world_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.world_matrix import (
         multiply_affine,
     )
 
@@ -111,7 +111,7 @@ def test_world_translation_column_and_order_dependence():
 
 
 def test_world_compose_matrix_uses_mesh_on_right():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.world_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.world_matrix import (
         multiply_affine,
         compose_world_matrix,
     )

@@ -6,7 +6,7 @@ import pytest
 
 
 def _state(view_offset: float = 0.0):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         NoteSpaceState,
     )
 
@@ -19,7 +19,7 @@ def _state(view_offset: float = 0.0):
 
 
 def test_space_lane_position_matches_reference_sequence():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         lane_position,
     )
 
@@ -33,7 +33,7 @@ def test_space_lane_position_matches_reference_sequence():
 
 
 def test_space_depth_at_origin_symmetry_and_display_flag():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
         depth_at,
     )
@@ -60,7 +60,7 @@ def test_space_depth_at_origin_symmetry_and_display_flag():
 
 
 def test_space_speed_at_reads_covering_nonzero_rows_and_scanned_parity():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollRow,
         ScrollTable,
         speed_at,
@@ -92,7 +92,7 @@ def test_space_speed_at_reads_covering_nonzero_rows_and_scanned_parity():
 
 @pytest.mark.parametrize("shift", [1, 2])
 def test_space_hit_depth_stabilizes_early_anchor(shift):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
         depth_at,
         bind_hit_depth,

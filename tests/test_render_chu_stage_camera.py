@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage/play camera 与 Field camera sample 求值测试。"""
 
 from __future__ import annotations
@@ -12,7 +11,7 @@ import pytest
 
 
 def _float_word(value: float) -> int:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_math import (
         float_to_bits,
     )
 
@@ -20,7 +19,7 @@ def _float_word(value: float) -> int:
 
 
 def _env():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_math import (
         FloatEnv,
     )
 
@@ -42,7 +41,7 @@ def _settings() -> tuple[int, ...]:
 
 
 def _states():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraState,
     )
 
@@ -57,7 +56,7 @@ def _states():
 
 
 def _snapshot():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraTable,
         PlayCameraSnapshot,
     )
@@ -100,7 +99,7 @@ def _snapshot():
 
 
 def _input(**overrides):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraInput,
         PlayCameraResource,
     )
@@ -168,7 +167,7 @@ def _camera_sample(settings: tuple[int, ...], states) -> bytes:
 
 
 def test_evaluate_play_camera_returns_single_precision_matrices():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         evaluate_play_camera,
     )
 
@@ -184,12 +183,12 @@ def test_evaluate_play_camera_returns_single_precision_matrices():
 
 
 def test_evaluate_play_camera_matches_packed_720p_reference():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_camera import (
         FIELD_CAMERA_A,
         FIELD_CAMERA_B,
         FIELD_VIEW_PROJECTION,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         evaluate_play_camera,
     )
 
@@ -208,10 +207,10 @@ def test_evaluate_play_camera_matches_packed_720p_reference():
 
 
 def test_evaluate_play_camera_composes_projection_times_view():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_math import (
         multiply_matrix,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         evaluate_play_camera,
     )
 
@@ -223,10 +222,10 @@ def test_evaluate_play_camera_composes_projection_times_view():
 
 
 def test_evaluate_play_camera_world_offset_and_detached_setting():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_math import (
         float_to_bits,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraResource,
         evaluate_play_camera,
     )
@@ -248,7 +247,7 @@ def test_evaluate_play_camera_world_offset_and_detached_setting():
 
 
 def test_evaluate_play_camera_selects_state_by_id():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         evaluate_play_camera,
     )
 
@@ -257,10 +256,10 @@ def test_evaluate_play_camera_selects_state_by_id():
 
 
 def test_evaluate_play_camera_roll_changes_view_not_reported_up():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_math import (
         look_at,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraResource,
         evaluate_play_camera,
     )
@@ -284,7 +283,7 @@ def test_evaluate_play_camera_roll_changes_view_not_reported_up():
 
 
 def test_evaluate_play_camera_scales_projection_with_aspect():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         evaluate_play_camera,
     )
 
@@ -298,7 +297,7 @@ def test_evaluate_play_camera_scales_projection_with_aspect():
     [(0, 1080), (1920, -1), (1.5, 1080), (np.nan, 1080), (1920, 2**31)],
 )
 def test_evaluate_play_camera_rejects_invalid_dimensions(width, height):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraError,
         evaluate_play_camera,
     )
@@ -308,10 +307,10 @@ def test_evaluate_play_camera_rejects_invalid_dimensions(width, height):
 
 
 def test_evaluate_play_camera_rejects_unsupported_settings_and_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_math import (
         FloatEnv,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         PlayCameraError,
         PlayCameraResource,
         evaluate_play_camera,
@@ -349,7 +348,7 @@ def test_evaluate_play_camera_rejects_unsupported_settings_and_state():
 
 
 def test_read_camera_sample_roundtrips_settings_and_states():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_sample import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_sample import (
         read_camera_sample,
     )
 
@@ -360,10 +359,10 @@ def test_read_camera_sample_roundtrips_settings_and_states():
 
 
 def test_field_camera_uses_pack_sample_state_and_world_generically():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_camera import (
         read_field_camera_frame,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         evaluate_play_camera,
     )
 

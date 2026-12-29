@@ -35,6 +35,7 @@ def _pack_with(entries: list[dict[str, object]], payload: bytes = b"") -> bytes:
 
 def _parse_score(*body: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -66,7 +67,7 @@ def test_spawn_steps_reports_never_in_grid():
 
 
 def _motion_pack():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -134,7 +135,7 @@ def test_motion_supply_binds_model_clocks_and_shared_frame():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/notes/motionSupply.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
         MotionBinding,
         motion_seed,
@@ -173,7 +174,7 @@ def test_motion_supply_absolute_seek_is_order_independent():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/notes/motionSupply.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
         create_motion_supply,
     )
@@ -204,7 +205,7 @@ def test_effect_playback_rebuilds_simulation_on_backward_seek():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/effects/schedule.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectRuntime,
     )
 
@@ -229,10 +230,10 @@ def test_effect_scene_rebuilds_packet_state_on_backward_fraction(
     """
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effect_scene,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectCreation,
         EffectInstanceSpec,
     )
@@ -318,7 +319,7 @@ def test_loop_step_for_seconds_keeps_every_exact_120hz_boundary():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/loop/audioClock.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_scene import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_scene import (
         step_for_seconds,
     )
 
@@ -335,7 +336,7 @@ def test_loop_step_for_seconds_keeps_every_exact_120hz_boundary():
 
 
 def _note_and_air_pack():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
 
@@ -380,23 +381,23 @@ def test_note_and_air_runtime_order_and_backward_seek_match_fresh_evaluation():
     CP1 将 ground note 与 AIR 拆成两个 producer；这里分别评估后再合并观察，
     验证父对象判定后 AIR 独存、反向 seek 和全新 evaluator 三者一致。
     """
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        LxchuLifecycle,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
         create_sort_depth_camera,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        LxchuLifecycle,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AirRuntime,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_camera import (
         FIELD_CAMERA_A,
         FIELD_CAMERA_B,
         FIELD_CAMERA_FPCW,
         FIELD_CAMERA_MXCSR,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,
         ObservedGroundStates,
     )

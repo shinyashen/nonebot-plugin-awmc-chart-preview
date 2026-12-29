@@ -17,7 +17,7 @@ def _record(*, time_ms=0.0, lane=0, width_index=0, timeline_key=0):
 
 
 def test_note_placement_zero_y_scale_width_and_time():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         note_placement,
     )
 
@@ -48,7 +48,7 @@ def test_note_placement_zero_y_scale_width_and_time():
 
 
 def test_note_flat_and_long_model_selection():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         TAP_MODELS,
         MINE_MODELS,
         FLICK_MODELS,
@@ -58,7 +58,7 @@ def test_note_flat_and_long_model_selection():
         HOLD_TAIL_MODELS,
         HOLD_TAIL_AIR_MODELS,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_placement import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_placement import (
         flat_model_for,
         hold_tail_model_for,
         slide_head_model_for,

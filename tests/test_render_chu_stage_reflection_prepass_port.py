@@ -4,10 +4,10 @@ from __future__ import annotations
 
 
 def _draw(label, reflection=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuDraw,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         compile_device_state,
     )
 
@@ -48,7 +48,7 @@ def _draw(label, reflection=None):
 
 
 def test_prepare_frame_executes_mirror_pass_before_returning_main_draws():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuFrame,
         StageMirrorPass,
         StageGpuRenderer,
@@ -109,7 +109,7 @@ def test_prepare_frame_executes_mirror_pass_before_returning_main_draws():
 def test_prepare_frame_captures_mirror_target_snapshots_at_pass_boundaries():
     from dataclasses import replace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuFrame,
         StageMirrorPass,
         StageGpuRenderer,

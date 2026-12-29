@@ -107,7 +107,7 @@ def golden_times(chart) -> list[float]:
 
 def render_golden_frames(chart, times: list[float]) -> list[bytes]:
     """逐时点渲染 PNG（一个谱面共用一个渲染器，帧序=时点序）。"""
-    from nonebot_plugin_awmc_helper.core.render.chart_video import _ChartRenderer
+    from nonebot_plugin_awmc_chart_preview.maimai.render import _ChartRenderer
 
     renderer = _ChartRenderer(chart)
     out: list[bytes] = []

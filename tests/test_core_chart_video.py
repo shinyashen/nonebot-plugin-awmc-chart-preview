@@ -14,7 +14,7 @@ SNAPSHOTS = Path(__file__).parent / "data" / "snapshots" / "simai"
 
 @pytest.fixture
 def cv():
-    from nonebot_plugin_awmc_helper.core.render import chart_video as mod
+    from nonebot_plugin_awmc_chart_preview.maimai import render as mod
 
     return mod
 
@@ -180,7 +180,7 @@ def test_check_ffmpeg_reports_usable_and_missing(cv, monkeypatch):
 
     # check_ffmpeg 拆到 ffmpeg_check 模块后读的是该模块全局的
     # resolve_ffmpeg，patch 必须落在定义处（包 __init__ 只是再导出）
-    from nonebot_plugin_awmc_helper.core.render.chart_video import ffmpeg_check
+    from nonebot_plugin_awmc_chart_preview.maimai.render import ffmpeg_check
 
     monkeypatch.setattr(
         ffmpeg_check, "resolve_ffmpeg", lambda _ffmpeg=None: "/usr/bin/ffmpeg"
@@ -238,7 +238,7 @@ def test_render_config_concurrent():
     """RenderConfig 不可变且各渲染独立：并发渲染不再有进程级流速/超采样串行。"""
     import dataclasses
 
-    from nonebot_plugin_awmc_helper.core.render.chart_video.render_config import (
+    from nonebot_plugin_awmc_chart_preview.maimai.render.render_config import (
         DEFAULT_CONFIG,
         RenderConfig,
     )
@@ -389,7 +389,7 @@ def test_chu_chart_assets_we_origin_and_existing_chart_text(tmp_path: Path):
     """WE 的音频/曲绘取 `we_origin`，调用方已下载的谱面文本不重复请求。"""
     import httpx
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartResourceStore,
     )
 
@@ -429,7 +429,7 @@ def test_chu_source_revision_combines_release_and_conditional_chart(
 
     import httpx
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ENGINE_MANIFEST_URL,
         ChartResourceStore,
         effect_manifest_sha256,
@@ -508,7 +508,7 @@ def test_chu_source_revision_combines_release_and_conditional_chart(
 
 
 def test_chu_render_checks_cancellation_before_any_resource_io(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.service import (
         render_chunithm_chart_video,
     )
 

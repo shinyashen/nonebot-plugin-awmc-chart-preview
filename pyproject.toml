@@ -1,0 +1,170 @@
+[project]
+name = "nonebot-plugin-awmc-chart-preview"
+version = "0.1.0"
+description = "AWMC 舞萌与中二谱面预览扩展"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "shinyashen", email = "shinyashen@qq.com" }]
+keywords = ["nonebot", "maimai", "maimaidx", "舞萌DX", "maimai-py"]
+dependencies = [
+  "nonebot-plugin-awmc-helper>=0.1.0",
+  "brotli>=1.1.0",                            # 落雪引擎资源 br 解压
+  "httpx>=0.27.0,<1.0.0",
+  "moderngl>=5.12.0,<6.0.0",                  # CPU llvmpipe + GLSL ES 300 谱面渲染
+  "nonebot-plugin-alconna>=0.60.0,<1.0.0",    # 跨平台命令解析拓展
+  "nonebot-plugin-filehost>=1.1.1,<2.0.0",   # 跨容器大媒体临时 HTTP 托管
+  "nonebot-plugin-localstore>=0.7.4,<1.0.0",  # 存储文件
+  "nonebot-plugin-uninfo>=0.10.0,<1.0.0",     # 多平台用户信息获取
+  "nonebot2>=2.4.3,<3.0.0",
+  "numpy>=1.26.0",                            # 猜歌曲绘 FFT 裁剪
+  "pebble>=5.2.3,<6.0.0",                     # 可终止 worker 的进程池与任务超时
+  "pillow>=10.0.0",                           # PIL 绘图
+]
+
+[project.urls]
+Homepage = "https://github.com/shinyashen/nonebot-plugin-awmc-chart-preview"
+Issues = "https://github.com/shinyashen/nonebot-plugin-awmc-chart-preview/issues"
+Repository = "https://github.com/shinyashen/nonebot-plugin-awmc-chart-preview.git"
+
+[dependency-groups]
+dev = [
+  "bump-my-version>=1.2.7",
+  "nonebot2[fastapi]>=2.4.2,<3.0.0",
+  "poethepoet>=0.42.1",
+  "ruff>=0.15.2,<1.0.0",
+  { include-group = "test" },
+]
+test = [
+  "nonebot-adapter-onebot>=2.4.6,<3.0.0",
+  "nonebot2[fastapi]>=2.4.2,<3.0.0",
+  "nonebug>=0.3.7,<1.0.0",
+  "poethepoet>=0.36.0",
+  "pytest-asyncio>=1.3.0,<1.4.0",
+  "pytest-cov>=7.0.0",
+  "pytest-xdist>=3.8.0,<4.0.0",
+  "respx>=0.22.0", # ext 直连层 HTTP mock
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+nonebot-plugin-awmc-helper = { path = "../nonebot-plugin-awmc-helper", editable = true }
+nonebug = { git = "https://github.com/nonebot/nonebug" }
+# PyPI 1.1.1 的 Pydantic v2 scope 校验器与当前版本不兼容；
+# 上游修复 e8d5bd823a 尚未发版，发布后删除此项并恢复 PyPI 来源。
+nonebot-plugin-filehost = { git = "https://github.com/nonebot/plugin-filehost.git", rev = "e8d5bd823a4b82acad34497e5e60012599d26ba3" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nonebot_plugin_awmc_chart_preview", "worker/awmc_chu_worker"]
+
+[tool.bumpversion]
+current_version = "0.1.0"
+commit = true
+message = "release: bump vesion from {current_version} to {new_version}"
+tag = true
+
+[[tool.bumpversion.files]]
+filename = "uv.lock"
+search = "name = \"nonebot-plugin-awmc-chart-preview\"\nversion = \"{current_version}\""
+replace = "name = \"nonebot-plugin-awmc-chart-preview\"\nversion = \"{new_version}\""
+
+[tool.coverage.report]
+exclude_lines = [
+  "raise NotImplementedError",
+  "if TYPE_CHECKING:",
+  "@overload",
+  "except ImportError:",
+]
+
+[tool.nonebot]
+plugins = ["nonebot_plugin_awmc_chart_preview"]
+
+[tool.poe.tasks]
+test = "pytest --cov=src --cov-report xml --junitxml=./junit.xml -n auto"
+bump = "bump-my-version bump"
+show-bump = "bump-my-version show-bump"
+
+[tool.pyright]
+pythonVersion = "3.10"
+pythonPlatform = "All"
+defineConstant = { PYDANTIC_V2 = true }
+exclude = [
+  "**/local",
+  "**/local/repos",
+  "**/static",
+  "**/.venv",
+  "**/data",
+  "**/cache",
+  "**/__pycache__",
+  "**/tests",
+]
+executionEnvironments = [
+  { root = "./tests", extraPaths = [
+    "./src",
+  ] },
+  { root = "./src" },
+]
+typeCheckingMode = "standard"
+disableBytesTypePromotions = true
+# sqlmodel 的 __tablename__ 双声明自相矛盾（main.py: ClassVar 注解与
+# declared_attr 方法并存，0.0.46 上游未修）：表模型子类任何覆写形态都必然
+# 触发本规则，表类已收敛 TableBase 基类（core/store.py），规则对表模型不可
+# 用、定向关闭；sqlmodel 上游修复后移除该行。
+reportIncompatibleVariableOverride = false
+
+[tool.pytest.ini_options]
+addopts = [
+  "--import-mode=prepend", # 导入模式
+  "--strict-markers",      # 严格标记模式
+  "--tb=short",            # 简短的错误回溯
+  "-ra",                   # 显示所有测试结果摘要
+  "-s",                    # 显示打印信息
+  "-v",                    # 详细输出
+]
+testpaths = ["tests"]    # 只收集本仓库测试，忽略 local/ 下的参考仓库
+pythonpath = ["src", "worker"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = [
+  "F",     # Pyflakes
+  "W",     # pycodestyle warnings
+  "E",     # pycodestyle errors
+  "I",     # isort
+  "UP",    # pyupgrade
+  "ASYNC", # flake8-async
+  "C4",    # flake8-comprehensions
+  "T10",   # flake8-debugger
+  "T20",   # flake8-print
+  "PYI",   # flake8-pyi
+  "PT",    # flake8-pytest-style
+  "Q",     # flake8-quotes
+  "TID",   # flake8-tidy-imports
+  "RUF",   # Ruff-specific rules
+]
+ignore = [
+  "E402",   # module-import-not-at-top-of-file
+  "UP037",  # quoted-annotation
+  "RUF001", # ambiguous-unicode-character-string
+  "RUF002", # ambiguous-unicode-character-docstring
+  "RUF003", # ambiguous-unicode-character-comment
+  "W191",   # indentation contains tabs
+  "TID252", # relative-import
+]
+
+[tool.ruff.lint.isort]
+length-sort = true
+known-first-party = ["tests/*"]
+extra-standard-library = ["typing_extensions"]
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = true

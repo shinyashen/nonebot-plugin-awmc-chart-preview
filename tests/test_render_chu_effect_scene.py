@@ -37,7 +37,7 @@ def _f32(value: float) -> float:
 
 
 def test_effect_scene_step_for_seconds_matches_upstream_boundaries():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_scene import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_scene import (
         step_for_seconds,
     )
 
@@ -52,18 +52,19 @@ def test_effect_scene_step_for_seconds_matches_upstream_boundaries():
 
 def test_scene_requests_and_sweep_share_upstream_chart_steps():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_scene import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_scene import (
         build_effect_scene_plan,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         build_effect_requests,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_schedule import (
         chart_steps,
     )
 
@@ -94,12 +95,13 @@ tap 384 0-3
 
 def test_effect_scene_rejects_an_unloaded_possible_resource():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_scene import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_scene import (
         EffectScene,
         build_effect_scene_plan,
     )

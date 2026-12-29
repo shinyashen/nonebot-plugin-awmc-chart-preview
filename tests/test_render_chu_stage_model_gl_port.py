@@ -18,7 +18,7 @@ def _element(semantic, kind, index, offset, size=4):
 
 
 def test_stage_shape_attribute_mapping_matches_stage_shader_locations():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model_gl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model_gl import (
         stage_shape_attributes,
     )
 
@@ -56,7 +56,7 @@ def test_stage_shape_attribute_mapping_matches_stage_shader_locations():
 
 
 def test_stage_shape_attribute_mapping_rejects_bad_types_and_missing_position():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model_gl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model_gl import (
         stage_shape_attributes,
     )
 

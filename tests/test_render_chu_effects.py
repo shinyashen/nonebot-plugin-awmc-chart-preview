@@ -55,10 +55,10 @@ def _packet_signature(packets):
 
 
 def test_effect_math_and_blend_table_contract():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_math import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_math import (
         sin_cos_angle_code,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         BLEND_ROWS,
     )
 
@@ -70,7 +70,7 @@ def test_effect_math_and_blend_table_contract():
 
 
 def test_particle_random_rotation_and_native_birth_batches():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_animation import (
         ParticleProgram,
         advance_particle,
         particle_draw_range,
@@ -147,7 +147,7 @@ def test_particle_random_rotation_and_native_birth_batches():
 
 
 def test_effect_sweep_capacity_admission_life_and_stop():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_schedule import (
         END_EVICTED,
         END_NATURAL,
         END_STOPPED,

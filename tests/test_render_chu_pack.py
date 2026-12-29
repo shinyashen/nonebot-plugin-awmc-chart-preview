@@ -52,7 +52,7 @@ def _ktx2_bytes(
 
 
 def test_read_pack_and_slice_entries():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
         pack_slice,
     )
@@ -87,7 +87,7 @@ def test_read_pack_and_slice_entries():
 
 
 def test_retain_pack_entries_copies_selected_payloads_with_alignment():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
         retain_pack_entries,
     )
@@ -177,7 +177,7 @@ def test_retain_pack_entries_copies_selected_payloads_with_alignment():
     ],
 )
 def test_read_pack_rejects_invalid_headers(data, message):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         PackFormatError,
         read_pack,
     )
@@ -187,7 +187,7 @@ def test_read_pack_rejects_invalid_headers(data, message):
 
 
 def test_parse_ktx2_returns_level_layout_and_payload():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         parse_ktx2,
     )
 
@@ -210,7 +210,7 @@ def test_parse_ktx2_returns_level_layout_and_payload():
     ],
 )
 def test_parse_ktx2_rejects_unsupported_or_invalid_data(data, message):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Ktx2FormatError,
         parse_ktx2,
     )

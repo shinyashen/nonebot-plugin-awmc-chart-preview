@@ -70,7 +70,7 @@ class SamplerFake:
 
 
 def test_stage_anisotropy_cache_parameters_extension_and_dispose():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         create_sampler_cache,
         stage_sampler_parameters,
     )
@@ -113,7 +113,7 @@ def test_stage_anisotropy_cache_parameters_extension_and_dispose():
 
 
 def test_anisotropy_device_failures_and_note_contract_rejections():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         sampler_parameters,
         create_sampler_cache,
         stage_sampler_parameters,
@@ -150,7 +150,7 @@ def test_anisotropy_device_failures_and_note_contract_rejections():
 
 
 def test_stage_sampler_state_inheritance_invalid_update_and_clear():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         create_stage_sampler_state,
     )
 
@@ -206,7 +206,7 @@ def test_stage_sampler_state_inheritance_invalid_update_and_clear():
 
 
 def test_slot_samplers_count_validation_and_reuse():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         slot_samplers,
         create_sampler_cache,
     )

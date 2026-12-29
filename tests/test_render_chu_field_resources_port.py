@@ -191,7 +191,7 @@ class _Backend:
 
 
 def _field_pack_data():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_pack import (
         FieldMesh,
         FieldWall,
         FieldShader,
@@ -310,10 +310,10 @@ def _field_pack_data():
 
 
 def _frame(**overrides):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_primitives import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_primitives import (
         FieldFrame,
     )
 
@@ -369,7 +369,7 @@ def _frame(**overrides):
 
 
 def test_create_field_resources_orders_draws_and_disposes_once():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_resources import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_resources import (
         FieldGlContext,
         create_field_resources,
     )
@@ -432,7 +432,7 @@ def test_create_field_resources_orders_draws_and_disposes_once():
 def test_create_field_resources_rejects_unsupported_mask_state_and_cleans_up():
     import pytest
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_resources import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_resources import (
         FieldGlContext,
         create_field_resources,
     )
@@ -456,7 +456,7 @@ def test_create_field_resources_rejects_unsupported_mask_state_and_cleans_up():
 
 
 def test_structural_field_backend_dispatches_buffers_vaos_and_draws():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_resources import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_resources import (
         StructuralFieldBackend,
     )
 

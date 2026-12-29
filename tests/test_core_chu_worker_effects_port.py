@@ -11,26 +11,28 @@ _SOURCE = "packages/chunithm-chart-engine/src/chart/sweep/effects.test.ts"
 
 
 def _config():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        JudgeTimingConfig,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
         compile_judge_timing_ini,
+    )
+
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        JudgeTimingConfig,
     )
 
     return JudgeTimingConfig.from_bytes(compile_judge_timing_ini(b""))
 
 
 def _chart(body: list[str], mirror: bool):
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.parse_chart import (  # noqa: E501
+        parse_chart,
+    )
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         LxchuRenderSettings,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_chart import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_chart import (
         adapt_play_score,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.parse_chart import (  # noqa: E501
-        parse_chart,
     )
 
     text = "\n".join(
@@ -69,10 +71,10 @@ def _chart(body: list[str], mirror: bool):
 
 
 def _custom_runs(play_score, helper_objects, step_offset: int):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_chart import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_chart import (
         PlayObject,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
         WorkerJudge,
     )
 
@@ -109,10 +111,10 @@ def _custom_runs(play_score, helper_objects, step_offset: int):
 def test_ex_directional_effects_map_all_three_note_families_and_consumption(
     mirror,
 ):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_effects import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_effects import (
         EFFECT_GROUP,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker_effects import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker_effects import (  # noqa: E501
         sweep_autoplay_effects,
     )
 
@@ -178,7 +180,7 @@ def test_ex_directional_effects_map_all_three_note_families_and_consumption(
     )
     assert play_score.records[0].lane == (10 if mirror else 2)
 
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_effects import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_effects import (
         _EmitItem,
         _EmitJudge,
         live_effect_requests,
@@ -222,7 +224,7 @@ def test_possible_resources_limit_to_active_mirror_side(
     present,
     absent,
 ):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker_effects import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker_effects import (  # noqa: E501
         sweep_autoplay_effects,
     )
 

@@ -31,7 +31,7 @@ def _flac_header(rate: int, channels: int, frames: int, *, bits: int = 16) -> by
 
 
 def test_mix_audio_bytes_places_clip_and_applies_gain():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio import (
         mix_audio_bytes,
     )
 
@@ -55,7 +55,7 @@ def test_mix_audio_bytes_places_clip_and_applies_gain():
 
 
 def test_mix_audio_bytes_duration_and_peak_clamping():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio import (
         mix_audio_bytes,
     )
 
@@ -75,7 +75,7 @@ def test_mix_audio_bytes_duration_and_peak_clamping():
 
 def test_mix_clips_overflow_without_scaling_quiet_regions():
     """页面 WebAudio 不做整轨 peak normalization；只有超界样本在输出端削顶。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio import (
         mix_audio_bytes,
     )
 
@@ -97,7 +97,7 @@ def test_mix_clips_overflow_without_scaling_quiet_regions():
 
 
 def test_mix_audio_samples_defers_clipping_until_final_output():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio import (
         mix_audio_samples,
     )
 
@@ -119,7 +119,7 @@ def test_mix_audio_samples_defers_clipping_until_final_output():
 def test_decode_audio_to_samples_preserves_binary32(monkeypatch):
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import audio
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import audio
 
     expected = np.array([[0.25, -0.75]], dtype="<f4")
     captured: list[list[str]] = []
@@ -138,8 +138,8 @@ def test_decode_audio_to_samples_preserves_binary32(monkeypatch):
 def test_prepare_mixed_audio_samples_consumes_float_voices(monkeypatch):
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import service
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import service
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxEvent,
     )
 
@@ -179,7 +179,7 @@ def test_prepare_mixed_audio_samples_consumes_float_voices(monkeypatch):
 
 
 def test_wav_duration_matches_page_transport_duration():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.service import (
         _wav_duration_ms,
     )
 
@@ -188,7 +188,7 @@ def test_wav_duration_matches_page_transport_duration():
 
 
 def test_chu_video_duration_and_frames_share_one_aligned_timeline():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.service import (
         _aligned_video_timing,
         _base_video_duration_ms,
     )
@@ -204,9 +204,6 @@ def test_chu_video_duration_and_frames_share_one_aligned_timeline():
 
 
 def test_cue_mapping_uses_upstream_top_level_cues():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
-        cue_for_judgment,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         LxchuAir,
         LxchuNote,
@@ -215,6 +212,10 @@ def test_cue_mapping_uses_upstream_top_level_cues():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
         LxchuJudgment,
         LxchuJudgeComponent,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
+        cue_for_judgment,
     )
 
     def cues(
@@ -269,7 +270,7 @@ def test_cue_mapping_uses_upstream_top_level_cues():
 
 
 def test_cue_script_expands_children_and_50ms_stop():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -308,7 +309,7 @@ def test_cue_script_expands_children_and_50ms_stop():
 
 
 def test_combo_cue_picks_each_voice_in_start_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -346,7 +347,7 @@ def test_combo_cue_picks_each_voice_in_start_order():
 
 
 def test_loop_sample_extends_until_stop_before_release():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -389,7 +390,7 @@ def test_loop_sample_extends_until_stop_before_release():
 
 
 def test_one_shot_release_starts_at_stop_not_before_natural_end():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -417,7 +418,7 @@ def test_one_shot_release_starts_at_stop_not_before_natural_end():
 
 
 def test_one_shot_that_ends_before_stop_is_not_faded_early():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -445,7 +446,7 @@ def test_release_curve_uses_sixty_four_point_webaudio_interpolation():
     """非线性 release 必须通过 64 个控制点线性插值，而非逐样本直接求曲线。"""
     import numpy as np
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         RELEASE_POINTS,
         _release_curve,
         _release_progress,
@@ -464,14 +465,15 @@ def test_release_curve_uses_sixty_four_point_webaudio_interpolation():
 
 def test_single_frame_sfx_sample_is_skipped_like_browser_player():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
+        SfxLibrary,
+        autoplay_sfx,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
-        SfxLibrary,
-        autoplay_sfx,
     )
 
     text = "\n".join(
@@ -511,8 +513,8 @@ def test_single_frame_sfx_sample_is_skipped_like_browser_player():
 def test_sfx_sample_rejects_decoded_length_mismatch(monkeypatch):
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import sfx
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import sfx
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -562,7 +564,7 @@ def test_sfx_sample_applies_webaudio_speaker_channel_mixing(
     """4/6 声道按 speaker layout 下混，其余布局走 discrete fallback。"""
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -601,7 +603,7 @@ def test_sfx_sample_applies_webaudio_speaker_channel_mixing(
 def test_sfx_float_samples_keep_unclipped_51_peak():
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -635,8 +637,8 @@ def test_sfx_float_samples_keep_unclipped_51_peak():
 def test_sfx_float_flac_keeps_dynamic_range_above_pcm16(monkeypatch):
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import sfx
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import sfx
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -676,7 +678,7 @@ def test_sfx_51_downmix_defers_peak_loss_until_destination_gain():
     """5.1 下混峰值超过 1 时不能先削顶，应通过线性 gain 留到最终混音。"""
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -726,14 +728,15 @@ def test_sfx_51_sample_gain_reaches_autoplay_event():
     from types import SimpleNamespace
 
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
+        SfxLibrary,
+        autoplay_sfx,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
-        SfxLibrary,
-        autoplay_sfx,
     )
 
     values = np.asarray(
@@ -783,8 +786,8 @@ def test_sfx_flac_accepts_multichannel_sample(monkeypatch):
     """FLAC 分支必须保留源声道数并交给统一 Web Audio 下混，而不是拒绝。"""
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import sfx
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import sfx
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -832,8 +835,8 @@ def test_sfx_flac_rejects_native_metadata_mismatch(monkeypatch):
     """Strict FLAC 校验不能靠 FFmpeg 输出选项掩盖源 rate/channels 分歧。"""
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import sfx
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import sfx
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -869,8 +872,8 @@ def test_sfx_raw_pcm_resamples_at_source_rate_and_scales_loop(monkeypatch):
     """非 48 kHz raw PCM 按源采样率重采样，loop 帧位置也必须同步换算。"""
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import sfx
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import sfx
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 

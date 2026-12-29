@@ -36,7 +36,7 @@ BASE_COMMANDS = [
 
 
 def _native(calls: list[tuple[Any, ...]]):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         NativeGLOps,
     )
 
@@ -207,10 +207,10 @@ class _FakeModernVertexArray:
 
 
 def test_moderngl_device_target_submits_native_mask_and_incremental_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglDeviceTarget,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         create_device_state,
         compile_device_state,
         assert_device_uniforms,
@@ -260,10 +260,10 @@ def test_moderngl_device_target_submits_native_mask_and_incremental_state():
 
 
 def test_moderngl_uniform_and_texture_targets_dispatch_types_and_clear_slots():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglUniformTarget,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         resolve_uniforms,
         apply_packed_textures,
         apply_program_uniforms,
@@ -320,10 +320,10 @@ def test_moderngl_uniform_and_texture_targets_dispatch_types_and_clear_slots():
 
 
 def test_moderngl_mesh_target_normalizes_rgba8_and_shares_geometry():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglMeshTarget,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         MeshCreation,
         bind_mesh,
     )
@@ -390,10 +390,10 @@ def test_moderngl_mesh_target_normalizes_rgba8_and_shares_geometry():
 
 
 def test_moderngl_sampler_cache_sets_native_parameters_and_disposes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglSamplerTarget,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         create_sampler_cache,
         stage_sampler_parameters,
     )
@@ -439,21 +439,21 @@ def test_moderngl_sampler_cache_sets_native_parameters_and_disposes():
 
 
 def test_renderer_wires_packed_mesh_sampler_and_draw_contracts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
         _Drawable,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglGpuRuntime,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         create_sampler_cache,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         create_vec4_setter,
         create_uniform_scratch,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         create_device_state,
     )
 
@@ -576,10 +576,10 @@ def test_renderer_wires_packed_mesh_sampler_and_draw_contracts():
 
 
 def test_renderer_close_disposes_gpu_trackers_before_context_release(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         gl_renderer as renderer_module,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
 
@@ -644,7 +644,7 @@ def test_renderer_close_disposes_gpu_trackers_before_context_release(monkeypatch
 
 
 def test_clear_frame_uses_native_color_mask_and_invalidates_device_tracker():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
 
@@ -703,10 +703,10 @@ def test_clear_frame_uses_native_color_mask_and_invalidates_device_tracker():
 
 
 def test_effect_snapshot_capture_is_lazy_and_binds_gpu_snapshots(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         gl_renderer as renderer_module,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
 
@@ -790,10 +790,10 @@ def test_effect_snapshot_capture_is_lazy_and_binds_gpu_snapshots(monkeypatch):
 
 
 def test_effect_scene_draw_preserves_snapshot_requirements(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         gl_renderer as renderer_module,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
         _EffectSceneDraw,
     )
@@ -829,7 +829,7 @@ def test_effect_scene_draw_preserves_snapshot_requirements(monkeypatch):
 
 
 def test_stage_gpu_renderer_shares_sampler_lod_bias_mirror_and_color_snapshot():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuDraw,
         StageGpuFrame,
         StageMirrorPass,
@@ -837,16 +837,16 @@ def test_stage_gpu_renderer_shares_sampler_lod_bias_mirror_and_color_snapshot():
         StageSamplerSlot,
         StageReflectionBinding,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglGpuRuntime,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         create_sampler_cache,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_snapshot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_snapshot import (
         SnapshotBinding,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         create_device_state,
         compile_device_state,
     )
@@ -1013,10 +1013,10 @@ def test_stage_gpu_renderer_shares_sampler_lod_bias_mirror_and_color_snapshot():
 
 
 def test_stage_main_queue_uses_shared_snapshots_and_retains_flags():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuFrame,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
         _EffectSceneDraw,
     )
@@ -1061,19 +1061,19 @@ def test_stage_main_queue_uses_shared_snapshots_and_retains_flags():
 
 
 def test_effect_renderer_uses_shared_device_state_and_sampler_cache():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_moderngl import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_moderngl import (
         ModernglGpuRuntime,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_samplers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_samplers import (
         create_sampler_cache,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectMaterialState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         create_device_state,
     )
 

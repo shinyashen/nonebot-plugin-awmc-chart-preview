@@ -56,7 +56,7 @@ def _words(*values: float) -> dict[str, list[int]]:
 
 
 def test_stage_shadow_frustum_sphere_cull_and_uniform_camera():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_shadow import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_shadow import (
         shadow_cull_box,
         shadow_cull_mesh,
         shadow_cached_radius,
@@ -142,17 +142,17 @@ def test_stage_shadow_frustum_sphere_cull_and_uniform_camera():
 
 
 def test_model_provivider_hierarchy_rest_pose_and_animation_curve():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageModel,
         StageModelNode,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model import (
         KeyedCurve,
         SampledCurve,
         slerp,
         sample_curve,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model_skin import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model_skin import (
         rest_pose,
         invert_affine,
         compose_affine,
@@ -241,7 +241,7 @@ def test_model_provivider_hierarchy_rest_pose_and_animation_curve():
 
 
 def test_instance_motion_half_float_and_visibility_helpers():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_instance_motion import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_instance_motion import (
         InstanceMotionSamples,
         decode_half,
         encode_half,
@@ -303,7 +303,7 @@ def test_instance_motion_half_float_and_visibility_helpers():
 
 
 def test_bloom_registry_key_tracks_and_post_filter_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_post import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_post import (
         read_dof,
         read_mlaa,
         bloom_node,

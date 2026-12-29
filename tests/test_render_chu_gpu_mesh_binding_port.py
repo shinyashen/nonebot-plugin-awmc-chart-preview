@@ -72,7 +72,7 @@ class MeshFake:
 
 
 def _entry(name: str, index_count: int = 3, layout: str = "pos_uv0"):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         MESH_LAYOUTS,
     )
 
@@ -93,7 +93,7 @@ def _index_bytes(fake: MeshFake, vao) -> int | None:
 
 
 def test_mesh_layouts_are_contiguous_and_color_is_normalized_bytes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         MESH_LAYOUTS,
     )
 
@@ -116,7 +116,7 @@ def test_mesh_layouts_are_contiguous_and_color_is_normalized_bytes():
 
 
 def test_mesh_runs_splits_tail_and_rejects_short_entries():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         mesh_runs,
     )
 
@@ -130,7 +130,7 @@ def test_mesh_runs_splits_tail_and_rejects_short_entries():
 
 
 def test_bind_mesh_attributes_skips_absent_and_rejects_bad_layouts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         MeshCreation,
         bind_mesh,
     )
@@ -188,7 +188,7 @@ def test_bind_mesh_attributes_skips_absent_and_rejects_bad_layouts():
 
 
 def test_element_buffer_ownership_is_recorded_by_each_program_vao():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         MeshCreation,
         bind_mesh,
     )
@@ -235,7 +235,7 @@ def test_element_buffer_ownership_is_recorded_by_each_program_vao():
 
 
 def test_shared_mesh_geometry_reuses_buffers_but_builds_fresh_vao_per_program():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         MeshCreation,
         bind_mesh,
     )
@@ -266,7 +266,7 @@ def test_shared_mesh_geometry_reuses_buffers_but_builds_fresh_vao_per_program():
 
 
 def test_mesh_binding_of_reads_pack_fields_and_rejects_missing_metadata():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_mesh_binding import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_mesh_binding import (
         mesh_binding_of,
     )
 

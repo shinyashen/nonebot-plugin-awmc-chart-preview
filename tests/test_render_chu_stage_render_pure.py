@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage render 纯计划、像素规则、viewport 与诊断选择测试。"""
 
 from __future__ import annotations
@@ -11,7 +10,7 @@ import pytest
 
 
 def test_stage_viewport_rounding_nesting_and_failure_restore():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_render_pure import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_render_pure import (
         with_stage_viewport,
         stage_viewport_region,
     )
@@ -90,7 +89,7 @@ def _assert_equal(first, second):
 
 
 def test_rim_mask_weights_and_asymmetric_depth_edge_value():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_render_pure import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_render_pure import (
         rim_mask_weights,
         rim_depth_edge_value,
     )
@@ -144,7 +143,7 @@ def test_rim_mask_weights_and_asymmetric_depth_edge_value():
 
 
 def test_particle_camera_error_rejects_nonfinite_matrices():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_render_pure import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_render_pure import (
         particle_camera_error,
     )
 
@@ -164,7 +163,7 @@ def test_particle_camera_error_rejects_nonfinite_matrices():
 
 
 def test_stage_group_shadow_and_reflection_selection_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_render_pure import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_render_pure import (
         stage_group_shadow,
         stage_group_reflection,
     )
@@ -187,7 +186,7 @@ def test_stage_group_shadow_and_reflection_selection_order():
 
 
 def test_page_stage_presentation_last_token_field_and_diagnostics_host_contract():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageFieldHold,
         StageFieldOption,
         StageDiagnosticsState,

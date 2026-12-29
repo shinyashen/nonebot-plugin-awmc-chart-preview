@@ -17,7 +17,7 @@ class _Image:
 
 
 async def test_hud_loader_requests_scene_and_jacket_before_chart_resolves():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
         HudLoadAbortedError,
         load_hud_resources,
@@ -63,7 +63,7 @@ async def test_hud_loader_requests_scene_and_jacket_before_chart_resolves():
 
 
 async def test_hud_loader_owns_decoded_images_and_jacket_until_dispose():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
         load_hud_resources,
     )
@@ -109,7 +109,7 @@ async def test_hud_loader_owns_decoded_images_and_jacket_until_dispose():
 
 
 async def test_hud_loader_exposes_jacket_failure_without_failing_resources():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
         load_hud_resources,
     )
@@ -145,7 +145,7 @@ async def test_hud_loader_exposes_jacket_failure_without_failing_resources():
 
 
 async def test_hud_loader_disposes_images_when_scene_fetch_fails():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
         load_hud_resources,
     )

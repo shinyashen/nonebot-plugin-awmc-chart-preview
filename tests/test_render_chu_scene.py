@@ -24,10 +24,10 @@ def _pack_with(entries: list[dict[str, object]], payload: bytes) -> bytes:
 
 
 def test_read_mesh_decodes_attributes_and_indices():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.scene import (
         read_mesh,
     )
 
@@ -71,10 +71,10 @@ def test_read_mesh_decodes_attributes_and_indices():
 
 
 def test_note_model_and_field_scene_metadata():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.scene import (
         note_model,
         read_field_scene,
     )
@@ -151,11 +151,11 @@ def test_note_model_and_field_scene_metadata():
 
 
 def test_scene_rejects_missing_or_bad_mesh():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         PackFormatError,
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.scene import (
         read_mesh,
     )
 

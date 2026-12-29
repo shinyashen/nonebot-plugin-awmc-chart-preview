@@ -8,7 +8,7 @@ import pytest
 
 
 def test_yubideck_maps_32_ground_channels_and_six_air_beams():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.input_adapters import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.input_adapters import (
         decode_yubideck,
     )
 
@@ -31,7 +31,7 @@ def test_yubideck_maps_32_ground_channels_and_six_air_beams():
 
 
 def test_yubideck_rejects_bad_length_numbered_reports_and_prefixed_view():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.input_adapters import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.input_adapters import (
         decode_yubideck,
     )
 
@@ -53,7 +53,7 @@ def test_yubideck_rejects_bad_length_numbered_reports_and_prefixed_view():
 
 
 def test_tasoller_and_tasoller_plus_decode_touch_air_and_validation():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.input_adapters import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.input_adapters import (
         TasollerDecoder,
         TasollerPlusDecoder,
     )
@@ -84,7 +84,7 @@ def test_tasoller_and_tasoller_plus_decode_touch_air_and_validation():
 
 
 def test_chu_pico_decoder_interfaces_and_light_reports():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.input_adapters import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.input_adapters import (
         CHU_PICO_FILTERS,
         decode_chu_pico,
         encode_chu_pico_lights,
@@ -130,7 +130,7 @@ def test_chu_pico_decoder_interfaces_and_light_reports():
 
 
 def test_controller_light_encoders_preserve_panel_order_and_offframes():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.input_adapters import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.input_adapters import (
         encode_tasoller_lights,
         encode_tasoller_plus_lights,
     )

@@ -10,7 +10,7 @@ import pytest
 
 
 def _scroll(value: float = 1.5):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollRow,
         ScrollTable,
     )
@@ -21,7 +21,7 @@ def _scroll(value: float = 1.5):
 
 
 def _score(value: float = 1.5):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimelineScore,
     )
 
@@ -29,7 +29,7 @@ def _score(value: float = 1.5):
 
 
 def _state(now_frames: float, speed: float = 1.5):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         NoteSpaceState,
     )
 
@@ -73,7 +73,7 @@ def _model(
     meshes: tuple[str, ...] = ("mesh/a", "mesh/b"),
     instance_group=None,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         ModelPlan,
     )
 
@@ -92,7 +92,7 @@ def _model(
 
 
 def _air_plan(model, *, direction=0, lane=0, width=1, time_frames=600.0):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_plan import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_plan import (
         AirPlan,
     )
 
@@ -131,11 +131,11 @@ class _States:
 
 
 def test_evaluate_width_priority_and_depth_argument_rounding():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         depth_argument,
         width_priority_for,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_matrix import (
         bits_of,
     )
 
@@ -166,7 +166,7 @@ def test_evaluate_width_priority_and_depth_argument_rounding():
 
 
 def test_evaluate_store_slices_unique_twelve_float_views():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         create_evaluate_store,
     )
 
@@ -186,7 +186,7 @@ def test_evaluate_store_slices_unique_twelve_float_views():
 
 
 def test_evaluate_visibility_parts_and_mesh_instances():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         AirAttachment,
         EvaluateInput,
         JudgeVisibility,
@@ -194,7 +194,7 @@ def test_evaluate_visibility_parts_and_mesh_instances():
         evaluate_instances,
         create_evaluate_store,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.world_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.world_matrix import (
         IDENTITY,
     )
 
@@ -269,7 +269,7 @@ def test_evaluate_visibility_parts_and_mesh_instances():
 
 
 def test_evaluate_sort_joint_air_and_order_keys():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         AirAttachment,
         EvaluateInput,
         plan_record,
@@ -277,7 +277,7 @@ def test_evaluate_sort_joint_air_and_order_keys():
         width_priority_for,
         create_evaluate_store,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.world_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.world_matrix import (
         IDENTITY,
     )
 
@@ -298,7 +298,7 @@ def test_evaluate_sort_joint_air_and_order_keys():
             1.5,
             0,
             tail=__import__(
-                "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate",
+                "nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate",
                 fromlist=["TailPlan"],
             ).TailPlan(
                 _model(id=13, meshes=("mesh/tail",)),
@@ -391,7 +391,7 @@ def test_evaluate_sort_joint_air_and_order_keys():
 
 
 def test_evaluate_capacity_skip_and_model_z_scale():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         EvaluateInput,
         plan_record,
         evaluate_instances,
@@ -448,21 +448,21 @@ def test_evaluate_capacity_skip_and_model_z_scale():
 
 
 def test_evaluate_extended_depth_for_mine_and_flick():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         EvaluateInput,
         plan_record,
         depth_argument,
         evaluate_instances,
         create_evaluate_store,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         depth_at,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         effective_time,
         extended_depth_argument,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_placement import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_placement import (
         compute_placement,
     )
 
@@ -529,14 +529,14 @@ def test_evaluate_extended_depth_for_mine_and_flick():
 
 
 def test_evaluate_strict_clocks_and_recorded_frames():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         AirAttachment,
         EvaluateInput,
         plan_record,
         evaluate_instances,
         create_evaluate_store,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_tracks import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_tracks import (
         MINE_PART,
         PLAIN_AIR_PART,
     )
@@ -744,7 +744,7 @@ def test_evaluate_strict_clocks_and_recorded_frames():
 
 
 def test_evaluate_ground_parts_follow_observed_display_and_strictness():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         TailPlan,
         EvaluateInput,
         plan_record,
@@ -752,10 +752,10 @@ def test_evaluate_ground_parts_follow_observed_display_and_strictness():
         evaluate_instances,
         create_evaluate_store,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_tracks import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_tracks import (
         GROUND_MAIN_PART,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.lifecycle_model import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.lifecycle_model import (
         BAND_ENDED,
     )
 
@@ -848,7 +848,7 @@ def test_evaluate_ground_parts_follow_observed_display_and_strictness():
         1.5,
         0,
         slide=__import__(
-            "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate",
+            "nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate",
             fromlist=["SlidePlan"],
         ).SlidePlan(600.0, joints),
     )
@@ -866,13 +866,13 @@ def test_evaluate_ground_parts_follow_observed_display_and_strictness():
 
 
 def test_evaluate_instanced_group_batches_camera_and_errors():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         EvaluateInput,
         plan_record,
         evaluate_instances,
         create_evaluate_store,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.instance_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.instance_groups import (
         InstanceGroup,
     )
 

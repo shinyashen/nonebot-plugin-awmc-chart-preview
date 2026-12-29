@@ -4,7 +4,7 @@ import pytest
 
 
 def test_surface_sample_lane_rows_split_front_and_rear_masks():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_input import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_input import (
         lane_rows,
     )
 
@@ -16,7 +16,7 @@ def test_surface_sample_lane_rows_split_front_and_rear_masks():
 
 
 def test_key_beams_emit_changes_and_respect_hidden_lanes():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_key_beams import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_key_beams import (
         create_key_beams,
     )
 
@@ -39,7 +39,7 @@ def test_key_beams_emit_changes_and_respect_hidden_lanes():
 
 
 def test_slider_lights_advance_half_frame_and_publish_on_phase_two():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_slider_lights import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_slider_lights import (
         create_slider_lights,
     )
 
@@ -61,7 +61,7 @@ def test_slider_lights_advance_half_frame_and_publish_on_phase_two():
 
 
 def test_keep_and_contact_gate_match_arcade_input_contract():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_arcade import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_arcade import (
         GroundContacts,
         create_keep,
         create_contact_gate,
@@ -89,7 +89,7 @@ def test_keep_and_contact_gate_match_arcade_input_contract():
 def test_slash_tracks_contact_centre_range():
     import struct
 
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_arcade import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_arcade import (
         create_slash,
     )
 

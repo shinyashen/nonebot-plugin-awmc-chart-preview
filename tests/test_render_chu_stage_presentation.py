@@ -31,7 +31,7 @@ def _environment() -> dict[str, object]:
 
 
 def _scene(draw_index: int, target: str):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageNode,
     )
 
@@ -81,7 +81,7 @@ def _scene(draw_index: int, target: str):
 
 
 def test_stage_index_selection_tiers_urls_and_async_cancellation_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageTextureSignals,
         StagePresentationError,
         StagePresentationState,
@@ -162,7 +162,7 @@ def test_stage_index_selection_tiers_urls_and_async_cancellation_state():
 
 
 def test_stage_presentation_clock_matches_hidden_seek_field_and_post_reset_rules():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationClock,
     )
 
@@ -210,18 +210,18 @@ def test_stage_presentation_clock_matches_hidden_seek_field_and_post_reset_rules
 
 
 def test_stage_coordinate_and_scene_camera_binding_share_seeded_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_scene_camera_from_display,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_play_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_play_camera import (
         StageCameraEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         stage_incoming_camera,
         stage_presentation_registry,
         bind_stage_presentation_cameras,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_scene_camera import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_scene_camera import (
         scene_camera,
         coordinate_camera,
     )
@@ -275,19 +275,19 @@ def test_stage_coordinate_and_scene_camera_binding_share_seeded_state():
 
 
 def test_stage_camera_scopes_scale_depth_and_publish_named_reflections():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_scene_camera_from_display,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageNode,
         StageNodeRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_light import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_light import (
         REFLECTION_TYPE,
         ReflectionLight,
         ReflectionOwner,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_scopes import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_scopes import (
         stage_camera_scopes,
     )
 
@@ -382,25 +382,25 @@ def test_stage_camera_scopes_scale_depth_and_publish_named_reflections():
 
 
 def test_stage_camera_scopes_apply_a_live_camera_node_to_following_siblings():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         CAMERA_TYPE,
         StageCameraState,
         stage_scene_camera_from_display,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageNodeRecord,
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageNode,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         MatrixElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motion_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motion_math import (
         set_identity,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_camera_scopes import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_camera_scopes import (
         stage_camera_scopes,
     )
 
@@ -513,13 +513,13 @@ def test_stage_camera_scopes_apply_a_live_camera_node_to_following_siblings():
 
 
 def test_stage_presentation_camera_plan_covers_roles_reflections_shadows_and_rims():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_scene_camera_from_display,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_light import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_light import (
         ReflectionLight,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         STAGE_SCENE_CREATE_ROLES,
         stage_presentation_cameras,
     )
@@ -586,7 +586,7 @@ def test_stage_presentation_camera_plan_covers_roles_reflections_shadows_and_rim
             },
         ),
     }
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_shadow import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_shadow import (
         StageShadowSettings,
     )
 
@@ -667,14 +667,14 @@ def test_stage_presentation_camera_plan_covers_roles_reflections_shadows_and_rim
 
 
 def test_stage_presentation_cameras_rebuild_defaults_and_half_far_reflection():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_scene_camera_from_display,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_light import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_light import (
         ReflectionLight,
         reflection_render_camera,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         stage_presentation_cameras,
     )
 
@@ -735,17 +735,17 @@ def test_stage_presentation_cameras_rebuild_defaults_and_half_far_reflection():
 
 
 def test_stage_field_brightness_static_update_and_diagnostics_replacement():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageNodeRecord,
         StageStateRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageNode,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         root_node,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         FIELD_BRIGHTNESS_RECORD,
         StageFieldHold,
         StageFieldOption,
@@ -793,7 +793,7 @@ def test_stage_field_brightness_static_update_and_diagnostics_replacement():
     motion = SimpleNamespace(
         dispose=lambda owner: disposed.append(owner),
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         MotionSlot,
     )
 
@@ -833,7 +833,7 @@ def test_stage_field_brightness_static_update_and_diagnostics_replacement():
 
 
 def test_stage_reflection_sizing_reuses_unchanged_properties_across_viewports():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageReflectionSize,
         StageReflectionSizing,
         stage_reflection_size,

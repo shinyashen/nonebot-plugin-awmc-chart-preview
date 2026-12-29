@@ -1,0 +1,51 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        helper: [e7b2f08b1d9f0931a65d3e8b906bbccc51ddc54e]
+        include:
+          - python: "3.12"
+            helper: master
+    defaults:
+      run:
+        working-directory: preview
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: preview
+      - uses: actions/checkout@v6
+        with:
+          repository: shinyashen/nonebot-plugin-awmc-helper
+          ref: ${{ matrix.helper }}
+          path: nonebot-plugin-awmc-helper
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+      - run: uv sync --locked
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uvx basedpyright
+        if: matrix.python == '3.12'
+      - run: uv run poe test
+      - run: uv build --wheel
+      - run: |
+          uv pip uninstall nonebot-plugin-awmc-chart-preview
+          .venv/bin/python scripts/smoke.py helper
+          .venv/bin/python scripts/smoke.py disabled
+          .venv/bin/python scripts/smoke.py clone
+          uv pip install --no-deps dist/*.whl
+          .venv/bin/python scripts/smoke.py wheel
+  spelling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: crate-ci/typos@master
+        with:
+          config: _typos.toml

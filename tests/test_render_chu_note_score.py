@@ -31,7 +31,7 @@ def _hex_row(bytes_values, undefined_at=()):
 
 
 def test_note_score_projects_scroll_timeline_and_records():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.score import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.score import (
         note_score_of,
     )
 
@@ -69,7 +69,7 @@ def test_note_score_projects_scroll_timeline_and_records():
 
 
 def test_note_score_reads_slide_joints_with_undefined_bytes_as_zero():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.score import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.score import (
         CanonicalScoreError,
         note_score_of,
     )
@@ -126,7 +126,7 @@ def test_note_score_reads_slide_joints_with_undefined_bytes_as_zero():
 
 
 def test_note_score_keeps_air_hold_elements_including_empty():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.score import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.score import (
         CanonicalScoreError,
         note_score_of,
     )

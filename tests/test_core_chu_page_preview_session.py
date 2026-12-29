@@ -292,17 +292,17 @@ async def _setup(
     prepare_presentation=None,
     initial_judge_timing_row: int | None = None,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
         MusicBuffer,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_preview_audio import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_preview_audio import (
         PreviewAudio,
         PreviewAudioOptions,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.preview_live_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.preview_live_state import (
         create_preview_live_state,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_preview_session import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_preview_session import (  # noqa: E501
         PreviewSessionOptions,
         create_preview_session,
     )
@@ -890,7 +890,7 @@ async def test_scrub_cancels_pending_activation_without_restart():
 async def test_hidden_page_timer_polls_music_and_loops_without_drawing():
     f = await _setup()
     try:
-        from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_preview_session import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_preview_session import (  # noqa: E501
             LoopRange,
         )
 

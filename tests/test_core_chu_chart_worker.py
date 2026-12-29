@@ -39,7 +39,7 @@ class _WorkerDouble:
         self.posted = []
 
     def post_message(self, request, transfer=None):
-        from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
             handle_chart_request,
         )
 
@@ -57,7 +57,7 @@ class _WorkerDouble:
 
 
 async def test_note_host_worker_returns_score_judgments_and_lifetimes():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         LoadChartOptions,
         load_chart,
     )
@@ -94,7 +94,7 @@ async def test_note_host_worker_returns_score_judgments_and_lifetimes():
 
 
 async def test_pending_worker_cancellation_never_builds_layer():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortController,
         LoadChartOptions,
         load_chart,
@@ -123,7 +123,7 @@ async def test_pending_worker_cancellation_never_builds_layer():
 
     task = asyncio.create_task(build_layer())
     controller.abort()
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortError,
     )
 
@@ -135,7 +135,7 @@ async def test_pending_worker_cancellation_never_builds_layer():
 
 
 async def test_note_host_builds_layer_only_after_worker_score_arrives():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_note_host import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_note_host import (
         NoteHostOptions,
         create_note_host,
     )
@@ -172,7 +172,7 @@ async def test_note_host_builds_layer_only_after_worker_score_arrives():
 
 
 def test_b_timing_retimes_judges_sounds_and_removals_but_not_chart_positions():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
         create_chart_handler,
     )
 
@@ -243,7 +243,7 @@ def test_b_timing_retimes_judges_sounds_and_removals_but_not_chart_positions():
 
 
 def test_unbound_session_request_reports_protocol_error():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
         create_chart_handler,
     )
 
@@ -265,11 +265,12 @@ def test_chart_worker_carries_bind_unsupported_counts_to_timeline_meta(
 ):
     from dataclasses import replace
 
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        chart_worker,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_timeline import (  # noqa: E501
         Timeline,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback import (
+        chart_worker,
     )
 
     original = chart_worker.adapt_play_score
@@ -298,11 +299,12 @@ def test_chart_worker_carries_bind_unsupported_counts_to_timeline_meta(
 
 
 def test_chart_handler_runs_lifecycles_at_requested_speed_row():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
-        create_chart_handler,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_timeline import (  # noqa: E501
         Timeline,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
+        create_chart_handler,
     )
 
     handle = create_chart_handler()
@@ -355,7 +357,7 @@ def test_chart_handler_runs_lifecycles_at_requested_speed_row():
 
 
 def test_chart_handler_normalizes_parse_error_reply():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
         handle_chart_request,
     )
 

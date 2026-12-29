@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 动画曲线、recovery blend 与 skin bounds 纯层合同。"""
 
 from __future__ import annotations
@@ -17,7 +16,7 @@ def _word(value: int) -> dict[str, int]:
 
 
 def _curve(frames, values, modes, tangents):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model import (
         KeyedCurve,
     )
 
@@ -31,7 +30,7 @@ def _curve(frames, values, modes, tangents):
 
 
 def test_stage_animation_curve_mode2_hermite_and_native_frame_distance():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model import (
         sample_curve,
     )
 
@@ -52,7 +51,7 @@ def test_stage_animation_curve_mode2_hermite_and_native_frame_distance():
 
 
 def _model():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageModel,
         StageModelNode,
     )
@@ -81,14 +80,14 @@ def _model():
 
 
 def test_model_provider_recovery_blend_preserves_last_successful_origin(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_model,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model import (
         create_stage_model_provider,
         update_stage_model_provider,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_model import (
         StageModelState,
         stage_model_pose,
     )
@@ -135,7 +134,7 @@ def test_model_provider_recovery_blend_preserves_last_successful_origin(monkeypa
 
 
 def test_skin_bounds_union_bones_and_world_sphere():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model_skin import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model_skin import (
         StageShapeSkin,
         skin_bounds,
         skin_palette,
@@ -181,17 +180,17 @@ def test_skin_bounds_union_bones_and_world_sphere():
 def test_model_animation_recovery_latches_failures_and_keeps_successful_provider(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_model,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         ModelElement,
         AnimationElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_model import (
         StageModelState,
         model_node,
     )
@@ -322,24 +321,24 @@ def test_model_animation_recovery_latches_failures_and_keeps_successful_provider
 def test_model_animation_recovery_retries_bad_selection_once_and_clones_checkpoint(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_model,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model import (
         StageModelError,
         update_stage_model_provider,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         ModelElement,
         AnimationElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         clone_stage_scene,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_model import (
         StageModelState,
         model_node,
     )
@@ -507,12 +506,12 @@ def test_model_animation_recovery_retries_bad_selection_once_and_clones_checkpoi
 
 @pytest.mark.parametrize("targets", [1, 31, 32, 34])
 def test_skin_targets_adjustment_mesh_world_and_palette_order(targets):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageModel,
         StageShape,
         StageModelNode,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model_skin import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model_skin import (
         rest_pose,
         skin_palette,
         skin_mesh_world,

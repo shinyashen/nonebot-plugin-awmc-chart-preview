@@ -102,7 +102,7 @@ class _Context:
 
 
 def _library(context: _Context):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_transport import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_transport import (
         SfxCueSpec,
         SfxVoiceSpec,
         SfxSampleSpec,
@@ -135,7 +135,7 @@ def _library(context: _Context):
 
 
 def _player(times: list[float]):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_transport import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_transport import (
         SfxTimeline,
         create_sfx_player,
     )
@@ -160,7 +160,7 @@ def _player(times: list[float]):
 
 
 def test_live_cue_player_resumes_loop_phase_without_replaying_tap():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_transport import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_transport import (
         SfxCueSpec,
         SfxSampleSpec,
         create_live_cue_player,
@@ -210,7 +210,7 @@ def test_live_cue_player_resumes_loop_phase_without_replaying_tap():
 
 @pytest.mark.parametrize("rate", [1, 0.5, 0.1])
 def test_sfx_player_keeps_taps_scheduled_through_output_delay(rate):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_transport import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_transport import (
         SfxPosition,
     )
 
@@ -242,7 +242,7 @@ def test_sfx_player_keeps_taps_scheduled_through_output_delay(rate):
 
 
 def test_sfx_player_skips_expired_taps_after_main_thread_stall():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_transport import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_transport import (
         SfxPosition,
     )
 
@@ -269,7 +269,7 @@ def test_sfx_player_skips_expired_taps_after_main_thread_stall():
 
 
 def test_sfx_release_progress_and_combo_track_match_live_paths():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_transport import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_transport import (
         SfxCueSpec,
         SfxComboSpec,
         SfxVoiceSpec,

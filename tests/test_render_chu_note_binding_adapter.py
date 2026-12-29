@@ -8,7 +8,7 @@ import numpy as np
 
 
 def _material(*, uv=None, pass_index=2):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_material import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_material import (
         NoteSampler,
         NoteMaterial,
     )
@@ -40,7 +40,7 @@ def _material(*, uv=None, pass_index=2):
 
 
 def _instance(frame=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         EvaluatedInstance,
     )
 
@@ -57,10 +57,10 @@ def _instance(frame=None):
 
 
 def test_adapter_converts_instance_and_generates_existing_gl_binding():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_binding_adapter import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_binding_adapter import (
         bind_frame,
         runtime_instance_for,
     )
@@ -87,10 +87,10 @@ def test_adapter_converts_instance_and_generates_existing_gl_binding():
 
 
 def test_adapter_frame_selection_prefers_own_model_and_shared_clock():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_binding_adapter import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_binding_adapter import (
         selected_frame,
     )
 

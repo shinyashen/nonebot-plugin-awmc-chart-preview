@@ -38,10 +38,10 @@ def _pack_bytes(entries, *, version=1, engine="chunithm"):
 
 
 def test_pack_version_error_and_vk_format_public_contract():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.ktx2 import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.ktx2 import (
         VK_FORMAT,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         PackFormatError,
         PackVersionError,
         read_pack,
@@ -69,7 +69,8 @@ async def test_packed_fetch_shares_bundle_pending_and_forwards_unknown_urls():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.packed_fetch import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.packed_fetch import (
         createPackedFetch,
     )
 
@@ -118,7 +119,8 @@ async def test_packed_fetch_throws_abort_error_before_starting_bundle():
         AbortError,
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.packed_fetch import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.packed_fetch import (
         createPackedFetch,
     )
 

@@ -70,7 +70,7 @@ def _primitive(
     indices=None,
     **kwargs,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         PrimitivePacket,
     )
 
@@ -96,10 +96,10 @@ def _primitive(
 
 
 def _camera():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_camera import (
         FIELD_CAMERA_A,
         FIELD_CAMERA_B,
         FIELD_CAMERA_UP,
@@ -121,7 +121,7 @@ def _camera():
 
 
 def _frame(**kwargs):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlFrame,
     )
 
@@ -145,7 +145,7 @@ def _layout10_vertices(normals: tuple[float, ...] | None = None):
 
 
 def test_layout_10_decodes_normals_and_applies_exact_interpolated_normals():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         _primitive_attributes,
     )
 
@@ -167,11 +167,11 @@ def test_layout_10_decodes_normals_and_applies_exact_interpolated_normals():
 
 
 def test_program_key_tracks_every_renderer_feature_without_leaking():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectFog,
         _primitive_program_key,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         ParallelLight,
     )
 
@@ -259,10 +259,10 @@ def test_program_key_tracks_every_renderer_feature_without_leaking():
     ],
 )
 def test_all_primitive_render_state_classes_and_rejections(flags, features, expected):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         UnsupportedEffectProgram,
     )
 
@@ -295,10 +295,10 @@ def test_all_primitive_render_state_classes_and_rejections(flags, features, expe
 
 
 def test_billboard_instance_layouts_and_parallel_lights_match_upstream():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         _billboard_instances,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         ParallelLight,
         BillboardPacket,
     )
@@ -338,10 +338,10 @@ def test_billboard_instance_layouts_and_parallel_lights_match_upstream():
 
 
 def test_public_particle_packet_accepts_external_tangent_and_sliced_birth_streams():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         ParticlePacket,
     )
 
@@ -439,7 +439,7 @@ def test_public_particle_packet_accepts_external_tangent_and_sliced_birth_stream
     ],
 )
 def test_effect_sampler_mapping_supports_mips_and_anisotropy(sampler, expected, error):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         _effect_sampler_state,
     )
 
@@ -451,7 +451,7 @@ def test_effect_sampler_mapping_supports_mips_and_anisotropy(sampler, expected, 
 
 
 def test_prepare_sets_snapshot_flags_applies_scene_mask_and_validates_points():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
 
@@ -478,10 +478,10 @@ def test_prepare_sets_snapshot_flags_applies_scene_mask_and_validates_points():
     with pytest.raises(ValueError, match="pixel diameter"):
         renderer.prepare((_primitive(plain.vertices, topology="points"),), frame)
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         Sampler,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         ParticlePacket,
     )
 
@@ -520,7 +520,7 @@ def test_prepare_sets_snapshot_flags_applies_scene_mask_and_validates_points():
     )
     with pytest.raises(ValueError, match="shadow"):
         renderer.prepare((shadow_particle,), frame)
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectShadow,
     )
 
@@ -531,7 +531,7 @@ def test_prepare_sets_snapshot_flags_applies_scene_mask_and_validates_points():
 
 
 def test_prepare_keeps_point_sprite_point_size_and_camera_wireframe_topology():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
 
@@ -575,7 +575,7 @@ def test_prepare_keeps_point_sprite_point_size_and_camera_wireframe_topology():
 
 
 def test_shadow_binding_maps_one_and_three_cascades_without_stale_units():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectShadow,
         EffectGlRenderer,
         _EffectProgramKey,
@@ -639,7 +639,7 @@ def test_shadow_binding_maps_one_and_three_cascades_without_stale_units():
 
 
 def test_packet_frame_changes_depth_but_outer_scene_mask_still_controls_skip():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlFrame,
         EffectGlRenderer,
     )
@@ -672,10 +672,10 @@ def test_packet_frame_changes_depth_but_outer_scene_mask_still_controls_skip():
 
 
 def test_explicit_indices_material_state_binding_validation_expiry_and_dispose():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         UnsupportedEffectProgram,
     )
 
@@ -728,7 +728,7 @@ def test_explicit_indices_material_state_binding_validation_expiry_and_dispose()
 
 
 def test_explicit_device_state_validates_upstream_legal_ranges():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectDeviceState,
     )
 
@@ -760,15 +760,15 @@ def test_explicit_device_state_validates_upstream_legal_ranges():
 
 
 def test_packet_accepts_compiled_device_state_set_as_source_override():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         ALPHA_REF,
         DST_BLEND,
         DeviceStateSet,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_render_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_render_state import (
         primitive_effect_state,
     )
 
@@ -788,11 +788,11 @@ def test_packet_accepts_compiled_device_state_set_as_source_override():
 
 
 def test_depth_particle_and_primitive_blend_rows_match_render_state_table():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         depth_particle_effect_state,
         depth_primitive_effect_state,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         BLEND_OP,
         ALPHA_REF,
         DST_BLEND,
@@ -833,12 +833,12 @@ def test_depth_particle_and_primitive_blend_rows_match_render_state_table():
 
 
 def test_fog_shadow_and_refraction_packet_contracts_reject_only_invalid_scopes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectFog,
         EffectShadow,
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectMaterialState,
     )
 
@@ -884,7 +884,7 @@ def test_fog_shadow_and_refraction_packet_contracts_reject_only_invalid_scopes()
 
 
 def test_fragment_shader_contains_the_compiled_branch_contracts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         _EffectProgramKey,
         _primitive_shaders,
     )

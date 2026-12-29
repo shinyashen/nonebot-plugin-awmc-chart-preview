@@ -29,7 +29,7 @@ def _signature(packets):
 
 
 def test_chart_steps_match_upstream_javascript_rounding():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_schedule import (
         chart_steps,
     )
 
@@ -39,7 +39,7 @@ def test_chart_steps_match_upstream_javascript_rounding():
 
 
 def test_same_step_phase_controls_admission_and_eviction():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_schedule import (
         END_EVICTED,
         EffectRequest,
         effect_sweep,

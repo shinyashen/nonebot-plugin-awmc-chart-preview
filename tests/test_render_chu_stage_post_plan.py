@@ -80,7 +80,7 @@ def _bloom() -> dict[str, Any]:
 
 def test_bloom2_reduces_by_four_until_minimum():
     """来源：bloom2Plan.test.ts，reduces by four..."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         bloom2_level_sizes,
     )
 
@@ -95,7 +95,7 @@ def test_bloom2_reduces_by_four_until_minimum():
 
 def test_bloom2_chooses_exact_reduction_for_quarter_steps():
     """来源：bloom2Plan.test.ts，chooses exact reduction..."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         Bloom2Image,
         build_bloom2_plan,
     )
@@ -113,7 +113,7 @@ def test_bloom2_chooses_exact_reduction_for_quarter_steps():
 
 def test_bloom2_builds_coarse_to_fine_blurred_levels():
     """来源：bloom2Plan.test.ts，builds bloom levels from coarsest..."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         Bloom2Image,
         build_bloom2_plan,
     )
@@ -148,7 +148,7 @@ def test_bloom2_builds_coarse_to_fine_blurred_levels():
 
 def test_bloom2_packs_shader_parameter_layout():
     """来源：bloom2Plan.test.ts，packs shader parameters..."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         lum_ext_params,
         build_bloom2_plan,
     )
@@ -291,7 +291,7 @@ _NEG_ZERO = 2147483648
 
 def test_bloom_reproduces_recorded_draw_sequence_fixture():
     """来源：bloomPlan.test.ts，reproduces recorded draw sequence..."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         BloomClear,
         build_bloom_plan,
     )
@@ -335,7 +335,7 @@ def test_bloom_reproduces_recorded_draw_sequence_fixture():
 
 def test_bloom_sizes_six_targets():
     """来源：bloomPlan.test.ts，sizes the six targets."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         bloom_target_sizes,
     )
 
@@ -353,7 +353,7 @@ def test_bloom_sizes_six_targets():
 
 def test_bloom_weights_normalised_half_kernel():
     """来源：bloomPlan.test.ts，weights normalised half-kernel."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         bloom_weights,
     )
 
@@ -368,7 +368,7 @@ def test_bloom_weights_normalised_half_kernel():
 
 def test_bloom_streak_sine_cosine_track_real_functions():
     """来源：bloomPlan.test.ts，streak direction sine/cosine."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         bloom_sine,
         bloom_cosine,
     )
@@ -383,7 +383,7 @@ def test_bloom_streak_sine_cosine_track_real_functions():
 
 def test_bloom_disabled_glow_clears_and_skips_blur():
     """来源：bloomPlan.test.ts，without glow clears/skips blur."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         BloomDraw,
         BloomClear,
         build_bloom_plan,
@@ -405,7 +405,7 @@ def test_bloom_disabled_glow_clears_and_skips_blur():
 
 def test_bloom_star_draws_follow_count_and_rotation():
     """来源：bloomPlan.test.ts，star count and rotation."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         BloomDraw,
         build_bloom_plan,
     )
@@ -438,7 +438,7 @@ def _mlaa_texel(area, tile: int, k: int, y: int, x: int) -> tuple[int, int]:
 
 def test_mlaa_area_is_5x5_tiles_one_texel_wider():
     """来源：mlaaArea.test.ts，5x5 grid tile size."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         MLAA_DISTANCES,
         build_mlaa_area,
     )
@@ -451,7 +451,7 @@ def test_mlaa_area_is_5x5_tiles_one_texel_wider():
 
 def test_mlaa_area_empty_tiles_and_half_limit():
     """来源：mlaaArea.test.ts，empty tiles/max half."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         build_mlaa_area,
     )
 
@@ -467,7 +467,7 @@ def test_mlaa_area_empty_tiles_and_half_limit():
 
 def test_mlaa_area_first_row_closed_form():
     """来源：mlaaArea.test.ts，first-row closed form."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         build_mlaa_area,
     )
 
@@ -483,7 +483,7 @@ def test_mlaa_area_first_row_closed_form():
 
 def test_mlaa_area_is_transpose_sum_of_triangle():
     """来源：mlaaArea.test.ts，transpose-sum tile identity."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         build_mlaa_area,
     )
 
@@ -500,7 +500,7 @@ def test_mlaa_area_is_transpose_sum_of_triangle():
 
 def test_mlaa_area_avoids_reciprocal_rounding_boundaries():
     """来源：mlaaArea.test.ts，rounding-boundary margin."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         MLAA_DISTANCES,
     )
 

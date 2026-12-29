@@ -27,7 +27,7 @@ def _pack_with(entries: list[dict[str, object]], payload: bytes) -> bytes:
 
 
 def test_play_camera_and_note_projection_math_are_stable():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         depth_at,
         lane_position,
         camera_view_projection,
@@ -43,12 +43,13 @@ def test_play_camera_and_note_projection_math_are_stable():
 
 
 def test_ex_note_variants_distinguish_first_and_repeated_position():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
-        _note_model_flags,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         LxchuNote,
         LxchuObjectKind,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
+        _note_model_flags,
     )
 
     notes = (
@@ -62,7 +63,7 @@ def test_ex_note_variants_distinguish_first_and_repeated_position():
 
 
 def test_hud_bitmap_font_uses_sorted_codepoint_lookup():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _HudFont,
     )
 
@@ -88,7 +89,7 @@ def test_hud_bitmap_font_uses_sorted_codepoint_lookup():
 
 
 def test_render_state_map_keeps_last_command_for_each_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         _commands,
     )
 
@@ -109,7 +110,7 @@ def test_render_state_map_keeps_last_command_for_each_state():
 def test_frame_clear_restores_write_masks_before_depth_clear():
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
 
@@ -154,7 +155,7 @@ def test_frame_clear_restores_write_masks_before_depth_clear():
 def test_alpha_test_and_color_mask_render_state_are_consumed():
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         _alpha_test_state,
         _color_mask_state,
         _scene_effect_packets,
@@ -178,7 +179,7 @@ def test_alpha_test_and_color_mask_render_state_are_consumed():
 
 
 def test_stage_hidden_field_plan_matches_session_not_background_visibility():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         FieldDrawPlan,
         field_draw_plan,
         resolve_field_line_color,
@@ -238,10 +239,10 @@ def test_stage_hidden_field_plan_matches_session_not_background_visibility():
 
 
 def test_field_static_draw_uses_pack_model_key_and_mesh_sort_fields():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         _field_static_drawables,
     )
 
@@ -312,7 +313,7 @@ def test_field_static_draw_uses_pack_model_key_and_mesh_sort_fields():
 
 
 def test_field_draw_rounding_and_sort_input_validation_are_distinct():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         _field_sort_numbers,
         _field_render_numbers,
     )
@@ -326,13 +327,14 @@ def test_field_draw_rounding_and_sort_input_validation_are_distinct():
 
 
 def test_scroll_is_depth_scale_not_sfl_time_integral():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
-        effective_note_ms,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         LxchuBpmEvent,
         LxchuTimeline,
         LxchuScrollEvent,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
+        effective_note_ms,
     )
 
     timeline = LxchuTimeline(
@@ -347,10 +349,10 @@ def test_scroll_is_depth_scale_not_sfl_time_integral():
 
 
 def test_compact_note_mesh_infers_rgba8_colour_and_u16_indices():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.scene import (
         read_mesh,
     )
 
@@ -396,10 +398,10 @@ def test_compact_note_mesh_infers_rgba8_colour_and_u16_indices():
 
 
 def test_compact_note_mesh_reads_rgba8_colour_with_second_uv_set():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.scene import (
         read_mesh,
     )
 
@@ -445,7 +447,7 @@ def test_compact_note_mesh_reads_rgba8_colour_with_second_uv_set():
 
 
 def test_hud_primitive_column_layout_matches_pack_counts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _primitive_columns,
     )
 
@@ -459,9 +461,6 @@ def test_hud_primitive_column_layout_matches_pack_counts():
 
 
 def test_autoplay_sfx_cue_mapping_covers_note_families():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
-        cue_for_judgment,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501  # noqa: E501
         LxchuAir,
         LxchuNote,
@@ -470,6 +469,10 @@ def test_autoplay_sfx_cue_mapping_covers_note_families():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
         LxchuJudgment,
         LxchuJudgeComponent,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
+        cue_for_judgment,
     )
 
     def cue(

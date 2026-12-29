@@ -15,11 +15,11 @@ from chu_note_draw_harness import (
 
 
 def test_write_band_draws_packs_vertices_and_preserves_buffer_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.bands_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.bands_runtime import (
         BandDraw,
         BandVertex,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_gpu_bridge import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_gpu_bridge import (
         write_band_draws,
     )
 
@@ -86,7 +86,7 @@ def test_write_band_draws_packs_vertices_and_preserves_buffer_order():
 
 
 def test_production_factory_uses_upstream_default_capacities_and_pass_sorts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_gpu_bridge import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_gpu_bridge import (
         create_production_note_renderer,
     )
 
@@ -109,7 +109,7 @@ def test_production_factory_uses_upstream_default_capacities_and_pass_sorts():
 
 
 def test_prepared_scene_draws_maps_pass_key_depth_and_action():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_gpu_bridge import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_gpu_bridge import (
         prepared_scene_draws,
     )
 
@@ -148,7 +148,7 @@ def test_color_mesh_uses_normalized_ubyte_native_attributes(
     uv1_enabled,
 ):
     """packed RGBA8 必须按 normalized ubyte 绑定，不能误作 4 个 float。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )

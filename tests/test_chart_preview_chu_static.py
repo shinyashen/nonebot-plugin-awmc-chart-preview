@@ -40,19 +40,20 @@ def _text_reply(text: str, user_id: int = 12345678) -> Message:
 
 @pytest.fixture
 async def chu_env(tmp_path: Path, monkeypatch):
-    from nonebot_plugin_awmc_helper.core import store
     from nonebot_plugin_awmc_helper.core.binding import binding_service
     from nonebot_plugin_awmc_helper.core.chunithm_songs import chu_song_service
     from nonebot_plugin_awmc_helper.core.games.protocol import GAME_CHUNITHM
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import (
+
+    from nonebot_plugin_awmc_helper.core import store
+    from nonebot_plugin_awmc_chart_preview import (
         matchers,
         chu_video,
         chu_static,
     )
-    from nonebot_plugin_awmc_helper.core.render.chu.sdvx_chart import SdvxPreview
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
+    from nonebot_plugin_awmc_chart_preview.chunithm.sdvx_chart import SdvxPreview
 
     store.set_db_file(tmp_path / "awmc.db")
     await store.init_db()
@@ -86,7 +87,7 @@ async def chu_env(tmp_path: Path, monkeypatch):
         return True
 
     async def _fake_render(target):
-        from nonebot_plugin_awmc_helper.plugins.chart_preview.chu_video import (
+        from nonebot_plugin_awmc_chart_preview.chu_video import (
             ChuVideoPreview,
         )
 
@@ -145,7 +146,7 @@ def _expect_progress(ctx, event, bot) -> None:
 @pytest.mark.asyncio
 async def test_shared_command_routes_chu_master_to_video(app: App, chu_env):
     """中二视图与舞萌共用入口，成功消息仍为媒体 + 歌曲信息 + 提示三段。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     event = fake_group_message_event_v11(message="谱面预览 紫+3")
     async with app.test_matcher(chart_preview) as ctx:
@@ -169,7 +170,7 @@ async def test_shared_command_routes_chu_master_to_video(app: App, chu_env):
 @pytest.mark.asyncio
 async def test_shared_command_handles_chu_black_ultima_prefix(app: App, chu_env):
     """黑前缀映射 ULTIMA，并直接进入动态渲染。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     event = fake_group_message_event_v11(message="谱面预览 黑+3")
     async with app.test_matcher(chart_preview) as ctx:
@@ -186,7 +187,7 @@ async def test_shared_command_handles_chu_black_ultima_prefix(app: App, chu_env)
 @pytest.mark.asyncio
 async def test_shared_command_we_prefix_by_entry_id(app: App, chu_env):
     """WE+资源号直达 WE-only 条目。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     event = fake_group_message_event_v11(message="谱面预览 WE+8090")
     async with app.test_matcher(chart_preview) as ctx:
@@ -208,8 +209,8 @@ async def test_chu_video_renderer_receives_chart_resource_id(
     chu_env, tmp_path, monkeypatch, text, expected_id
 ):
     """普通谱用曲 id；WE 用 WE 条目 id，宿主 id 不能拿来取 chart_5。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
 
@@ -244,7 +245,7 @@ async def test_chu_video_renderer_receives_chart_resource_id(
 @pytest.mark.asyncio
 async def test_shared_command_we_without_static_link_still_renders(app: App, chu_env):
     """动态渲染只依赖 lxchu，不再被 sdvx chart_link 缺失挡住。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     event = fake_group_message_event_v11(message="谱面预览 WE+3")
     async with app.test_matcher(chart_preview) as ctx:
@@ -261,7 +262,7 @@ async def test_shared_command_we_without_static_link_still_renders(app: App, chu
 @pytest.mark.asyncio
 async def test_shared_command_we_multiple_lists_ids(app: App, chu_env):
     """同曲多张 WE 不擅自选一张，列表让用户用 WE+<we_id> 消歧。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     event = fake_group_message_event_v11(message="谱面预览 WE+Random")
     expected = (
@@ -287,7 +288,7 @@ async def test_green_yellow_are_valid_dynamic_difficulties(
     app: App, chu_env, prefix: str, difficulty: int
 ):
     """绿/黄即使静态源缺图，也仍能走 lxchu 动态预览。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     event = fake_group_message_event_v11(message=f"谱面预览 {prefix}+3")
     async with app.test_matcher(chart_preview) as ctx:
@@ -311,7 +312,8 @@ async def test_static_cp0_path_remains_available_as_library_api(
 ):
     """CP1 不删除 CP0 领域能力；来源补图后仍可直接调用静态加载器。"""
     from nonebot_plugin_awmc_helper.core.chunithm_songs import chu_song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_static
+
+    from nonebot_plugin_awmc_chart_preview import chu_static
 
     hit = await chu_song_service.resolve_id(3)
     assert hit is not None
@@ -328,7 +330,7 @@ async def test_shared_command_chu_video_falls_back_to_media_plus_text(
     app: App, chu_env, monkeypatch
 ):
     """协议端不支持合并转发时，中二视频同样降级为「视频 + 文本」。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers, chart_preview
+    from nonebot_plugin_awmc_chart_preview import matchers, chart_preview
 
     async def _no_forward(bot, entries, *, group_id=None, user_id=None):
         return False
@@ -366,11 +368,11 @@ async def test_shared_command_chu_video_failure_prefers_static_fallback(
 ):
     from nonebot.exception import FinishedException
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import (
+    from nonebot_plugin_awmc_chart_preview import (
         matchers,
         chart_preview,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartVideoResourceError,
     )
 

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 
 def test_note_objects_order_by_spawn_record_and_secondary_first():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.lifecycle_model import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.lifecycle_model import (
         note_objects,
     )
 
@@ -36,7 +36,7 @@ def test_note_objects_order_by_spawn_record_and_secondary_first():
 
 
 def test_lifecycle_model_events_order_deduplicate_and_track_phase():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.lifecycle_model import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.lifecycle_model import (
         PHASE_TICK,
         PHASE_SPAWN,
         PHASE_REMOVE,

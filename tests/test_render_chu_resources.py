@@ -9,7 +9,7 @@ import pytest
 
 
 def test_resource_store_caches_successful_download(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartResourceStore,
     )
 
@@ -28,7 +28,7 @@ def test_resource_store_caches_successful_download(tmp_path):
 
 
 def test_resource_store_rejects_empty_response(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartResourceStore,
         ChartVideoResourceError,
     )
@@ -43,7 +43,7 @@ def test_resource_store_rejects_empty_response(tmp_path):
 
 
 def test_video_source_revision_includes_effects_manifest_and_handles_none():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         effect_manifest_sha256,
         build_video_source_revision,
     )
@@ -111,7 +111,7 @@ def test_video_source_revision_includes_effects_manifest_and_handles_none():
 
 
 def test_optional_revision_digest_distinguishes_404_from_server_failure(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartResourceStore,
         ChartVideoResourceError,
     )
@@ -136,7 +136,7 @@ def test_optional_revision_digest_distinguishes_404_from_server_failure(tmp_path
 
 def test_resource_error_preserves_status_across_worker_pickle():
     """Pebble 传播异常时仍须保留 404/410，供缓存失效策略分流。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartVideoResourceError,
     )
 
@@ -148,7 +148,7 @@ def test_resource_error_preserves_status_across_worker_pickle():
 
 
 def test_chart_assets_only_treats_explicit_missing_as_absent(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartResourceStore,
         ChartVideoResourceError,
     )
@@ -184,7 +184,7 @@ def test_chart_assets_only_treats_explicit_missing_as_absent(tmp_path):
 
 
 def test_effect_manifest_revision_revalidates_same_release(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         EngineManifest,
         ChartResourceStore,
     )
@@ -215,10 +215,10 @@ def test_effect_manifest_revision_revalidates_same_release(tmp_path):
 
 
 def test_no_possible_effects_downloads_no_bundles():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         load_effect_bundle_set,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_decoder import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_decoder import (
         EffectResourceManifest,
     )
 
@@ -235,8 +235,8 @@ def test_no_possible_effects_downloads_no_bundles():
 
 
 def test_engine_assets_without_effects_remains_fingerprintable():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import Pack
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import Pack
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         EngineAssets,
         EngineManifest,
     )
@@ -258,11 +258,11 @@ def test_engine_assets_without_effects_remains_fingerprintable():
 
 
 def test_hud_file_sources_are_resolved_and_included_in_asset_fingerprint():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         EngineAssets,
         EngineManifest,
         _load_hud_texture_files,
@@ -351,13 +351,13 @@ def _pack(entries: dict[str, bytes]) -> bytes:
 def test_effect_bundles_follow_graph_mapping_and_texture_sha_contract():
     from dataclasses import replace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import Pack
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import Pack
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         EngineAssets,
         EngineManifest,
         load_effect_bundle_set,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_decoder import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_decoder import (
         EffectManifestEntry,
         EffectResourceManifest,
     )
@@ -470,10 +470,10 @@ def test_effect_bundles_follow_graph_mapping_and_texture_sha_contract():
 
 
 def test_effect_bundle_selection_rejects_unbundled_required_graph():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         select_effect_bundle_urls,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_decoder import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_decoder import (
         EffectFormatError,
         EffectManifestEntry,
         EffectResourceManifest,
@@ -495,10 +495,10 @@ def test_effect_bundle_selection_rejects_unbundled_required_graph():
 
 
 def test_effect_bundle_selection_is_driven_by_requested_resource_mapping():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         select_effect_bundle_urls,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_decoder import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_decoder import (
         EffectManifestEntry,
         EffectResourceManifest,
     )

@@ -82,7 +82,7 @@ class _Context:
         self.clock.current = value
 
     def get_output_timestamp(self):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
             AudioTimestamp,
         )
 
@@ -100,7 +100,7 @@ class _Context:
 
 
 def _fake_context(frames: int = 48000 * 10) -> tuple[_Context, object]:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
         MusicBuffer,
     )
 
@@ -113,7 +113,7 @@ def _player(
     *,
     initial_seconds: float = 0.0,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
         create_music_player,
     )
 
@@ -277,7 +277,7 @@ def test_music_ends_at_last_frame_and_stops_wanting_playback():
 
 
 def test_music_reports_unready_output_clock_as_pending():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
         MusicOutputPending,
         is_music_output_pending,
     )
@@ -302,7 +302,7 @@ def test_music_dispose_stops_and_releases_sources():
 
 
 def test_music_rejects_invalid_buffer_rate_and_lead():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
         MusicBuffer,
         create_music_player,
     )
@@ -333,7 +333,7 @@ def test_music_rejects_invalid_buffer_rate_and_lead():
 
 
 def test_read_audio_output_time_handles_pending_and_clamps_to_current_time():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_music import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_music import (
         AudioTimestamp,
         read_audio_output_time,
     )

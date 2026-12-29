@@ -147,7 +147,7 @@ LOCATIONS = {
 
 
 def test_compile_accepts_complete_and_rejects_missing_or_invalid_states():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         DeviceStateError,
         compile_device_state,
     )
@@ -172,7 +172,7 @@ def test_compile_accepts_complete_and_rejects_missing_or_invalid_states():
 
 
 def test_apply_uses_diff_cache_cull_alpha_separate_and_invalidate():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         create_device_state,
         compile_device_state,
     )
@@ -231,7 +231,7 @@ def test_apply_uses_diff_cache_cull_alpha_separate_and_invalidate():
 
 
 def test_uniform_upload_per_program_validation_and_other_tracker():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         DeviceStateError,
         create_device_state,
         compile_device_state,
@@ -286,7 +286,7 @@ def test_uniform_upload_per_program_validation_and_other_tracker():
 
 
 def test_stateful_random_sequence_preserves_applied_device_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         create_device_state,
         compile_device_state,
     )

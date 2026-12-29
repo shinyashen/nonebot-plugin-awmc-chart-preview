@@ -76,7 +76,7 @@ def _index_bytes(stage_id: int = 11) -> bytes:
 
 
 def test_parse_chunpack_prefix_extracts_only_line_metadata():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_metadata import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_metadata import (
         parse_stage_field_metadata,
     )
 
@@ -95,7 +95,7 @@ def test_parse_chunpack_prefix_extracts_only_line_metadata():
 
 
 def test_store_uses_range_and_caches_without_texture_tier(tmp_path: Path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_metadata import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_metadata import (
         StageMetadataStore,
     )
 
@@ -133,7 +133,7 @@ def test_store_uses_range_and_caches_without_texture_tier(tmp_path: Path):
 
 
 def test_revalidate_refreshes_core_metadata_at_same_url(tmp_path: Path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_metadata import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_metadata import (
         StageMetadataStore,
     )
 
@@ -179,7 +179,7 @@ def test_revalidate_refreshes_core_metadata_at_same_url(tmp_path: Path):
 
 
 def test_rejects_meta_id_mismatch():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_metadata import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_metadata import (
         StageMetadataError,
         parse_stage_meta_prefix,
     )

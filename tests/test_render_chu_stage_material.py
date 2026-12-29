@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage material 参数布局、纹理角色与 UV transform 测试。"""
 
 from __future__ import annotations
@@ -90,7 +89,7 @@ def _texture(
 
 
 def test_material_light_model_fresnel_and_parameter_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         stage_material,
     )
 
@@ -159,7 +158,7 @@ def test_material_light_model_fresnel_and_parameter_order():
 
 @pytest.mark.parametrize("sets", [[], [0], [1], [0, 1]])
 def test_material_retains_uv_declarations_without_base_textures(sets):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         stage_material,
     )
 
@@ -177,7 +176,7 @@ def test_material_retains_uv_declarations_without_base_textures(sets):
 
 
 def test_material_texture_roles_uv_transform_and_normal_decoding():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         stage_material,
     )
 
@@ -260,7 +259,7 @@ def test_material_texture_roles_uv_transform_and_normal_decoding():
 
 
 def test_material_fog_scattering_and_specular_modes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         stage_material,
     )
 
@@ -283,7 +282,7 @@ def test_material_fog_scattering_and_specular_modes():
 
 
 def _material(blend_maps=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         IDENTITY_TRANSFORM,
         StageMaterial,
         StageSpecularMap,
@@ -324,16 +323,16 @@ def _material(blend_maps=None):
 
 
 def test_uv_transforms_offsets_animation_and_blend_map_routing():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvTrack,
         UvAnimation,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         StageBlendMap,
         StageUvTransforms,
         stage_uv_transforms,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material_uv import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material_uv import (
         StageUvBinding,
         StageMaterialUvState,
     )

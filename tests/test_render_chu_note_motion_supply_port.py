@@ -8,7 +8,7 @@ import pytest
 
 
 def _pack(models, resources=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -50,7 +50,7 @@ def _animation(resource, *, loop=True):
 
 
 def test_motion_supply_pause_clock_purity_and_unbound_models():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
         MotionBinding,
         motion_seed,
@@ -116,7 +116,7 @@ def test_motion_supply_pause_clock_purity_and_unbound_models():
 
 
 def test_motion_supply_shared_frame_and_required_bindings():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         create_motion_supply,
     )
 
@@ -179,14 +179,14 @@ def test_motion_supply_shared_frame_and_required_bindings():
         supply.at(
             math.nan,
             __import__(
-                "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock",
+                "nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock",
                 fromlist=["MotionTick"],
             ).MotionTick(0.5, False),
         )("note/model/146")
 
 
 def test_motion_supply_recording_only_clocks_and_resource_checks():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
         MotionClockError,
         create_motion_supply,

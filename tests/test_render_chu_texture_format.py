@@ -39,7 +39,7 @@ BARE = {
 
 
 def _signals(**values):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceSignals,
     )
 
@@ -47,7 +47,7 @@ def _signals(**values):
 
 
 def test_texture_target_selection_and_overrides():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         TextureChoice,
         choose_texture_target,
     )
@@ -97,7 +97,7 @@ def test_texture_target_selection_and_overrides():
     ],
 )
 def test_mobile_device_detection(data_mobile, agent, expected):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         is_mobile_device,
     )
 
@@ -111,7 +111,7 @@ def test_mobile_device_detection(data_mobile, agent, expected):
 
 
 def test_read_device_signals_reads_extensions_memory_mobile_and_texture_limit():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceSignals,
         DeviceEnvironment,
         read_device_signals,

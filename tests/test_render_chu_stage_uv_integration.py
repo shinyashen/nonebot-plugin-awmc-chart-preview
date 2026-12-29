@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage ``model/uvAnimation.ts`` 与节点/模型资源状态组合合同。"""
 
 from __future__ import annotations
@@ -9,7 +8,7 @@ import numpy as np
 
 
 def _uv_animation(values=(0.25, 0.5, 1.0, 1.0)):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvTrack,
         UvAnimation,
     )
@@ -30,10 +29,10 @@ def _uv_animation(values=(0.25, 0.5, 1.0, 1.0)):
 
 
 def _node(model, *, node_type=6001001, flags=0):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         TextureElement,
         AnimationElement,
     )
@@ -86,10 +85,10 @@ def _shape(name, textures=()):
 def test_uv_integration_binds_model_draws_rebinds_resources_and_publishes_offsets(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_material_uv,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material_uv import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material_uv import (
         apply_model_uv,
     )
 
@@ -149,10 +148,10 @@ def test_uv_integration_binds_model_draws_rebinds_resources_and_publishes_offset
 
 
 def test_uv_integration_no_texture_and_latent_animation(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_material_uv,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material_uv import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material_uv import (
         apply_model_uv,
     )
 
@@ -191,7 +190,7 @@ def test_uv_integration_no_texture_and_latent_animation(monkeypatch):
 
 
 def test_uv_instance_provider_without_animation_retains_identity():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material_uv import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material_uv import (
         apply_model_uv,
     )
 

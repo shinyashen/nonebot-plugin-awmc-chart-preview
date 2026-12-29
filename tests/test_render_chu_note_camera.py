@@ -11,7 +11,7 @@ def _bits(value: float) -> int:
 
 
 def test_note_camera_square_wide_portrait_and_caller_storage():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_camera import (
         NOTE_CAMERA,
         camera_view_projection,
     )
@@ -53,7 +53,7 @@ def test_note_camera_square_wide_portrait_and_caller_storage():
     ],
 )
 def test_note_camera_rejects_invalid_size(width, height):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_camera import (
         NOTE_CAMERA,
         camera_view_projection,
     )
@@ -63,7 +63,7 @@ def test_note_camera_rejects_invalid_size(width, height):
 
 
 def test_note_camera_rejects_bad_destination_and_template_invariants():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_camera import (
         NOTE_CAMERA,
         camera_view_projection,
     )

@@ -10,7 +10,7 @@ import pytest
 
 
 async def test_assets_url_keeps_stage_with_selected_release_and_override():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.asset_urls import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.asset_urls import (
         AssetDirectories,
         get_chunithm_assets_url,
     )
@@ -49,7 +49,7 @@ async def test_assets_url_keeps_stage_with_selected_release_and_override():
 
 
 async def test_assets_url_rejects_bad_manifest_and_directory_urls():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.asset_urls import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.asset_urls import (
         get_chunithm_assets_url,
     )
 
@@ -82,12 +82,12 @@ async def test_assets_url_rejects_bad_manifest_and_directory_urls():
 
 
 def test_shared_asset_host_urls_and_difficulty_restart_serialization():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.asset_urls import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.asset_urls import (
         get_chunithm_chart_url,
         get_chunithm_music_url,
         get_chunithm_jacket_url,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_query import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_query import (
         start_at_difficulty,
         serialize_chart_position,
     )

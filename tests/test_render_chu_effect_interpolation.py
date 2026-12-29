@@ -32,7 +32,7 @@ def _primitive_packet(
     *,
     current: bool,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         PrimitivePacket,
     )
 
@@ -82,7 +82,7 @@ def _particle_packet(
     *,
     current: bool,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         ParticlePacket,
     )
 
@@ -110,10 +110,10 @@ def _particle_packet(
 
 
 def test_effect_interpolation_matches_typescript_golden():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         _primitive_vertices,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_interpolation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_interpolation import (
         EFFECT_COLOR,
         EffectInterpolation,
     )

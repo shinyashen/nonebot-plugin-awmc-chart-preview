@@ -10,7 +10,7 @@ def _f32_bits(values):
 
 
 def test_math_matrix_public_exports_match_existing_binary32_primitives():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.math_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.math_matrix import (
         EffectCamera,
         scale_by,
         translate,
@@ -67,7 +67,7 @@ def test_math_matrix_public_exports_match_existing_binary32_primitives():
             1.0,
         ]
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_math,
     )
 
@@ -99,7 +99,7 @@ def test_math_matrix_public_exports_match_existing_binary32_primitives():
     assert requested[12:15] == [1.0, 2.0, 3.0]
 
     camera = EffectCamera(position=(0.0, 0.0, 10.0))
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.math_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.math_matrix import (
         camera_facing,
     )
 
@@ -109,7 +109,7 @@ def test_math_matrix_public_exports_match_existing_binary32_primitives():
 
 
 def test_math_trig_public_single_value_and_shared_pair_exports():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.math_trig import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.math_trig import (
         sin_angle_code,
         sin_cos_angle_code,
     )

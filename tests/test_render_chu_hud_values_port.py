@@ -8,7 +8,7 @@ import pytest
 
 
 def test_hud_gauge_rules_and_capacity_validation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_values import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_values import (
         HUD_GAUGE_RULES,
         resolve_hud_gauge,
     )
@@ -27,7 +27,7 @@ def test_hud_gauge_rules_and_capacity_validation():
 
 
 def test_hud_gauge_returns_fixed_cells_and_stock_input_variants():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_values import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_values import (
         resolve_hud_gauge,
         resolve_hud_stock_input,
     )

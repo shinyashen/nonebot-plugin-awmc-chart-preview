@@ -6,11 +6,11 @@ import pytest
 
 
 def test_render_state_commands_compile_to_shared_public_states():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         DeviceStateSet,
         compile_device_state,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_render_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_render_state import (
         effect_state_commands,
         particle_effect_state,
         primitive_effect_state,
@@ -41,10 +41,10 @@ def test_render_state_commands_compile_to_shared_public_states():
 
 
 def test_depth_render_states_follow_blend_rows_depth_gates_and_masks():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         BLEND_ROWS,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         BLEND_OP,
         ALPHA_REF,
         DST_BLEND,
@@ -54,7 +54,7 @@ def test_depth_render_states_follow_blend_rows_depth_gates_and_masks():
         DEPTH_TEST,
         DEPTH_WRITE,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_render_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_render_state import (
         BLEND_FACTORS,
         ALPHA_DESTINATION,
         ADDITIVE_DESTINATION,

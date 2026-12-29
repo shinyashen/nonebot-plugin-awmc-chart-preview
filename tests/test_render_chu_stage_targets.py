@@ -73,10 +73,10 @@ class _GL:
 
 
 def test_reflection_target_retains_size_reuses_unbinds_and_hdr_transitions():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageReflectionSizing,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_reflection_target import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_reflection_target import (
         create_stage_reflection_target,
     )
 
@@ -148,7 +148,7 @@ def test_reflection_target_retains_size_reuses_unbinds_and_hdr_transitions():
 
 
 def test_reflection_target_cleans_partial_allocation_on_incomplete_framebuffer():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_reflection_target import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_reflection_target import (
         create_stage_reflection_target,
     )
 
@@ -175,7 +175,7 @@ def test_reflection_target_cleans_partial_allocation_on_incomplete_framebuffer()
 
 
 def test_mirror_device_state_preserves_none_and_rewrites_face_culling():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         CULL,
         mirror_device_state,
         compile_device_state,
@@ -219,7 +219,7 @@ def test_mirror_device_state_preserves_none_and_rewrites_face_culling():
 
 
 def test_shadow_targets_clear_rim_reuse_prefix_and_release_retired_cascades():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_shadow_targets import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_shadow_targets import (
         create_stage_shadow_targets,
     )
 
@@ -276,7 +276,7 @@ def test_shadow_targets_clear_rim_reuse_prefix_and_release_retired_cascades():
     [{"complete": False}, {"fail_framebuffer": True}],
 )
 def test_shadow_target_allocation_failure_cleans_partial_resources(options):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_shadow_targets import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_shadow_targets import (
         create_stage_shadow_targets,
     )
 
@@ -298,7 +298,7 @@ def test_shadow_target_allocation_failure_cleans_partial_resources(options):
 
 
 def test_shadow_targets_retain_prefix_and_release_retired_cascades_before_reuse():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_shadow_targets import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_shadow_targets import (
         create_stage_shadow_targets,
     )
 

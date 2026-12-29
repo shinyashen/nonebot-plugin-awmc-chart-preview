@@ -6,7 +6,7 @@ import math
 
 
 def test_preview_live_state_notifies_only_changed_values_and_unsubscribes():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.preview_live_state import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.preview_live_state import (
         PreviewFrameStats,
         create_preview_live_state,
     )

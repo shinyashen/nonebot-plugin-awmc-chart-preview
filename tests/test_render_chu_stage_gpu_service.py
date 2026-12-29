@@ -208,7 +208,7 @@ def _pending_provider(
     camera: Any = None,
     effect_position: Any = None,
 ) -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageGpuFrameProvider,
     )
 
@@ -256,7 +256,7 @@ def _uploader(
     *,
     tier: str = "rgba8",
 ) -> Callable[[Any], Any]:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageUploadedPresentation,
     )
 
@@ -277,18 +277,18 @@ def _uploader(
 
 @pytest.mark.asyncio
 async def test_prepare_stage_gpu_presentation_attaches_provider_after_upload():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         StageFetchResponse,
         StageGpuPresentationScene,
         StageGpuBackgroundRenderer,
         StageGpuPresentationDevice,
         prepare_stage_gpu_presentation,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageTextureSignals,
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
     )
 
@@ -332,11 +332,11 @@ async def test_prepare_stage_gpu_presentation_attaches_provider_after_upload():
         current_url="https://assets.test/",
         device_signals=StageTextureSignals(),
         read_stage_pack=lambda _data: __import__(
-            "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack",
+            "nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack",
             fromlist=["read_stage_pack"],
         ).read_stage_pack(pack),
         read_texture_pack=lambda _data, _engine: __import__(
-            "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack",
+            "nonebot_plugin_awmc_chart_preview.chunithm.render.pack",
             fromlist=["read_pack"],
         ).read_pack(texture_pack, expected_engine="chunithm-stage"),
     )
@@ -370,17 +370,17 @@ async def test_prepare_stage_gpu_presentation_attaches_provider_after_upload():
 
 @pytest.mark.asyncio
 async def test_prepare_stage_gpu_presentation_cancel_does_not_upload_or_attach():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         StageFetchResponse,
         StageGpuPresentationScene,
         StageGpuPresentationDevice,
         prepare_stage_gpu_presentation,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageTextureSignals,
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
     )
 
@@ -434,17 +434,17 @@ async def test_prepare_stage_gpu_presentation_cancel_does_not_upload_or_attach()
 
 @pytest.mark.asyncio
 async def test_prepare_stage_gpu_presentation_rejects_missing_compiler_and_cleans_up():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         StageFetchResponse,
         StageGpuPresentationScene,
         StageGpuPresentationDevice,
         prepare_stage_gpu_presentation,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationError,
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
         StageUploadedPresentation,
     )
@@ -545,22 +545,22 @@ tap 384 0-3
 
 
 def test_service_wires_real_provider_under_show_stage_background(monkeypatch, tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import service
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import service
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuDraw,
         StageGpuFrame,
         StageGpuRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         compile_device_state,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         install_stage_uploader_factory,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageFrameResult,
         StageGpuFrameProvider,
     )
@@ -829,8 +829,8 @@ def test_service_show_stage_background_false_keeps_upload_lifecycle_without_draw
     monkeypatch,
     tmp_path,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import service
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import service
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageGpuFrameProvider,
     )
 
@@ -992,12 +992,12 @@ def test_service_show_stage_background_false_keeps_upload_lifecycle_without_draw
 
 
 def test_stage_texture_capabilities_and_caller_tiers_cover_all_formats():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         STAGE_TEXTURE_TIERS,
         read_stage_texture_signals,
         stage_texture_signals_for_tier,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         parse_stage_index,
         stage_asset_request,
     )
@@ -1110,10 +1110,10 @@ def test_stage_texture_capabilities_and_caller_tiers_cover_all_formats():
 def test_default_stage_uploader_factory_auto_discovers_and_allows_injection(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_gpu_service,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         StageGpuBackendUnavailable,
         install_stage_uploader_factory,
         resolve_stage_uploader_factory,
@@ -1161,11 +1161,11 @@ def test_default_stage_uploader_factory_auto_discovers_and_allows_injection(
 
 
 def test_service_default_factory_failure_is_not_silent(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import service
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.errors import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import service
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.errors import (
         ChartVideoUnsupportedError,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         StageGpuBackendUnavailable,
     )
 
@@ -1186,8 +1186,9 @@ def test_awmc_chu_worker_passes_deferred_stage_factory_and_options(
     tmp_path,
 ):
     import awmc_chu_worker
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import service
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import service
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         install_stage_uploader_factory,
     )
 
@@ -1250,13 +1251,14 @@ async def test_chu_video_submit_and_cancel_jobs_carry_stage_upload_defaults(
     tmp_path,
     cancelled,
 ):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
     from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
         ChuSongData,
         ChuChartData,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
 

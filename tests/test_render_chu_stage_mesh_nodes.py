@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 100/106/204 网格节点的纯求值与 draw packet 测试。"""
 
 from __future__ import annotations
@@ -55,7 +54,7 @@ def _identity() -> np.ndarray:
 
 
 def _node(graph: _Graph, node_type: int, settings: int):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
 
@@ -109,10 +108,10 @@ def _attach_color_and_texture(
     resource: int,
     textures: int = 1,
 ) -> tuple[SimpleNamespace, SimpleNamespace]:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         create_elements,
     )
 
@@ -139,7 +138,7 @@ def _mesh_node(
     resource: int = 7,
     textures: int = 1,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         ColorElement,
         TextureElement,
         create_elements,
@@ -162,10 +161,10 @@ def _mesh_node(
 
 
 def test_primitive3d_builds_quads_rewrites_uvs_and_exports_a_stable_packet():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         NODE_UPDATED,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_mesh import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_mesh import (
         BLANK_TEXTURE,
         PRIMITIVE_3D_TYPE,
         StageMeshPacket,
@@ -175,7 +174,7 @@ def test_primitive3d_builds_quads_rewrites_uvs_and_exports_a_stable_packet():
         stage_primitive3d,
         stage_texture_binding,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         vertex_colour,
     )
 
@@ -250,11 +249,11 @@ def test_primitive3d_builds_quads_rewrites_uvs_and_exports_a_stable_packet():
 
 
 def test_primitive3d_normal_layout_tracks_holder_colour_and_uvs():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_mesh import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_mesh import (
         PRIMITIVE_3D_TYPE,
         primitive3d_node,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         vertex_colour,
     )
 
@@ -285,12 +284,12 @@ def test_primitive3d_normal_layout_tracks_holder_colour_and_uvs():
 
 
 def test_solid_builds_sphere_box_ring_and_cylinder_and_deferred_uvs():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_mesh import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_mesh import (
         SOLID_TYPE,
         solid_node,
         stage_primitive3d,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         vertex_colour,
     )
 
@@ -351,17 +350,17 @@ def test_solid_builds_sphere_box_ring_and_cylinder_and_deferred_uvs():
 
 
 def test_multi_primitive_uses_authored_strip_colours_and_planar_bounds():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         create_elements,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_mesh import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_mesh import (
         MULTI_PRIMITIVE_TYPE,
         multi_primitive_node,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         vertex_colour,
     )
 

@@ -9,7 +9,7 @@ import pytest
 
 
 def _particle(resource_id=23, instance_id=0, key="0", **overrides):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         ParticlePacket,
     )
 
@@ -48,7 +48,7 @@ def _particle(resource_id=23, instance_id=0, key="0", **overrides):
 
 
 def _primitive(resource_id=25, instance_id=0, key="0"):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         PrimitivePacket,
     )
 
@@ -72,10 +72,10 @@ def _primitive(resource_id=25, instance_id=0, key="0"):
 
 
 def test_particle_rings_are_shared_lazy_and_expand_to_sixteen_float_groups():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         particle_tangent_rings,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_publish import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_publish import (
         create_particle_rings,
     )
 
@@ -92,7 +92,7 @@ def test_particle_rings_are_shared_lazy_and_expand_to_sixteen_float_groups():
 
 
 def test_effect_publisher_reuses_slots_refreshes_fog_and_shares_rings():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_publish import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_publish import (
         create_particle_rings,
         create_effect_publisher,
     )
@@ -130,7 +130,7 @@ def test_effect_publisher_reuses_slots_refreshes_fog_and_shares_rings():
 
 
 def test_effect_publisher_sort_reset_and_primitive_slot_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_publish import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_publish import (
         create_effect_publisher,
     )
 
@@ -170,7 +170,7 @@ def test_effect_publisher_sort_reset_and_primitive_slot_order():
 
 
 def test_effect_publisher_rejects_a_truncated_birth_slice():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_publish import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_publish import (
         create_effect_publisher,
     )
 
@@ -186,13 +186,13 @@ def test_effect_publisher_rejects_a_truncated_birth_slice():
 
 
 def test_effect_publisher_caches_live_texture_conversions_and_rejects_unknown_player():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         Sampler,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_publish import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_publish import (
         create_effect_publisher,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectBinding,
         effect_player_layer,
     )

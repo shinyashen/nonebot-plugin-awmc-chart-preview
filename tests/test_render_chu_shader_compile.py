@@ -83,7 +83,7 @@ class _Gl:
 
 
 def _sources():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.shader_compile import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.shader_compile import (
         ProgramSource,
     )
 
@@ -95,7 +95,7 @@ def _sources():
 
 @pytest.mark.asyncio
 async def test_shader_parallel_compile_waits_for_completion_before_status():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.shader_compile import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.shader_compile import (
         compile_programs,
     )
 
@@ -111,7 +111,7 @@ async def test_shader_parallel_compile_waits_for_completion_before_status():
 
 @pytest.mark.asyncio
 async def test_shader_compile_without_parallel_extension():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.shader_compile import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.shader_compile import (
         compile_programs,
     )
 
@@ -122,7 +122,7 @@ async def test_shader_compile_without_parallel_extension():
 
 @pytest.mark.asyncio
 async def test_shader_link_failure_reports_log_and_releases_every_object():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.shader_compile import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.shader_compile import (
         compile_programs,
     )
 

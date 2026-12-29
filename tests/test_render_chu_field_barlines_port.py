@@ -8,10 +8,10 @@ import numpy as np
 
 
 def test_barline_positions_reuse_capacity_and_apply_window_and_depth_filters():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_barlines import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_barlines import (
         BAR_CAPACITY,
         create_barline_positions,
     )
@@ -38,15 +38,16 @@ def test_barline_positions_reuse_capacity_and_apply_window_and_depth_filters():
 
 
 def test_barline_positions_adapt_lxchu_timeline_without_changing_result():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
-        ScrollTable,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         LxchuBpmEvent,
         LxchuTimeline,
         LxchuSpeedEvent,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_barlines import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
+        ScrollTable,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_barlines import (
         create_barline_positions,
     )
 
@@ -66,7 +67,7 @@ def test_barline_positions_adapt_lxchu_timeline_without_changing_result():
 
 
 def test_barline_scale_uses_double_precision_before_float32_result():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_barlines import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_barlines import (
         barline_scale,
     )
 

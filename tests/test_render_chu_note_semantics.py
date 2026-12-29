@@ -11,11 +11,11 @@ ROOT = Path(__file__).parents[1]
 
 
 def test_motion_supply_uses_model_clock_ranges_and_pause_gate():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
         MotionBinding,
         motion_seed,
@@ -78,11 +78,11 @@ def test_motion_supply_uses_model_clock_ranges_and_pause_gate():
 
 
 def test_note_material_rejects_model_material_mismatch():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_material import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_material import (
         NoteMaterialError,
         read_note_model_materials,
     )

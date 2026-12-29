@@ -210,10 +210,10 @@ def _texture_pack() -> bytes:
 
 
 async def test_load_chunithm_assets_fetches_texture_tier_and_compiles_programs():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.assets_loader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.assets_loader import (
         load_chunithm_assets,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         TextureChoice,
     )
 
@@ -258,10 +258,10 @@ async def test_load_chunithm_assets_fetches_texture_tier_and_compiles_programs()
 
 
 async def test_load_chunithm_assets_retains_non_texture_entries_without_split():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.assets_loader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.assets_loader import (
         load_chunithm_assets,
     )
 
@@ -294,7 +294,7 @@ async def test_load_chunithm_assets_errors_clean_up_uploaded_textures(
     exception: type[Exception],
     message: str,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.assets_loader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.assets_loader import (
         load_chunithm_assets,
     )
 

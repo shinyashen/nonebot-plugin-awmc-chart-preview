@@ -18,7 +18,7 @@ def _record(**overrides):
 
 
 def test_model_flags_plain_and_marked_families():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_model_flags import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_model_flags import (
         model_flags,
     )
 
@@ -36,7 +36,7 @@ def test_model_flags_plain_and_marked_families():
 
 
 def test_model_flags_alternate_and_attached_air():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_model_flags import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_model_flags import (
         model_flags,
         attached_air,
     )

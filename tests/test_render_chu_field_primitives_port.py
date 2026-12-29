@@ -9,7 +9,7 @@ import pytest
 
 
 def test_field_matrix_layout_roundtrips_row_and_affine_data():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_primitives import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_primitives import (
         affine_to_webgl,
         matrix_to_webgl,
     )
@@ -60,7 +60,7 @@ def test_field_matrix_layout_roundtrips_row_and_affine_data():
 
 
 def test_field_wall_selects_z_and_unpacks_vertices_and_colors():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_primitives import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_primitives import (
         FieldWallData,
         wall_z,
         wall_attributes,

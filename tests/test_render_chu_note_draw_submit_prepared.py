@@ -79,7 +79,7 @@ def _two_part(passes=(2, 2), animated=False):
 
 
 def _order(epoch=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteFrameOrder,
     )
 
@@ -115,7 +115,7 @@ def _scene_order(entries):
 
 
 def _renderer(gl, pack, **over):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_renderer import (
         create_note_renderer,
     )
 
@@ -340,7 +340,7 @@ def test_reads_clock_for_prepared_draw_only_when_requested(
     time_draws,
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         note_renderer as module,
     )
 

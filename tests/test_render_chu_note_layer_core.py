@@ -21,7 +21,7 @@ class _Timeline:
 
 
 def _intervals(per_record, *, from_step=0, to_step=1000):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.appear import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.appear import (
         VisibleIntervals,
     )
 
@@ -50,14 +50,15 @@ def _intervals_of(table):
 
 
 def test_active_set_removal_boundaries_and_parallel_column_validation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.active import (
-        ActiveSet,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.appear import (
-        VisibleIntervals,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_note_visibility import (  # noqa: E501
         removal_step,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.active import (
+        ActiveSet,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.appear import (
+        VisibleIntervals,
     )
 
     table = VisibleIntervals(
@@ -106,16 +107,16 @@ def test_active_set_removal_boundaries_and_parallel_column_validation():
 
 
 def test_appear_scan_empty_score_and_long_air_grid_end():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.appear import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.appear import (
         record_end_ms,
         compute_appear,
         steps_for_score,
         first_appear_times,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimelineScore,
     )
 
@@ -145,7 +146,7 @@ def test_appear_scan_empty_score_and_long_air_grid_end():
 
 
 def test_compute_end_last_judge_and_unjudged_fallback():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.end import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.end import (
         UNJUDGED_GRACE_SECONDS,
         compute_end,
     )
@@ -218,7 +219,7 @@ def test_compute_end_last_judge_and_unjudged_fallback():
 
 
 def test_ground_runs_join_parts_and_cover_visible_bands():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.ground_runs import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.ground_runs import (
         GROUND_MAIN_PART,
         GROUND_TAIL_PART,
         cover_runs,
@@ -286,11 +287,11 @@ def test_ground_runs_join_parts_and_cover_visible_bands():
 
 
 def test_model_states_show_transitions_ground_parts_and_band_modes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.ground_runs import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.ground_runs import (
         GROUND_MAIN_PART,
         GROUND_TAIL_PART,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.model_states import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.model_states import (
         create_model_states,
     )
 
@@ -397,7 +398,7 @@ def test_model_states_show_transitions_ground_parts_and_band_modes():
 
 
 def test_judge_visibility_attributes_parts_and_validates_columns():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.visibility import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.visibility import (
         compute_judge_visibility,
     )
 
@@ -465,10 +466,10 @@ def test_judge_visibility_attributes_parts_and_validates_columns():
 
 
 def test_extap_clock_loop_boundaries_and_input_validation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.extap_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.extap_clock import (
         extap_frame,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
     )
 

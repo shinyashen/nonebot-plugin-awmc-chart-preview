@@ -4,7 +4,7 @@ from __future__ import annotations
 
 
 def test_stage_model_shader_preserves_layout_and_all_material_branches():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_model_shader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_model_shader import (
         STAGE_MAX_BONES,
         STAGE_ATTRIBUTES,
         STAGE_MODEL_VERTEX,

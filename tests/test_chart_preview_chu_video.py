@@ -20,7 +20,8 @@ def _target(tmp_path, name="video.mp4"):
         ChuSongData,
         ChuChartData,
     )
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.chu_video import (
+
+    from nonebot_plugin_awmc_chart_preview.chu_video import (
         ChuVideoTarget,
     )
 
@@ -36,7 +37,7 @@ def _target(tmp_path, name="video.mp4"):
 
 
 def _result(path, *, source_revision: str = ""):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
 
@@ -53,12 +54,13 @@ def _result(path, *, source_revision: str = ""):
 
 def _cache_files(tmp_path, name="cached.mp4"):
     """构造测试缓存视频和 sidecar；需要真实键的用例可单独定位。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
     from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
         ChuSongData,
         ChuChartData,
     )
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     row = ChuSongData(id=3, title="Test", artist="Artist")
     chart = ChuChartData(song_id=3, difficulty=ChuDifficulty.MASTER)
@@ -71,8 +73,8 @@ def _cache_files(tmp_path, name="cached.mp4"):
 
 @pytest.mark.asyncio
 async def test_bot_avatar_png_preserves_fallback_on_failure(monkeypatch):
+    from nonebot_plugin_awmc_chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.render.chu import assets
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
 
     async def _none(_qqid):
         return None
@@ -93,12 +95,13 @@ async def test_bot_avatar_png_preserves_fallback_on_failure(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_render_job_carries_hud_identity(tmp_path, monkeypatch):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
     from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
         ChuSongData,
         ChuChartData,
     )
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     row = ChuSongData(id=3, title="Test", artist="Artist")
     chart = ChuChartData(song_id=3, difficulty=ChuDifficulty.MASTER)
@@ -133,12 +136,13 @@ async def test_render_job_carries_hud_identity(tmp_path, monkeypatch):
 
 
 def test_video_cache_key_tracks_hud_identity():
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
     from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
         ChuSongData,
         ChuChartData,
     )
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     row = ChuSongData(id=3, title="Test", artist="Artist")
     chart = ChuChartData(song_id=3, difficulty=ChuDifficulty.MASTER)
@@ -172,7 +176,7 @@ def test_video_cache_key_tracks_hud_identity():
 
 @pytest.mark.asyncio
 async def test_chu_video_renders_are_globally_serialized(tmp_path, monkeypatch):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     state = {"active": 0, "max": 0, "calls": 0}
 
@@ -206,7 +210,7 @@ async def test_chu_video_cancel_waits_for_worker_cleanup_and_releases_lock(
     tmp_path,
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     started = threading.Event()
     finished = threading.Event()
@@ -271,7 +275,7 @@ async def _wait_pid_file(path: Path) -> dict[str, int]:
 
 @pytest.mark.asyncio
 async def test_render_worker_hard_timeout_kills_process_group(tmp_path):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     marker = tmp_path / "pids.json"
     started = time.monotonic()
@@ -293,7 +297,7 @@ async def test_render_worker_hard_timeout_kills_process_group(tmp_path):
 
 @pytest.mark.asyncio
 async def test_render_worker_cancel_kills_process_group(tmp_path):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     marker = tmp_path / "pids.json"
     task = asyncio.create_task(
@@ -317,7 +321,7 @@ async def test_render_worker_cancel_kills_process_group(tmp_path):
 
 @pytest.mark.asyncio
 async def test_pebble_job_returns_pickled_result_and_exits_worker(tmp_path):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     marker = tmp_path / "pid.json"
     worker_pid = await chu_video._run_pebble_job(
@@ -333,8 +337,8 @@ async def test_pebble_job_returns_pickled_result_and_exits_worker(tmp_path):
 
 @pytest.mark.asyncio
 async def test_pebble_worker_crash_maps_to_environment_error():
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoEnvironmentError,
     )
 
@@ -350,8 +354,8 @@ async def test_pebble_worker_crash_maps_to_environment_error():
 @pytest.mark.asyncio
 async def test_pebble_worker_preserves_resource_status_code():
     """ChartVideoResourceError 经 spawn worker pickle 后仍保留 410。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartVideoResourceError,
     )
 
@@ -368,8 +372,9 @@ async def test_pebble_worker_preserves_resource_status_code():
 @pytest.mark.asyncio
 async def test_render_worker_imports_core_without_nonebot(tmp_path):
     from awmc_chu_worker import RenderJob
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoEnvironmentError,
     )
 
@@ -397,7 +402,7 @@ async def test_render_worker_imports_core_without_nonebot(tmp_path):
 
 @pytest.mark.asyncio
 async def test_revision_workers_are_bounded(tmp_path, monkeypatch):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     active = 0
     maximum = 0
@@ -423,7 +428,7 @@ async def test_revision_workers_are_bounded(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_chu_video_timeout_releases_lock_and_lease(tmp_path, monkeypatch):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     async def _timeout(job, *, timeout):
         raise chu_video.ChuVideoRenderTimeout("timeout")
@@ -442,7 +447,7 @@ async def test_chu_video_timeout_releases_lock_and_lease(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 async def test_cache_revision_cancel_releases_lease(tmp_path, monkeypatch):
     """命中缓存后等待 revision 时取消，也不能遗留阻塞后续发布的租约。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     row, chart, path, _ = _cache_files(tmp_path)
     monkeypatch.setattr(chu_video, "cache_dir", lambda: tmp_path)
@@ -501,12 +506,13 @@ async def test_cache_revision_cancel_releases_lease(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 async def test_resolve_deadline_covers_avatar_fetch(tmp_path, monkeypatch):
     """总超时从 resolve 入口开始，不能被额外 10 秒头像请求突破。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
     from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import (
         ChuSongData,
         ChuChartData,
     )
+
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     row = ChuSongData(id=3, title="Test", artist="Artist")
     chart = ChuChartData(song_id=3, difficulty=ChuDifficulty.MASTER)
@@ -542,8 +548,8 @@ async def test_revision_missing_invalidates_but_transient_keeps_offline_cache(
     kept,
 ):
     """明确消失必须淘汰旧视频；5xx 等瞬态故障可复用完整校验的离线缓存。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartVideoResourceError,
     )
 
@@ -582,11 +588,11 @@ async def test_revision_missing_does_not_reuse_cache_held_by_old_reader(
     monkeypatch,
 ):
     """404/410 淘汰旧缓存时，即使旧读者暂时阻止删除也不能在 render 阶段复用。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import (
+    from nonebot_plugin_awmc_chart_preview import (
         preview,
         chu_video,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         ChartVideoResourceError,
     )
 
@@ -643,7 +649,7 @@ async def test_new_revision_waits_for_old_cache_readers_before_publish(
     tmp_path,
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import (
+    from nonebot_plugin_awmc_chart_preview import (
         preview,
         chu_video,
     )

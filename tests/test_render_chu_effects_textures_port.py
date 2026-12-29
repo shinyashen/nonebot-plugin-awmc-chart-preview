@@ -181,10 +181,11 @@ async def test_load_effect_textures_selects_bc_tier_and_uploads_compressed():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         load_effect_textures,
     )
 
@@ -210,10 +211,11 @@ async def test_load_effect_textures_keeps_large_phone_texture_compressed():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         load_effect_textures,
     )
 
@@ -246,10 +248,11 @@ async def test_load_effect_textures_uses_compressed_tier_for_small_phone_texture
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         load_effect_textures,
     )
 
@@ -283,10 +286,11 @@ async def test_load_effect_textures_reduces_large_uncompressed_image_and_honors_
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         EffectTextureImage,
         load_effect_textures,
     )
@@ -344,16 +348,17 @@ async def test_load_effect_textures_reduces_large_uncompressed_image_and_honors_
 
 
 async def test_load_effect_textures_uses_mobile_atlas_unless_explicit(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
-        effects_textures,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
+        effects_textures,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         load_effect_textures,
     )
 
@@ -391,10 +396,11 @@ async def test_load_effect_textures_cache_references_and_tier_size_conflict():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         DeviceEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         EffectTextureImage,
         load_effect_textures,
     )
@@ -444,7 +450,7 @@ async def test_load_effect_textures_cache_references_and_tier_size_conflict():
 
 
 def test_create_effect_textures_validates_mips_and_cleans_partial_upload():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_textures import (
         EffectTextureImage,
         EffectTextureLevels,
         create_effect_textures,

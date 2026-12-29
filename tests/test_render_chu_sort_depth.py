@@ -41,7 +41,7 @@ CAMERA_B = (
 
 
 def test_sort_depth_matches_reference_camera_oracle():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
         create_sort_depth_camera,
     )
@@ -63,7 +63,7 @@ def test_sort_depth_matches_reference_camera_oracle():
 
 
 def test_sort_depth_rejects_unsupported_environment_and_non_f32():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthError,
         SortDepthEnvironment,
         create_sort_depth_camera,

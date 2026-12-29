@@ -14,7 +14,7 @@ def _same_bits(got: np.ndarray, want) -> bool:
 
 
 def test_note_write_matrix_preserves_rounding_y_and_signed_zeros():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_matrix import (
         write_matrix,
     )
 
@@ -39,7 +39,7 @@ def test_note_write_matrix_preserves_rounding_y_and_signed_zeros():
 
 
 def test_note_degenerate_matrices_preserve_origin_and_zero_signs():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_matrix import (
         write_matrix,
         write_joint_matrix,
         write_position_matrix,
@@ -73,7 +73,7 @@ def test_note_degenerate_matrices_preserve_origin_and_zero_signs():
 
 
 def test_note_slide_and_joint_matrix_translation_rounding():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_matrix import (
         write_joint_matrix,
         write_slide_head_matrix,
     )
@@ -89,7 +89,7 @@ def test_note_slide_and_joint_matrix_translation_rounding():
 
 
 def test_note_width_and_model_selection():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_matrix import (
         model_for,
         width_index,
         tap_model_for,

@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 节点图容器解析测试。"""
 
 from __future__ import annotations
@@ -149,7 +148,7 @@ def _container() -> bytes:
 
 
 def test_read_stage_graph_retains_spans_relocations_and_node_tree():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         read_stage_graph,
     )
 
@@ -189,7 +188,7 @@ def test_read_stage_graph_retains_spans_relocations_and_node_tree():
 
 
 def test_read_stage_graph_rejects_invalid_container():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageGraphError,
         read_stage_graph,
     )

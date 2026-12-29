@@ -100,7 +100,7 @@ def _material(mesh, pass_index, offset):
 
 
 def _pack(*, split_passes=True, band=False):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -186,7 +186,7 @@ def _instance(
     sort_depth=0.0,
     world=None,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         EvaluatedInstance,
     )
 
@@ -214,7 +214,7 @@ def _instance(
 
 
 def _renderer(context=None, pack=None, **options):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_renderer import (
         create_note_renderer,
     )
 
@@ -238,7 +238,7 @@ def _renderer(context=None, pack=None, **options):
 
 
 def _order(epoch=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteFrameOrder,
     )
 
@@ -251,7 +251,7 @@ def _order(epoch=None):
 
 
 def test_prepare_binds_frame_submits_once_and_preserves_entry_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
 
@@ -284,7 +284,7 @@ def test_prepare_binds_frame_submits_once_and_preserves_entry_order():
 
 
 def test_prepared_entries_expire_on_next_prepare_and_dispose():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
 
@@ -301,7 +301,7 @@ def test_prepared_entries_expire_on_next_prepare_and_dispose():
 
 
 def test_same_sort_position_batches_one_run_and_marks_siblings_covered():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
 
@@ -324,7 +324,7 @@ def test_same_sort_position_batches_one_run_and_marks_siblings_covered():
 
 
 def test_gpu_epoch_invalidates_once_and_missing_epoch_invalidates_each_entry():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
 
@@ -362,7 +362,7 @@ def test_gpu_epoch_invalidates_once_and_missing_epoch_invalidates_each_entry():
 
 
 def test_frame_orders_pass_key_and_band_before_equal_key_notes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
 
@@ -404,7 +404,7 @@ def test_frame_orders_pass_key_and_band_before_equal_key_notes():
 
 
 def test_capacity_missing_mesh_and_band_buffer_bounds_fail_explicitly():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
 
@@ -439,7 +439,7 @@ def test_capacity_missing_mesh_and_band_buffer_bounds_fail_explicitly():
 
 
 def _real_pack():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -530,10 +530,10 @@ def test_moderngl_context_accepts_instanced_draw_and_owns_resources():
         context = moderngl.create_context(standalone=True, backend="egl")
     except Exception as exc:
         pytest.skip(f"headless EGL unavailable: {exc}")
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_renderer import (
         create_note_renderer,
     )
 

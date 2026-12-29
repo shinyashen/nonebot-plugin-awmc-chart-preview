@@ -198,7 +198,7 @@ class _Draw:
 
 
 def _host(width: int = 640, height: int = 360):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.frame_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.frame_host import (
         SpeedOption,
         FrameHostOptions,
         create_frame_host,

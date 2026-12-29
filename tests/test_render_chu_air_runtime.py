@@ -50,10 +50,10 @@ CAMERA_B = (
 
 
 def _sort_depth():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_camera import (
         FIELD_CAMERA_UP,
         FIELD_CAMERA_EYE,
         FIELD_VIEW_PROJECTION,
@@ -125,6 +125,7 @@ def _band_entry(name: str, layer: int) -> dict[str, object]:
 
 def _parse(chart: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -158,10 +159,10 @@ def _observed(
 
 
 def test_air_without_observed_model_events_hard_fails():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AirRuntime,
         AirRuntimeError,
     )
@@ -182,10 +183,10 @@ tap 384 0-3
 
 
 def test_plain_air_is_one_canonical_instance_group():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         PLAIN_AIR_PART,
         AirRuntime,
     )
@@ -208,14 +209,14 @@ tap 384 0-3
 
 
 def test_plain_air_uses_live_part_cutoff_visibility():
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuPlayTimeline,
         create_play_states,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
-        read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         PLAIN_AIR_PART,
         AirRuntime,
     )
@@ -245,10 +246,10 @@ tap 384 0-3
 
 
 def test_air_hold_reads_each_observed_part_and_tint_variant():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AIR_HOLD_BODY_PART,
         AIR_HOLD_HEAD_PART,
         AIR_HOLD_TAIL_PART,
@@ -302,10 +303,10 @@ tap 384 0-3
 
 
 def test_air_hold_body_requires_observed_tint():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AIR_HOLD_BODY_PART,
         AirRuntime,
         AirRuntimeError,
@@ -337,10 +338,10 @@ tap 384 0-3
 
 
 def test_air_slide_nodes_bands_and_sort_packet_follow_observed_mode():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AIR_SLIDE_HEAD_PART,
         AirRuntime,
     )
@@ -400,10 +401,10 @@ tap 384 0-3
 
 
 def test_air_slide_pink_remains_explicitly_unsupported():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AirRuntime,
         unsupported_air_semantics,
     )
@@ -429,15 +430,16 @@ def test_render_rejects_pink_air_slide_before_effect_setup(tmp_path, monkeypatch
     from types import SimpleNamespace
 
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import service
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import service
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.errors import (
+        ChartVideoUnsupportedError,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.errors import (
-        ChartVideoUnsupportedError,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         unsupported_air_semantics,
     )
 
@@ -509,10 +511,10 @@ tap 384 0-3
 
 
 def test_air_band_chain_v_zero_depth_and_tiny_segment_split():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AirBandStatics,
         _AirPoint,
         air_band_layers,
@@ -591,10 +593,10 @@ tap 384 0-3
 
 
 def test_air_band_edge_strip_uses_upstream_96_source_half_width():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         _AirPoint,
         air_band_layers,
     )
@@ -655,14 +657,14 @@ tap 384 0-3
 
 
 def test_air_hold_parent_uses_body_end_and_observed_elements():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AIR_HOLD_HEAD_PART,
         AirRuntime,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         note_depth,
     )
 
@@ -714,10 +716,10 @@ hold 384..768 0-3
 
 
 def test_air_slide_skips_nonclosed_nodes_even_with_observed_event():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_runtime import (
         AirRuntime,
     )
 

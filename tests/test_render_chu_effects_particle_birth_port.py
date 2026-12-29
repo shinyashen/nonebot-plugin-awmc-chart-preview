@@ -4,10 +4,10 @@ from __future__ import annotations
 
 
 def _imports():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_math as math,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_animation as animation,
     )
 

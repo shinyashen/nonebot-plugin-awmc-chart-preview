@@ -4,7 +4,7 @@ from __future__ import annotations
 
 
 def _font(advance: int = 12):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_text_layout import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_text_layout import (
         HUD_NO_PAGE,
         HudFont,
     )
@@ -27,7 +27,7 @@ def _font(advance: int = 12):
 
 
 def _profile(width: float = 100):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_text_layout import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_text_layout import (
         HudTextProfile,
     )
 
@@ -43,7 +43,7 @@ def _profile(width: float = 100):
 
 
 def test_hud_text_layout_batches_disjoint_glyphs_across_page_changes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_text_layout import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_text_layout import (
         layout_hud_tag_line,
         layout_hud_text_line,
     )
@@ -60,7 +60,7 @@ def test_hud_text_layout_batches_disjoint_glyphs_across_page_changes():
 
 
 def test_hud_text_layout_keeps_fitted_pages_and_builds_registered_scroll_period():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_text_layout import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_text_layout import (
         layout_hud_tag_line,
         layout_hud_text_line,
     )

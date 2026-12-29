@@ -25,7 +25,7 @@ def _words(*values: float) -> dict[str, list[int]]:
 
 
 def _integer(name: str, value: int) -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageShapeParameter,
     )
 
@@ -119,7 +119,7 @@ def _node(
 
 
 def _texture_element(*, count: int = 1, offset: tuple[float, float] = (0.25, 0.5)):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         TextureElement,
     )
 
@@ -140,7 +140,7 @@ def _texture_element(*, count: int = 1, offset: tuple[float, float] = (0.25, 0.5
 
 
 def _shape_texture() -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageShapeTexture,
     )
 
@@ -205,7 +205,7 @@ def _shape(
     skinned: bool = False,
     node_refs: tuple[int, ...] = (1,),
 ) -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageShape,
         StageVertexElement,
     )
@@ -271,7 +271,7 @@ def _shape(
 
 
 def _model() -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StageModel,
         StageModelNode,
     )
@@ -355,7 +355,7 @@ def _model() -> Any:
 
 
 def _simple_material() -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         SimpleMaterial,
     )
 
@@ -397,7 +397,7 @@ def _star_state(
     color: int = 0xFFFFFFFF,
     draw_type: int = 5,
 ) -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_star import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_star import (
         Words,
         StarParticleState,
         StarParticleSettings,
@@ -462,7 +462,7 @@ def _star_state(
 
 
 def _camera():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_scene_camera_from_display,
     )
 
@@ -540,10 +540,10 @@ class _FakeExecutor:
         return execute
 
     def execute(self, plan: Any) -> Any:
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
             StageGpuFrame,
         )
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
             StageFrameResult,
         )
 
@@ -562,38 +562,38 @@ class _FakeExecutor:
 def test_stage_gpu_compiler_builds_all_draws_and_fake_executor_contract(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_gpu_compiler as compiler_module,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material import (
         StageMaterial,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         Sampler,
         TextureBinding,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_mesh import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_mesh import (
         StageMeshPacket,
         StageSimpleDraw,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_animation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_animation import (
         ParticleState,
         ParticleProgram,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         StageWind,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_model import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_model import (
         StageModelState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_compiler import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_compiler import (
         StageModelPayload,
         StageFrameCompiler,
         StageStarParticlePayload,
         StageInstanceBatchPayload,
         _star_color_channels,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageRimRequest,
         StageFrameResult,
         StagePostRequest,
@@ -604,17 +604,17 @@ def test_stage_gpu_compiler_builds_all_draws_and_fake_executor_contract(
         StageSurfaceResources,
         StageReflectionRequest,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_ribbon import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_ribbon import (
         StageRibbonState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_shadow import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_shadow import (
         StageShadowSettings,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageFramePlan,
         StagePresentationCameraPlan,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_particle import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_particle import (
         StageParticle,
     )
 
@@ -1180,28 +1180,28 @@ def test_stage_gpu_compiler_builds_all_draws_and_fake_executor_contract(
 def test_stage_gpu_compiler_preserves_full_bloom2_dof_and_shadow_retention(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_gpu_compiler as compiler_module,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         StageWind,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_compiler import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_compiler import (
         StageDofPostPlan,
         StageFrameCompiler,
         StageBloom2PostPlan,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StagePostRequest,
         StageWindRequest,
         StageFrameRequest,
         StageEvaluatedScene,
         StageSurfaceResources,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_shadow import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_shadow import (
         create_stage_shadow_cameras,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageFramePlan,
         StagePresentationCameraPlan,
     )

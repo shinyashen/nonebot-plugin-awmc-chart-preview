@@ -159,13 +159,13 @@ class _Gl:
 
 
 def test_stage_texture_pack_uploads_rgba8_compressed_and_cubemap():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_texture import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_texture import (
         upload_stage_texture_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_texture_upload import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_texture_upload import (
         RGBA,
         RGBA8,
         TEXTURE_2D,
@@ -223,10 +223,10 @@ def test_stage_texture_pack_uploads_rgba8_compressed_and_cubemap():
 
 
 def test_stage_texture_pack_cleans_partial_uploads_on_invalid_payload():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_texture import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_texture import (
         upload_stage_texture_pack,
     )
 

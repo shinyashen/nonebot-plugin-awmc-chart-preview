@@ -41,7 +41,7 @@ class UniformFake:
 
 
 def test_components_and_packed_uniform_type_dispatch():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         PackedUniform,
         components_of,
         resolve_uniforms,
@@ -80,7 +80,7 @@ def test_components_and_packed_uniform_type_dispatch():
 
 
 def test_bool_vector_scalar_and_unknown_type_contracts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         PackedUniform,
         resolve_uniforms,
         apply_packed_uniforms,
@@ -149,7 +149,7 @@ def test_bool_vector_scalar_and_unknown_type_contracts():
 
 
 def test_program_uniforms_caches_identity_and_extra_locations():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         PackedUniform,
         resolve_uniforms,
         apply_program_uniforms,
@@ -176,7 +176,7 @@ def test_program_uniforms_caches_identity_and_extra_locations():
 
 
 def test_vec4_setter_compares_cached_values_and_skips_null():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         create_vec4_setter,
     )
 
@@ -220,7 +220,7 @@ class TextureFake:
 
 
 def test_packed_texture_slots_clear_inheritance_cache_locations_and_names():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_uniforms import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_uniforms import (
         apply_packed_textures,
     )
 

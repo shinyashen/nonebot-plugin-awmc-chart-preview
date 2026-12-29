@@ -56,7 +56,7 @@ def _identity() -> np.ndarray:
 
 
 def test_placement_erase_and_change_state_motion_contracts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motions_transform import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motions_transform import (
         erase_motion,
         change_state_motion,
         fan_placement_motion,
@@ -159,10 +159,10 @@ def test_placement_erase_and_change_state_motion_contracts():
 
 
 def test_matrix_and_goal_motion_accumulate_float32_transforms():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motions_goal import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motions_goal import (
         goal_motion,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motions_matrix import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motions_matrix import (
         matrix_motion,
     )
 
@@ -265,14 +265,14 @@ def test_matrix_and_goal_motion_accumulate_float32_transforms():
 
 
 def test_material_colour_composition_and_uv_motion_writes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         ColorElement,
         TextureElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motions_fx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motions_fx import (
         lerp_colors,
         uv_set_motion,
         combine_colors,
@@ -406,15 +406,15 @@ def test_material_colour_composition_and_uv_motion_writes():
 
 
 def test_camera_motion_set_upstream_receiver_regressions():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         CameraElement,
         AnimationElement,
         create_elements,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motions_set import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motions_set import (
         motion_set_motion,
         camera_motion_set_motion,
         ordinal_motion_set_motion,
@@ -512,7 +512,7 @@ def test_camera_motion_set_upstream_receiver_regressions():
 
 
 def test_send_param_writes_key_value_to_element_receiver():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motions_param import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motions_param import (
         send_param_motion,
     )
 

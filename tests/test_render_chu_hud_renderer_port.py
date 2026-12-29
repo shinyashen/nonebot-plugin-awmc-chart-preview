@@ -269,7 +269,7 @@ def _geometry(materials):
 
 
 def _images():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_renderer import (
         HudTextureImage,
     )
 
@@ -280,7 +280,7 @@ def _images():
 
 
 def test_hud_renderer_material_runs_blending_textures_and_target_state():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_renderer as hr,
     )
 
@@ -371,7 +371,7 @@ def test_hud_renderer_material_runs_blending_textures_and_target_state():
 
 
 def test_hud_renderer_revision_msaa_composite_replace_and_dispose():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_renderer as hr,
     )
 
@@ -434,7 +434,7 @@ def test_hud_renderer_revision_msaa_composite_replace_and_dispose():
 
 
 def test_hud_renderer_mobile_msaa_missing_texture_and_luminance_alpha():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_renderer as hr,
     )
 
@@ -513,13 +513,13 @@ def test_hud_renderer_mobile_msaa_missing_texture_and_luminance_alpha():
 
 
 def test_hud_renderer_accepts_typed_scene_meta_and_texture_contracts():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudView,
         HudTexture,
         HudMaterial,
         HudSceneMeta,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_renderer import (
         HudTextureImage,
         create_hud_renderer,
     )

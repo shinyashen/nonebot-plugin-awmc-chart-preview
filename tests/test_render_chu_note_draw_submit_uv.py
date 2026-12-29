@@ -14,7 +14,7 @@ from chu_note_draw_harness import (
 
 
 def FrameInput(**kwargs):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         FrameInput as value,
     )
 
@@ -22,7 +22,7 @@ def FrameInput(**kwargs):
 
 
 def create_note_renderer(gl, pack, options):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         note_renderer,
     )
 

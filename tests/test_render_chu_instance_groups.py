@@ -7,7 +7,7 @@ import pytest
 
 
 def test_member_distance_transforms_bounds_and_orders_nearest_first():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.instance_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.instance_groups import (
         PROBE_STEP,
         InstanceGroup,
         member_distance,
@@ -31,7 +31,7 @@ def test_member_distance_transforms_bounds_and_orders_nearest_first():
 
 
 def test_member_distance_rejects_wrong_matrix_shapes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.instance_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.instance_groups import (
         InstanceGroup,
         member_distance,
     )

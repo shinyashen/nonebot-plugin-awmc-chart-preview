@@ -9,7 +9,7 @@ import pytest
 
 
 def _pack(*, meta=None, raw: bytes = b"", cue_table=None):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -63,7 +63,7 @@ def _pack(*, meta=None, raw: bytes = b"", cue_table=None):
 
 
 def test_load_sfx_library_decodes_raw_pcm_as_binary32_buffers():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_loader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_loader import (
         load_sfx_library,
     )
 
@@ -82,7 +82,7 @@ def test_load_sfx_library_decodes_raw_pcm_as_binary32_buffers():
 
 
 def test_load_sfx_library_validates_flac_metadata():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_loader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_loader import (
         DecodedFlac,
         load_sfx_library,
     )
@@ -116,7 +116,7 @@ def test_load_sfx_library_validates_flac_metadata():
 
 
 def test_load_sfx_library_rejects_unknown_codec_and_truncated_pcm():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.audio_sfx_loader import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.audio_sfx_loader import (
         load_sfx_library,
     )
 

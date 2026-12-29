@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 相机节点、视口和场景相机发布接口测试。"""
 
 from __future__ import annotations
@@ -42,20 +41,20 @@ class _Graph:
 
 
 def test_stage_camera_node_view_retained_environment_and_viewport():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_camera_viewport,
         stage_camera_node_view,
         stage_scene_camera_view,
         bind_stage_scene_cameras,
         stage_scene_camera_from_display,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         MatrixElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motion_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motion_math import (
         set_identity,
     )
 
@@ -120,7 +119,7 @@ def test_stage_camera_node_view_retained_environment_and_viewport():
     set_identity(target.matrix)
     eye.matrix[12:15] = (0, 0, 200)
     node.elements = [unused, eye, target]
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_view import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_view import (
         stage_camera_node,
     )
 

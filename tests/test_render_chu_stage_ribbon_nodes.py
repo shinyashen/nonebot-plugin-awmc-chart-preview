@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 103/102 ribbon 历史采样、几何更新与端点解析测试。"""
 
 from __future__ import annotations
@@ -60,13 +59,13 @@ class _Graph:
 
 
 def _behavior_fixture(node_type: int, words: list[int]):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         create_elements,
     )
 
@@ -153,7 +152,7 @@ def _ribbon_settings(
 
 
 def test_ribbon_history_sampling_and_camera_facing_strip_match_upstream():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_ribbon import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_ribbon import (
         create_ribbon,
         advance_ribbon,
         sample_ribbon_history,
@@ -207,7 +206,7 @@ def test_ribbon_history_sampling_and_camera_facing_strip_match_upstream():
 
 
 def test_ribbon102_samples_both_edges_colours_and_stops_when_control_is_three():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_ribbon import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_ribbon import (
         create_ribbon102,
         advance_ribbon102,
     )
@@ -298,13 +297,13 @@ def test_ribbon102_samples_both_edges_colours_and_stops_when_control_is_three():
 
 
 def test_ribbon102_resolves_a_non_first_sibling_without_dataclass_array_equality():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageNode,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_ribbon import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_ribbon import (
         create_ribbon102,
         update_ribbon102_endpoints,
     )
@@ -371,17 +370,17 @@ def test_ribbon102_resolves_a_non_first_sibling_without_dataclass_array_equality
 
 
 def test_ribbon_behavior_nodes_update_draw_state_and_register_all_new_types():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         NODE_UPDATED,
         NODE_FIXED_WORLD,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_registry import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_registry import (
         STAGE_NODES,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_mesh import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_mesh import (
         stage_texture_binding,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_ribbon import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_ribbon import (
         ribbon_node,
         stage_ribbon,
         ribbon102_node,

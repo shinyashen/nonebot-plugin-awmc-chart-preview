@@ -6,7 +6,7 @@ import pytest
 
 
 def _draw(pass_index: int, key: int, depth: float, name: str):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         scene_draw,
     )
 
@@ -19,7 +19,7 @@ def _draw(pass_index: int, key: int, depth: float, name: str):
 
 
 def test_scene_draws_use_upstream_pass_order_and_sort_modes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         order_draws,
     )
 
@@ -52,7 +52,7 @@ def test_scene_draws_use_upstream_pass_order_and_sort_modes():
 
 
 def test_scene_draw_rejects_non_binary32_depth():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         DrawQueueError,
         scene_draw,
     )
@@ -67,7 +67,7 @@ def test_scene_draw_rejects_non_binary32_depth():
 
 
 def test_scene_draw_rejects_unknown_pass_or_non_u16_key():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         DrawQueueError,
         scene_draw,
     )
@@ -79,7 +79,7 @@ def test_scene_draw_rejects_unknown_pass_or_non_u16_key():
 
 
 def test_order_draws_revalidates_foreign_drawables_like_frame_host():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         DrawQueueError,
         order_draws,
     )

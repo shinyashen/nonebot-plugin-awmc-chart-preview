@@ -58,7 +58,7 @@ class _Renderer:
         self._bands = _BandBuffer()
 
     def prepare(self, frame, order):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
             PreparedNoteFrame,
         )
@@ -66,7 +66,7 @@ class _Renderer:
         return PreparedNoteFrame(entries=(), stats=DrawStats())
 
     def frame(self, frame):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
         )
 
@@ -83,7 +83,7 @@ class _Renderer:
 
 
 def _pack():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -141,7 +141,7 @@ def _pack():
 
 
 def _layer(adapted):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteLayerInput,
         create_note_layer,
     )
@@ -163,13 +163,14 @@ def _layer(adapted):
 
 
 def test_c2s_score_adapter_preserves_raw_rows_and_bake_columns():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_chart,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
         LxchuLifecycle,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_score_adapter import (  # noqa: E501
+
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_chart,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
         adapt_note_chart,
     )
 
@@ -211,13 +212,14 @@ def test_c2s_score_adapter_preserves_raw_rows_and_bake_columns():
 
 
 def test_lxchu_score_adapter_synthesizes_same_record_layout():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        parse_chart,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
         LxchuLifecycle,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_score_adapter import (  # noqa: E501
+
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        parse_chart,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
         adapt_note_chart,
     )
 
@@ -242,17 +244,18 @@ def test_lxchu_score_adapter_synthesizes_same_record_layout():
 
 
 def test_loaded_worker_chart_adapter_converts_motion_and_live_runs():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
-        ChartRequest,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
-        handle_chart_request,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_score_adapter import (  # noqa: E501
-        adapt_loaded_note_chart,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
         compile_judge_timing_ini,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
+        ChartRequest,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
+        handle_chart_request,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
+        adapt_loaded_note_chart,
     )
 
     chart = (
@@ -298,7 +301,7 @@ def test_loaded_worker_chart_adapter_converts_motion_and_live_runs():
 
 
 def test_adapted_motion_tracks_accept_old_motion_track_set_shape():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_score_adapter import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
         adapt_motion_tracks,
     )
 

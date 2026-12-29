@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 205/209 authored particle 模拟、发射与 draw 数据测试。"""
 
 from __future__ import annotations
@@ -98,13 +97,13 @@ def _write_tables(
 
 
 def _node_fixture(screen: bool, *, point: bool = False):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         create_elements,
     )
 
@@ -246,10 +245,10 @@ def _node_fixture(screen: bool, *, point: bool = False):
 
 
 def test_star_particle_emits_simulates_and_caches_quad_draw_data():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         NODE_UPDATED,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_star import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_star import (
         PARTICLE_WORDS,
         _angle_of,
         star_particle_node,
@@ -289,7 +288,7 @@ def test_star_particle_emits_simulates_and_caches_quad_draw_data():
 
 
 def test_star_particle_point_payload_and_screen_instances_include_trails():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_star import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_star import (
         star_particle_node,
         star_particle_state,
         screen_particle_node,
@@ -325,7 +324,7 @@ def test_star_particle_point_payload_and_screen_instances_include_trails():
 
 
 def test_star_particle_validation_and_focal_math_follow_js_numeric_semantics():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_star import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_star import (
         Words,
         StarParticleSettings,
         _focal_length,

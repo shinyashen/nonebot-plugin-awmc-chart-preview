@@ -8,7 +8,7 @@ import pytest
 
 
 def test_note_tables_constants_and_row_lookup_boundaries():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.notes_tables import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.notes_tables import (
         ONE_BITS,
         SIGN_MASK,
         LONG_TYPES,
@@ -76,7 +76,7 @@ def test_note_tables_constants_and_row_lookup_boundaries():
 
 
 def test_play_timing_options_and_seconds_match_60hz_table():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.play_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.play_timing import (
         PLAY_TIMING_OPTIONS,
         DEFAULT_PLAY_TIMING_ROW,
         play_timing_seconds,

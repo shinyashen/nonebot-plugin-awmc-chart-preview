@@ -19,17 +19,17 @@ class _States:
 
 
 def _live():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
         NoteSpaceState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimelineScore,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.live_playback import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.live_playback import (
         create_live_playback,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.lifecycle_model import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.lifecycle_model import (
         ObjectRun,
         NoteObject,
         JudgeEmission,
@@ -107,16 +107,16 @@ def test_live_playback_backward_seek_resets_candidates_and_clocks():
 
 
 def test_note_layer_live_speed_and_advance_control():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         DrawStats,
         NoteLayerInput,
         create_note_layer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.live_playback import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.live_playback import (
         LivePlaybackData,
     )
 

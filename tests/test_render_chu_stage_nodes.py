@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 基础节点、灯光与 primitive 纯数据求值测试。"""
 
 from __future__ import annotations
@@ -54,7 +53,7 @@ def _bits(value: float) -> int:
 
 
 def test_key_track_matches_upstream_boundary_and_loop_rules():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         TrackKey,
         create_key_track,
         evaluate_key_track,
@@ -93,7 +92,7 @@ def test_key_track_matches_upstream_boundary_and_loop_rules():
 
 
 def test_time_rate_node_validates_bounded_settings_and_restores_descendants():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         time_rate_node,
     )
 
@@ -175,7 +174,7 @@ def test_time_rate_node_validates_bounded_settings_and_restores_descendants():
 
 
 def test_wind_state_binds_scenes_and_computes_shader_phases():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         stage_wind,
         bind_stage_wind,
         stage_wind_phases,
@@ -195,7 +194,7 @@ def test_wind_state_binds_scenes_and_computes_shader_phases():
 
 
 def test_primitive_geometry_colour_fill_and_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         StagePrimitiveSettings,
         vertex_colour,
         fill_positions,
@@ -228,7 +227,7 @@ def test_primitive_geometry_colour_fill_and_order():
 
 
 def test_fog_ramps_colours_and_group_lighting_match_reference_bits():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_light import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_light import (
         light_color,
         stage_fog_range,
         stage_fog_height,
@@ -315,10 +314,10 @@ def test_fog_ramps_colours_and_group_lighting_match_reference_bits():
 
 
 def test_reflection_settings_ownership_and_draw_index_routing():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         ColorElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_light import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_light import (
         reflection_node,
         stage_reflection,
         bind_stage_reflections,

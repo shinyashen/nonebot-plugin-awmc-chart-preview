@@ -7,20 +7,20 @@ from types import SimpleNamespace
 
 
 def test_default_stage_uploader_factory_composes_uploader_and_compiler(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         stage_gpu_texture,
         stage_gpu_compiler,
         stage_gpu_executor,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_service import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_service import (
         resolve_stage_uploader_factory,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_compiler import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_compiler import (
         StageFrameCompiler,
         _upload_stage_resources,
         create_stage_resource_uploader,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageCleanupStack,
         StageUploadedPresentation,
     )
@@ -74,7 +74,7 @@ def test_default_stage_uploader_factory_composes_uploader_and_compiler(monkeypat
 
 
 def test_executor_resolve_draw_binding_dispatches_and_caches_by_key():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_executor import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_executor import (
         StageGlExecutor,
     )
 
@@ -106,10 +106,10 @@ def test_executor_resolve_draw_binding_dispatches_and_caches_by_key():
 
 
 def test_executor_primitive_semantics_match_upstream_fixed_function_values():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_motion_math import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_motion_math import (
         f32,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_executor import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_executor import (
         _ZERO,
         _ONE_MINUS_SRC_ALPHA,
         StageGlExecutor,
@@ -157,7 +157,7 @@ def test_executor_primitive_semantics_match_upstream_fixed_function_values():
 
 
 def test_executor_captures_frame_depth_before_first_pass16_draw():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_executor import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_executor import (
         StageGlExecutor,
     )
 
@@ -227,7 +227,7 @@ def test_executor_captures_frame_depth_before_first_pass16_draw():
 
 
 def test_executor_shares_base_back_depth_with_deferred_front_and_clears_color_until_needed():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_executor import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_executor import (
         StageGlExecutor,
     )
 

@@ -26,6 +26,7 @@ def _wav(frames: int, value: float = 0.5) -> bytes:
 
 def _configured_chart(*body: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         JudgeTimingConfig,
@@ -134,7 +135,7 @@ def test_synthetic_air_cues_match_typescript_compact_oracle(
     expected_rows,
     expected_stops,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx_schedule import (
         build_cue_timeline,
     )
 
@@ -148,6 +149,7 @@ def test_synthetic_air_cues_match_typescript_compact_oracle(
 
 def _tap_lifecycle(count: int):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
@@ -172,7 +174,7 @@ def _tap_lifecycle(count: int):
 
 
 def _fake_tap_library():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         SfxLibrary,
     )
 
@@ -214,10 +216,10 @@ def _fake_tap_library():
 
 
 def test_same_timing_taps_share_one_cue_group_and_do_not_stack_volume():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         sfx_schedule,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sfx import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sfx import (
         autoplay_sfx,
     )
 
@@ -253,7 +255,8 @@ def test_same_timing_taps_share_one_cue_group_and_do_not_stack_volume():
 
 def test_air_slide_only_plays_element_cues_not_every_tick():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         sfx_schedule,
     )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
@@ -289,7 +292,8 @@ def test_air_slide_only_plays_element_cues_not_every_tick():
 
 def test_hold_tail_cues_share_the_upstream_category_limit():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         sfx_schedule,
     )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (

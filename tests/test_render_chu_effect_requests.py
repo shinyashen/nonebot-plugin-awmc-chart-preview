@@ -11,6 +11,7 @@ ROOT = Path(__file__).parents[1]
 
 def _score(text: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -28,7 +29,7 @@ def _lifecycle(score):
 
 
 def test_tap_hold_slide_air_requests_match_reference_resources():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -70,7 +71,7 @@ tap 1920 0-3
 
 
 def test_extended_note_uses_chara_gate_and_direction_resource():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -94,7 +95,7 @@ tap 384 0-3 ex up
 
 
 def test_possible_resources_include_gate_suppressed_chara_candidates():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -121,7 +122,7 @@ tap 400 0-3 ex up
 
 
 def test_effects_and_hud_share_the_committed_judgment_timeline():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -152,7 +153,7 @@ hold 384..1344 4-7
 
 
 def test_slide_spawn_request_uses_spawn_phase():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -183,7 +184,7 @@ slide 384 0-3 -> 576 4-7
 
 
 def test_slide_control_row_emits_result_effect_at_its_canonical_lane():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -232,7 +233,7 @@ slide 1536 0-3 -> 1728 4-7 -> 1920 8-11
 
 
 def test_chara_gate_follows_judgment_time_not_input_line_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         EFFECT_GROUP,
         build_effect_requests,
     )
@@ -263,10 +264,10 @@ tap 384 0-3 ex up
 
 
 def test_air_down_uses_air_result_and_slide_tail_placement():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         lane_position,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         build_effect_requests,
     )
 
@@ -289,7 +290,7 @@ slide 384 0-3 -> 576 12-15
 
 
 def test_sla_has_no_object_run_request_or_unsupported_gate():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         build_effect_requests,
     )
 

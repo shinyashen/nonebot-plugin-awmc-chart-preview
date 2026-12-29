@@ -34,7 +34,7 @@ def _song() -> bytes:
 
 
 def test_chart_input_reads_song_difficulties_and_worlds_end_metadata():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_input import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_input import (
         ChartSong,
         ChartDifficultyOption,
         read_chart_song,
@@ -101,7 +101,7 @@ def test_chart_input_reads_song_difficulties_and_worlds_end_metadata():
 
 
 def test_chart_input_rejects_missing_difficulty_level_and_non_lxchu():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_input import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_input import (
         read_chart_song,
     )
 
@@ -131,11 +131,12 @@ async def _load(
     difficulty: int | None = None,
     mirror: bool = False,
 ):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_input import (  # noqa: E501
-        load_chart_input,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing import (  # noqa: E501
         JUDGE_TIMING_SIZE,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_input import (
+        load_chart_input,
     )
 
     requested: list[str] = []
@@ -207,7 +208,7 @@ async def test_chart_input_load_reads_worlds_end_stage_and_original_resources():
 
 
 async def test_chart_input_load_checks_abort_before_network():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_input import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_input import (
         ChartInputAbortedError,
         load_chart_input,
     )

@@ -2,7 +2,7 @@
 
 
 def test_canvas_backing_follows_layout_dpr_and_fixed_resolution():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.canvas_size import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.canvas_size import (
         CANVAS_RESOLUTION_OPTIONS,
         CanvasSize,
         canvas_backing_size,

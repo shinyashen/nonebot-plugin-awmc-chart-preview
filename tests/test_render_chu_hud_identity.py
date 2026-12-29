@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def test_hud_player_name_fullwidth_limit():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_identity,
     )
 
@@ -20,7 +20,7 @@ def test_hud_player_name_fullwidth_limit():
 
 
 def test_hud_identity_preserves_level_and_fallback_avatar():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_identity,
     )
 
@@ -52,7 +52,7 @@ def test_hud_identity_preserves_level_and_fallback_avatar():
 
 
 def test_hud_identity_replaces_avatar_only_for_valid_image():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_identity,
     )
 
@@ -89,7 +89,7 @@ def test_hud_identity_replaces_avatar_only_for_valid_image():
 
 
 def test_hud_player_name_shrinks_before_truncating():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         hud_identity,
     )
 

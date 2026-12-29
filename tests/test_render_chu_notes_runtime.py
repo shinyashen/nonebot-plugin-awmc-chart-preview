@@ -65,10 +65,10 @@ def _pack_with(entries: list[dict[str, object]], payload: bytes = b"") -> bytes:
 
 
 def _sort_depth():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.sort_depth import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.sort_depth import (
         SortDepthEnvironment,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.field_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.field_camera import (
         FIELD_CAMERA_UP,
         FIELD_CAMERA_EYE,
         FIELD_VIEW_PROJECTION,
@@ -88,14 +88,15 @@ def _sort_depth():
 
 
 def _ground_states(score):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
+        LxchuAirModelEvent,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         GROUND_MAIN_PART,
         GROUND_TAIL_PART,
         ObservedGroundStates,
         slide_joint_part,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
-        LxchuAirModelEvent,
     )
 
     events: list[LxchuAirModelEvent] = []
@@ -166,7 +167,7 @@ def _model_entry(model_id: int) -> dict[str, object]:
 
 
 def test_note_placement_sort_key_and_width_priority():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         sort_key,
         lane_position,
         width_priority,
@@ -180,10 +181,10 @@ def test_note_placement_sort_key_and_width_priority():
 
 
 def test_hold_band_clips_depth_and_keeps_six_vertices():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.bands_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.bands_runtime import (
         DEPTH_FAR,
         DEPTH_NEAR,
         hold_band,
@@ -214,10 +215,10 @@ def test_hold_band_clips_depth_and_keeps_six_vertices():
 
 
 def test_slide_bands_emit_three_layers_with_reference_uvs():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         read_pack,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.bands_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.bands_runtime import (
         SlidePoint,
         slide_bands,
     )
@@ -268,14 +269,15 @@ def test_slide_bands_emit_three_layers_with_reference_uvs():
 
 def test_note_runtime_builds_model_packet_from_pack_metadata():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
-        read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,
     )
 
@@ -339,14 +341,15 @@ tap 384 0-15
 
 def test_note_runtime_does_not_own_air_attachments():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
-        read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,
     )
 
@@ -405,14 +408,15 @@ tap 384 0-15
 
 def test_note_runtime_defaults_to_lifecycle_ground_observations():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
-        read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         GROUND_MAIN_PART,
         NoteRuntime,
     )
@@ -473,12 +477,13 @@ tap 384 0-15
 def test_mine_recorded_motion_uses_offline_track():
     """MINE 130–145 的 recorded clock 必须由 lifecycle motion track 提供。"""
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_tracks import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_tracks import (
         MINE_PART,
         MotionTrackSet,
     )
@@ -510,22 +515,23 @@ mine 384 0-3
 
 def test_note_runtime_skips_sla_and_nonclosing_slide_joints():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
+        LxchuAirModelEvent,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        Pack,
+        read_pack,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
-        Pack,
-        read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         GROUND_MAIN_PART,
         NoteRuntime,
         ObservedGroundStates,
         slide_joint_part,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
-        LxchuAirModelEvent,
     )
 
     sla = parse_lxchu_score(
@@ -624,20 +630,21 @@ slide 384 0-3 ~> 576 4-7 -> 768 8-11
 
 def test_production_hold_band_uses_body_end_region_and_carried_statics():
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
+        region_key_at,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
+        read_pack,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         parse_lxchu,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
-        read_pack,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_runtime import (
         NoteRuntime,
         note_depth,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
-        region_key_at,
     )
 
     pack = read_pack(

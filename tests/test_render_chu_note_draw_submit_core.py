@@ -18,7 +18,7 @@ from chu_note_draw_harness import (
 
 
 def _create(gl, pack, **over):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_renderer import (
         create_note_renderer,
     )
 
@@ -136,7 +136,7 @@ def test_draws_every_pass_again_after_rejecting_view_projection():
         },
         passSortModes={2: "keyAscending", 3: "keyAscending"},
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_renderer import (
         create_note_renderer,
     )
 

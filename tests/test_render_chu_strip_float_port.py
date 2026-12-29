@@ -6,7 +6,7 @@ import pytest
 
 
 def _strip_float():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         strip_float,
     )
 

@@ -10,10 +10,10 @@ import pytest
 
 
 def _score(rows=((100.0, 200.0, 2.0),)):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimelineScore,
     )
 
@@ -25,7 +25,7 @@ def _score(rows=((100.0, 200.0, 2.0),)):
 
 
 def _state(now_frames=0.0, view_offset=0.0):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimingState,
     )
 
@@ -59,7 +59,7 @@ def _record(
 
 
 def test_timing_frame_millisecond_conversion_and_timeline_integral():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         to_ms,
         to_frames,
         timeline_integral,
@@ -84,7 +84,7 @@ def test_timing_frame_millisecond_conversion_and_timeline_integral():
 
 
 def test_timing_map_find_and_frame_effective_values():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         to_ms,
         map_find,
         to_frames,
@@ -111,7 +111,7 @@ def test_timing_map_find_and_frame_effective_values():
 
 
 def test_timing_long_note_and_end_position_flags():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         end_position,
         is_long_note,
     )
@@ -132,7 +132,7 @@ def test_timing_long_note_and_end_position_flags():
 
 
 def test_timing_spawn_and_window_predicates_return_boolean_and_validate_flags():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         passed_line,
         spawn_predicate,
         window_predicate,
@@ -160,7 +160,7 @@ def test_timing_spawn_and_window_predicates_return_boolean_and_validate_flags():
 
 
 def test_timing_indexed_and_scanned_timeline_integrals_agree():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         timeline_integral,
         register_immutable_timeline,
     )
@@ -183,7 +183,7 @@ def test_timing_indexed_and_scanned_timeline_integrals_agree():
 
 
 def test_timing_timeline_cache_keeps_negative_zero_endpoint_distinct():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         timeline_integral,
         register_immutable_timeline,
     )
@@ -197,7 +197,7 @@ def test_timing_timeline_cache_keeps_negative_zero_endpoint_distinct():
 
 
 def test_timing_window_predicate_early_accept_exact_boundaries():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         window_predicate,
     )
 
@@ -211,7 +211,7 @@ def test_timing_window_predicate_early_accept_exact_boundaries():
 
 
 def test_timing_spawn_predicate_checks_tail_after_head_misses():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         spawn_predicate,
     )
 
@@ -235,7 +235,7 @@ def test_timing_spawn_predicate_checks_tail_after_head_misses():
 
 
 def test_timing_window_depth_minimum_exact_boundaries():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         window_predicate,
     )
 
@@ -248,7 +248,7 @@ def test_timing_window_depth_minimum_exact_boundaries():
 
 
 def test_timing_passed_line_exact_early_boundary():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         passed_line,
     )
 

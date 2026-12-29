@@ -49,7 +49,7 @@ def _fixtures():
 async def test_spawn_worker_runs_stage_default_chain_and_disposes(tmp_path):
     import stage_worker_spawn_helper
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     core_pack, texture_pack, index_pack = _fixtures()
     output = tmp_path / "spawn-stage.mp4"
@@ -100,7 +100,7 @@ async def test_spawn_worker_runs_stage_default_chain_and_disposes(tmp_path):
 async def test_spawn_worker_cancel_default_stage_upload_leaves_no_process(tmp_path):
     import stage_worker_spawn_helper
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chu_video
+    from nonebot_plugin_awmc_chart_preview import chu_video
 
     core_pack, texture_pack, index_pack = _fixtures()
     marker = tmp_path / "cancel-stage.json"

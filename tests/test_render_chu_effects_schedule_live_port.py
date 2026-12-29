@@ -15,7 +15,7 @@ def _spec(
     end: int = 100,
     moves=(),
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectCreation,
         EffectInstanceSpec,
     )
@@ -68,10 +68,10 @@ class _FakeInstance:
 
 
 def _install_fake_simulation(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_runtime as runtime,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_schedule as schedule,
     )
 
@@ -128,7 +128,7 @@ def _install_fake_simulation(monkeypatch):
 
 
 def test_scheduler_catches_up_additions_and_evicts_active_instance(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_schedule as schedule,
     )
 
@@ -184,10 +184,10 @@ def test_scheduler_catches_up_additions_and_evicts_active_instance(monkeypatch):
 
 
 def test_scheduler_keeps_move_cursor_and_rebuilds_on_backward_seek(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_schedule as schedule,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectMove,
     )
 
@@ -246,7 +246,7 @@ def test_scheduler_keeps_move_cursor_and_rebuilds_on_backward_seek(monkeypatch):
 
 
 def test_scheduler_rejects_active_removal_and_unknown_player_layer(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         effects_schedule as schedule,
     )
 
@@ -273,7 +273,7 @@ def test_scheduler_rejects_active_removal_and_unknown_player_layer(monkeypatch):
 
 
 def test_effect_sweep_consumption_seeds_follow_player_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_schedule import (
         EffectRequest,
         effect_sweep,
     )
@@ -307,7 +307,7 @@ def test_effect_sweep_consumption_seeds_follow_player_order():
 def test_runtime_prepare_restores_cross_step_consumption_stream():
     from dataclasses import replace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_runtime import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_runtime import (
         EffectConsumption,
         _ScheduleSimulation,
     )

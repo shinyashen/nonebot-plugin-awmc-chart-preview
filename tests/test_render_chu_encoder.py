@@ -10,7 +10,7 @@ import pytest
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="需要 ffmpeg")
 def test_encode_rawvideo_solid_frames(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.encoder import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.encoder import (
         encode_rawvideo,
     )
 
@@ -50,7 +50,7 @@ def test_encode_rawvideo_solid_frames(tmp_path):
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="需要 ffmpeg")
 def test_encode_rawvideo_rejects_bad_frame_size(tmp_path):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.encoder import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.encoder import (
         ChartVideoEncodingError,
         encode_rawvideo,
     )
@@ -72,7 +72,7 @@ def test_encode_rawvideo_rejects_bad_frame_size(tmp_path):
 def test_encode_rawvideo_preserves_fractional_ms_audio_tail(tmp_path):
     import numpy as np
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.encoder import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.encoder import (
         encode_rawvideo,
     )
 

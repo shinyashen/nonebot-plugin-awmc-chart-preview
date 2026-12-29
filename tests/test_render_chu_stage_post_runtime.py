@@ -179,7 +179,7 @@ class _RecordingGl:
 
 
 def _fail_program(failure: str):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_post_program,
     )
 
@@ -206,7 +206,7 @@ def test_post_program_releases_program_and_shaders_on_failure(failure):
 
 def test_post_surface_releases_handles_when_target_incomplete():
     """来源：postKit.test.ts，target creation failure。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_post_surface,
     )
 
@@ -218,7 +218,7 @@ def test_post_surface_releases_handles_when_target_incomplete():
 
 def test_mlaa_pass_releases_first_target_when_second_fails():
     """来源：postKit.test.ts，第二 AA target 失败释放。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_mlaa_pass,
     )
 
@@ -255,7 +255,7 @@ def _dof_camera() -> dict[str, Any]:
 
 def test_dof_pass_releases_partial_targets_before_retry_and_reuses():
     """来源：postKit.test.ts，DOF partial cleanup/retry。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_dof_pass,
     )
 
@@ -366,7 +366,7 @@ def _filter(kind: str, **values: Any) -> dict[str, Any]:
 
 
 def _stage_post_frame(filters: list[dict[str, Any]], width: int, height: int):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -380,7 +380,7 @@ def _stage_post_frame(filters: list[dict[str, Any]], width: int, height: int):
 
 def test_stage_post_preserves_hdr_targets():
     """来源：stagePost.test.ts，HDR colour targets。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -441,7 +441,7 @@ def test_stage_post_fxaa_draws_once_to_destination():
 
 def test_stage_post_repeated_fxaa_reads_first_result_before_screen():
     """来源：stagePost.test.ts，FXAA repeat handoff。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -494,7 +494,7 @@ def test_stage_post_nonlast_filter_pingpongs_to_other_surface():
 
 def test_stage_post_after_draws_filtered_then_copies_to_destination():
     """来源：stagePost.test.ts，after draws into filtered image。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -527,7 +527,7 @@ def test_stage_post_after_draws_filtered_then_copies_to_destination():
 
 def test_stage_post_dof_chain_between_filters_never_samples_attached_target():
     """来源：stagePost.test.ts，DOF chain between filters。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -571,7 +571,7 @@ def test_stage_post_dof_chain_between_filters_never_samples_attached_target():
 
 def test_stage_post_dof_requires_camera():
     """来源：stagePost.test.ts，camera unavailable。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -585,7 +585,7 @@ def test_stage_post_dof_requires_camera():
 
 def test_stage_post_nearest_depth_sampler_releases_dof_targets_on_resize():
     """来源：stagePost.test.ts，nearest depth / resize release。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -648,7 +648,7 @@ def test_stage_post_nearest_depth_sampler_releases_dof_targets_on_resize():
 
 def test_stage_post_releases_partial_scene_and_retries():
     """来源：stagePost.test.ts，partial scene cleanup/retry。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -686,7 +686,7 @@ def test_stage_post_releases_partial_scene_and_retries():
 
 def test_stage_post_reuses_depth_buffer_and_replaces_on_resize():
     """来源：stagePost.test.ts，depth buffer reuse/resize。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -706,7 +706,7 @@ def test_stage_post_reuses_depth_buffer_and_replaces_on_resize():
 
 def test_stage_post_snapshots_depth_once_until_resize_with_scissor_guard():
     """来源：stagePost.test.ts，snapshot depth cache/scissor。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -757,7 +757,7 @@ def test_stage_post_snapshots_depth_once_until_resize_with_scissor_guard():
 
 def test_stage_post_incomplete_depth_snapshot_cleans_and_retries_without_scene_rebuild():
     """来源：stagePost.test.ts，snapshot failure retry。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -787,7 +787,7 @@ _BLOOM_FILTERS = {
 
 def test_stage_post_bloom2_exposure_holds_and_reseeds_without_reallocating():
     """来源：stagePost.test.ts，exposure tick/seek。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -820,7 +820,7 @@ def test_stage_post_bloom2_exposure_holds_and_reseeds_without_reallocating():
 
 def test_stage_post_bloom2_retina_adapts_by_ticks_and_resets_backwards():
     """来源：stagePost.test.ts，retina adaptation/backwards tick。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -858,7 +858,7 @@ def test_stage_post_bloom2_retina_adapts_by_ticks_and_resets_backwards():
 
 def test_stage_post_bloom_routes_authored_single_pass_streaks():
     """来源：stagePost.test.ts，single-pass streak executor。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -899,7 +899,7 @@ def test_stage_post_bloom_routes_authored_single_pass_streaks():
 def _bloom_size_frame(kind: str, width: int, height: int):
     gl = _RecordingGl()
     # 直接构造 stagePost，避免 helper 归零 created draw 后再丢失 attached。
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_runtime import (
         create_stage_post,
     )
 
@@ -984,7 +984,7 @@ def test_stage_post_glow_other_aspect_at_1080_height(kind):
 
 def test_filter_shader_sources_have_no_integer_literals():
     """来源：stagePost.test.ts，filter shader source hygiene。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         FXAA3_SHADER,
         MLAA_EDGE_SHADER,
         MLAA_BLEND_SHADER,

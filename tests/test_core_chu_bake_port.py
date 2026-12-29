@@ -16,6 +16,7 @@ import struct
 
 def _score(*body: str):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -258,7 +259,7 @@ def test_bake_only_discarded_events_produce_no_effect_schedule():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/chart/bake/bake.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_scene import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_scene import (
         build_effect_scene_plan,
     )
 

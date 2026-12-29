@@ -1,4 +1,4 @@
-"""awmc.chart_preview 谱面预览子插件测试。
+"""AWMC 谱面预览 谱面预览子插件测试。
 
 - matcher 流程：patch preview 层的 prepare_preview/render_prepared/
   cached_path（不真渲染），断言 定位/多命中列表/渲染提示与视频发送 链路，
@@ -52,7 +52,8 @@ def _simaihub_404_mock(m):
 def _preview_result(path: Path, label: str = "13+", range_text: str | None = None):
     """测试用 PreviewResult（统计字段填最小可用值）。"""
     from nonebot_plugin_awmc_helper.core.render.chart_stats import ChartStats
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import PreviewResult
+
+    from nonebot_plugin_awmc_chart_preview.preview import PreviewResult
 
     stats = ChartStats(
         chart_ms=100_000.0,
@@ -65,7 +66,7 @@ def _preview_result(path: Path, label: str = "13+", range_text: str | None = Non
 
 def _prepared_stub(out: Path):
     """测试用 _PreparedPreview（谱面数据占位：渲染阶段另行打桩不消费）。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import (
+    from nonebot_plugin_awmc_chart_preview.preview import (
         _PreparedPreview,
     )
 
@@ -98,7 +99,7 @@ async def db(tmp_path):
 
 @pytest.fixture
 def cache_dir(tmp_path, monkeypatch):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview import preview
 
     target = tmp_path / "preview_cache"
     target.mkdir(parents=True, exist_ok=True)
@@ -114,7 +115,7 @@ def songs():
 @pytest.fixture
 def fake_render(monkeypatch, tmp_path):
     """渲染打桩（抓流依赖 chromium+外网，编排测试不真渲染）。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview import preview
 
     calls = []
 
@@ -135,6 +136,7 @@ def fake_render(monkeypatch, tmp_path):
         notes_start_ms=None,
         fade_in_ms=None,
         hi_speed=7.0,
+        speed_profile="majdata",
         ffmpeg=None,
         buddy_chart=None,
     ):
@@ -161,9 +163,9 @@ def fake_render(monkeypatch, tmp_path):
 async def test_command_not_found(app: App, db, cache_dir, songs):
     """未命中 → 未找到文案。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     await song_service.inject(songs)
     async with app.test_matcher(chart_preview) as ctx:
@@ -216,9 +218,9 @@ async def test_command_missing_difficulty_no_hint(app: App, db, cache_dir, songs
     「渲染中 30–90 秒」后紧跟一条找不到）。
     """
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     await song_service.inject(songs)
     async with app.test_matcher(chart_preview) as ctx:
@@ -267,9 +269,9 @@ async def test_command_chart_data_missing_error_after_hint(
     """素材站无谱面（落雪/moant/SimaiHub 三源全 404）→ 先发「渲染中」提示
     （下载也算渲染前置，2026-12-06 口径），三源探毕后回错。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     await song_service.inject(songs)
     with respx.mock(assert_all_called=False) as m:
@@ -334,9 +336,9 @@ async def test_command_chart_data_missing_error_after_hint(
 async def test_command_multi_hits_lists_ids(app: App, db, cache_dir, songs):
     """别名命中多条目（199 宿主：SD/DX/宴）→ 列表并提示用 id 指定。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import chart_preview
 
     await song_service.inject(songs)
     async with app.test_matcher(chart_preview) as ctx:
@@ -365,7 +367,7 @@ async def test_command_multi_hits_lists_ids(app: App, db, cache_dir, songs):
             },
         )
         # 期望列表由同一数据源动态构造（199 宿主的多条目展开）
-        from nonebot_plugin_awmc_helper.plugins.chart_preview.matchers import (
+        from nonebot_plugin_awmc_chart_preview.matchers import (
             _entry_label,
             _dedupe_entries,
         )
@@ -392,10 +394,10 @@ async def test_command_single_hit_sends_video(
     """单命中：渲染提示 + 视频发送（build_preview 打桩返回临时文件）。"""
 
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     fake_out = tmp_path / "fake_preview.mp4"
     fake_out.write_bytes(b"\x00" * 128)
@@ -467,8 +469,9 @@ async def test_build_preview_orchestration(
     """编排链路：respx 命中真实 8 快照谱面 + 音频 → 渲染打桩 → mp4 落缓存。"""
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     async def _no_hit_sounds():
         return None
@@ -508,8 +511,9 @@ async def test_build_preview_moant_fallback_hit(
     """落雪 404 → moant 兜底命中：谱面文本补齐，渲染/音频链路照常。"""
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     async def _no_hit_sounds():
         return None
@@ -549,11 +553,12 @@ async def test_build_preview_moant_fallback_disabled(
     app: App, db, cache_dir, songs, fake_render, monkeypatch
 ):
     """开关关闭：落雪 404 直接抛 ChartNotAvailableError，不碰 moant/SimaiHub。"""
-    from nonebot_plugin_awmc_helper.config import plugin_config
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
     from nonebot_plugin_awmc_helper.core.ext.lxns_assets import ChartNotAvailableError
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview.config import plugin_config
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     monkeypatch.setattr(plugin_config, "awmc_chart_preview_moant_fallback", False)
     monkeypatch.setattr(plugin_config, "awmc_chart_preview_simaihub_fallback", False)
@@ -585,7 +590,8 @@ async def test_build_preview_moant_fallback_both_missing(
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
     from nonebot_plugin_awmc_helper.core.ext.lxns_assets import ChartNotAvailableError
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     await song_service.inject(songs)
     song_199 = next(s for s in songs if s.id == 199)
@@ -607,8 +613,9 @@ async def test_build_preview_simaihub_last_resort_hit(
     """落雪/moant 双缺 → SimaiHub 最后一级兜底命中：渲染链路照常。"""
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     async def _no_hit_sounds():
         return None
@@ -636,10 +643,10 @@ async def test_command_range_hint_and_build(
 ):
     """带片段范围：提示文案走片段口径，范围 token 透传到 build_preview。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     fake_out = tmp_path / "fake_range.mp4"
     fake_out.write_bytes(b"\x00" * 128)
@@ -713,8 +720,9 @@ async def test_build_preview_range(
     """片段编排：范围解析→按小节对齐→start/end 透传渲染，缓存键带范围后缀。"""
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     async def _no_hit_sounds():
         return None
@@ -750,8 +758,9 @@ async def test_build_preview_range_bounds(
     """越界/非法范围抛可读 ValueError，不进入渲染。"""
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import build_preview
+
+    from nonebot_plugin_awmc_chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview.preview import build_preview
 
     async def _no_hit_sounds():
         return None
@@ -801,10 +810,10 @@ async def test_command_speed_and_range_args(
 ):
     """新指令格式：难度色+查询、可选流速（校验/回退）、可选范围。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     fake_out = tmp_path / "fake_args.mp4"
     fake_out.write_bytes(b"\x00" * 64)
@@ -883,10 +892,10 @@ async def test_command_missing_color_defaults_master(
     """缺色不再报错（2026-11-29 定案与分数线/linfo 同规）：按紫（MASTER，
     index 3）解析渲染——「谱面预览 8」（8 号 SD-only）单条目直出。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     fake_out = tmp_path / "fake_preview.mp4"
     fake_out.write_bytes(b"\x00" * 128)
@@ -956,7 +965,7 @@ async def test_command_missing_color_defaults_master(
 
 def test_forward_texts_order_and_stats():
     """合并转发文案：歌曲信息含谱面时长/EX 分布；第 3 条为纯调参提示。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview import matchers
 
     base = _preview_result(
         Path("/tmp/x.mp4"), label="13+ · 0:36-1:20", range_text="0:36-1:20"
@@ -991,10 +1000,10 @@ async def test_command_forward_message(
     from unittest.mock import ANY
 
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     fake_out = tmp_path / "forward.mp4"
     fake_out.write_bytes(b"\x00" * 64)
@@ -1063,10 +1072,10 @@ async def test_command_forward_fallback(
 
     from fake import fake_group_message_event_v11
     from nonebot.adapters.onebot.v11 import ActionFailed
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     fake_out = tmp_path / "fallback.mp4"
     fake_out.write_bytes(b"\x00" * 64)
@@ -1161,7 +1170,7 @@ async def test_deliver_node_order(app: App, monkeypatch, tmp_path):
     from nonebot.adapters.onebot.v11 import Adapter as OnebotV11Adapter
     from nonebot_plugin_alconna.uniseg import UniMessage, FallbackStrategy
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview import matchers
 
     video = tmp_path / "order.mp4"
     video.write_bytes(b"\x00" * 16)
@@ -1216,13 +1225,13 @@ async def test_command_ffmpeg_unavailable_message(
 ):
     """ffmpeg 不可用 → 用户看到具体排查文案，而非笼统「出错了」。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.core.render.chart_video import (
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
+    from nonebot_plugin_awmc_chart_preview.maimai.render import (
         FFmpegUnavailableError,
     )
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
 
     async def fake_prepare(entry, index, range_token=None, hi_speed=7.0):
         return _prepared_stub(tmp_path / "ffmpeg.mp4")
@@ -1293,7 +1302,8 @@ async def test_command_ffmpeg_unavailable_message(
 def test_dedupe_entries_by_root_id():
     """根 id 去重：CN/日服视图同曲同类型只留一条，SD/DX 双谱保留两条。"""
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.matchers import (
+
+    from nonebot_plugin_awmc_chart_preview.matchers import (
         _dedupe_entries,
     )
 
@@ -1324,10 +1334,10 @@ async def test_command_alias_duplicate_views_not_listed(
 ):
     """别名链同时命中 CN/日服视图（结果重复）→ 不再弹「用 id 指定」列表。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     await song_service.inject(songs)
     song_8 = next(s for s in songs if s.id == 8)
@@ -1400,7 +1410,7 @@ async def test_command_alias_duplicate_views_not_listed(
 
 def test_render_fingerprint_stable_and_sensitive():
     """缓存键用渲染指纹（源码/字体/配置/流速）：稳定且随流速变化。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import (
+    from nonebot_plugin_awmc_chart_preview.preview import (
         _render_fingerprint,
     )
 
@@ -1411,58 +1421,11 @@ def test_render_fingerprint_stable_and_sensitive():
     assert _render_fingerprint(7.5) != fp7
 
 
-def test_utage_suffixes_normal_and_buddy():
-    """宴谱后缀：普通按物量对拍；buddy 按落雪约定 2=1P、102=2P。"""
-    from types import SimpleNamespace
-
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import (
-        _pick_utage_suffixes,
-    )
-
-    text = "&bpm=120\n&inote_2=\n(120){1},1,2,3,4,\n&inote_102=\n(120){1},5,6,\n"
-    normal = _pick_utage_suffixes(
-        text,
-        SimpleNamespace(
-            tap_num=4,
-            hold_num=0,
-            slide_num=0,
-            touch_num=0,
-            break_num=0,
-            is_buddy=False,
-            buddy_notes=None,
-        ),
-    )
-    assert normal == (2, None)
-    buddy = _pick_utage_suffixes(
-        text,
-        SimpleNamespace(
-            tap_num=6,
-            hold_num=0,
-            slide_num=0,
-            touch_num=0,
-            break_num=0,
-            is_buddy=True,
-            buddy_notes=SimpleNamespace(
-                left_tap_num=4,
-                left_hold_num=0,
-                left_slide_num=0,
-                left_touch_num=0,
-                left_break_num=0,
-                right_tap_num=2,
-                right_hold_num=0,
-                right_slide_num=0,
-                right_touch_num=0,
-                right_break_num=0,
-            ),
-        ),
-    )
-    assert buddy == (2, 102)
-
-
 def test_buddy_song_info_shows_1p_2p():
     """buddy 歌曲信息节点分别给 1P/2P 的分布与总音符。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
     from nonebot_plugin_awmc_helper.core.render.chart_stats import ChartStats
+
+    from nonebot_plugin_awmc_chart_preview import matchers
 
     class Song:
         title = "[協]テスト"
@@ -1501,10 +1464,10 @@ async def test_command_utage_resolves_diff_id_from_host(
 ):
     """宴+宿主 id：定位该曲的宴谱 diff_id（而不是渲染宿主普通谱）。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     await song_service.inject(songs)
     fake_out = tmp_path / "utage.mp4"
@@ -1572,9 +1535,10 @@ async def test_command_utage_resolves_diff_id_from_host(
 
 def test_sidecar_roundtrip_keeps_buddy_stats(tmp_path):
     """侧车读写保留 buddy_stats：缓存命中时文字节点仍能分列 1P/2P。"""
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
     from nonebot_plugin_awmc_helper.core.render.chart_stats import ChartStats
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.preview import (
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.preview import (
         PreviewResult,
         _read_stats,
         _write_stats,
@@ -1622,10 +1586,10 @@ async def test_command_utage_numeric_miss_falls_back_to_name(
 ):
     """宴+数字未命中 id 空间 → 回退名称链（2026-11-30 定案，与普通模式双轨同款）。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     await song_service.inject(songs)
     song_199 = next(s for s in songs if s.id == 199)
@@ -1707,11 +1671,11 @@ async def test_command_utage_numeric_hit_no_utage_unified_text(
     """宴+数字命中宿主但无宴谱 → 统一「该曲目没有宴谱」文案（与名称路一致），
     且不发「渲染中」提示。"""
     from fake import fake_group_message_event_v11
-
     from nonebot_plugin_awmc_helper.core.songs import song_service
     from nonebot_plugin_awmc_helper.core.types import SongType
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import matchers
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.__init__ import chart_preview
+
+    from nonebot_plugin_awmc_chart_preview import matchers
+    from nonebot_plugin_awmc_chart_preview.__init__ import chart_preview
 
     await song_service.inject(songs)
     song_8 = next(s for s in songs if s.id == 8)
@@ -1766,7 +1730,8 @@ def test_chu_video_cache_key_covers_full_note_distribution():
         ChuChartData,
     )
     from nonebot_plugin_awmc_helper.core.games.chunithm.models import ChuNotes
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.chu_video import _video_path
+
+    from nonebot_plugin_awmc_chart_preview.chu_video import _video_path
 
     row = ChuSongData(
         id=2862,
@@ -1799,11 +1764,12 @@ def test_chu_video_cache_key_covers_full_note_distribution():
 def test_chu_video_sidecar_persists_source_revision(tmp_path):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
     from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import ChuChartData
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.chu_video import (
+
+    from nonebot_plugin_awmc_chart_preview.chu_video import (
         _cached_result,
         _write_sidecar,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
 
@@ -1834,10 +1800,10 @@ def test_chu_video_sidecar_persists_source_revision(tmp_path):
 
 
 def test_chu_video_invalidates_cache_when_effects_manifest_changes(tmp_path):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview.chu_video import (
+    from nonebot_plugin_awmc_chart_preview.chu_video import (
         _cache_result_for_revision,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
 
@@ -1879,7 +1845,7 @@ def test_chart_cache_sweep_covers_both_sidecars_engine_files_and_protect(
 ):
     import os
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview import preview
 
     monkeypatch.setattr(preview, "cache_dir", lambda: tmp_path)
     protected = tmp_path / "protected.mp4"
@@ -1920,7 +1886,7 @@ def test_chart_cache_sweep_covers_both_sidecars_engine_files_and_protect(
 def test_chart_cache_sweep_respects_active_lease_then_evicts(tmp_path, monkeypatch):
     import os
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview import preview
 
     monkeypatch.setattr(preview, "cache_dir", lambda: tmp_path)
     active = tmp_path / "active.mp4"
@@ -1939,13 +1905,14 @@ def test_chart_cache_sweep_respects_active_lease_then_evicts(tmp_path, monkeypat
 
 
 def test_stale_revision_invalidation_waits_for_cache_lease(tmp_path):
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import (
+    from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+    from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import ChuChartData
+
+    from nonebot_plugin_awmc_chart_preview import (
         preview,
         chu_video,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
-    from nonebot_plugin_awmc_helper.core.games.chunithm.fusion import ChuChartData
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         ChartVideoResult,
     )
 
@@ -1979,7 +1946,7 @@ def test_stale_revision_invalidation_waits_for_cache_lease(tmp_path):
 def test_chart_cache_sweep_counts_orphan_sidecars(tmp_path, monkeypatch):
     import os
 
-    from nonebot_plugin_awmc_helper.plugins.chart_preview import preview
+    from nonebot_plugin_awmc_chart_preview import preview
 
     monkeypatch.setattr(preview, "cache_dir", lambda: tmp_path)
     orphan = tmp_path / "orphan.json"

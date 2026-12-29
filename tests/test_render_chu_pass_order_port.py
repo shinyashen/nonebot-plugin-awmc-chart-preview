@@ -12,7 +12,7 @@ from __future__ import annotations
 
 
 def _item(name: str, key: int, depth: float, pass_index: int = 16):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         scene_draw,
     )
 
@@ -25,7 +25,7 @@ def _item(name: str, key: int, depth: float, pass_index: int = 16):
 
 
 def _ordered(entries, pass_index=16) -> list[str]:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         order_draws,
     )
 
@@ -89,7 +89,7 @@ def test_pass_order_supports_every_upstream_sort_mode():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/render/passOrder.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         order_pass,
     )
 
@@ -122,7 +122,7 @@ def test_pass_order_keeps_input_and_arrival_order_for_ties():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/render/passOrder.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         order_draws,
     )
 
@@ -160,7 +160,7 @@ def test_pass_order_maps_frame_passes_to_upstream_sort_modes():
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/render/passOrder.test.ts``。
     """
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_queue import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_queue import (
         RENDER_PASSES,
         PASS_SORT_MODES,
         DEPTH_SNAPSHOT_FIRST_PASS,

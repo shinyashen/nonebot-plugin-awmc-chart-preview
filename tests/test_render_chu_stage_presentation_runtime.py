@@ -147,11 +147,11 @@ def _fake_pack(stage_id: int) -> Any:
 
 @pytest.mark.asyncio
 async def test_prepare_stage_presentation_loads_concurrent_assets_and_cleanup_lifo():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageTextureSignals,
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
         StageUploadedPresentation,
         prepare_stage_presentation,
@@ -240,11 +240,11 @@ async def test_prepare_stage_presentation_loads_concurrent_assets_and_cleanup_li
 async def test_prepare_stage_presentation_cancels_other_download_and_keeps_first_error(
     failed,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageTextureSignals,
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
         prepare_stage_presentation,
     )
@@ -292,10 +292,10 @@ async def test_prepare_stage_presentation_cancels_other_download_and_keeps_first
 
 @pytest.mark.asyncio
 async def test_prepare_stage_presentation_index_failure_skips_body_and_pack_fetches():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
         prepare_stage_presentation,
     )
@@ -333,10 +333,10 @@ async def test_prepare_stage_presentation_index_failure_skips_body_and_pack_fetc
 async def test_prepare_stage_presentation_abort_does_not_touch_device_or_publish_error(
     phase,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortError,
         StageAbortSignal,
         prepare_stage_presentation,
@@ -384,10 +384,10 @@ async def test_prepare_stage_presentation_abort_does_not_touch_device_or_publish
 
 @pytest.mark.asyncio
 async def test_prepare_stage_presentation_stale_completion_does_not_replace_new_stage():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
         prepare_stage_presentation,
     )
@@ -445,10 +445,10 @@ async def test_prepare_stage_presentation_stale_completion_does_not_replace_new_
 
 @pytest.mark.asyncio
 async def test_presentation_prepare_does_not_reaccess_device_after_core_cancel():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageAbortSignal,
         prepare_stage_presentation,
     )
@@ -495,7 +495,7 @@ async def test_presentation_prepare_does_not_reaccess_device_after_core_cancel()
 
 
 def test_warm_controller_throttles_playing_busy_work_and_disposes_pending_handles():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation_runtime import (
         StageWarmState,
         StageWarmController,
     )

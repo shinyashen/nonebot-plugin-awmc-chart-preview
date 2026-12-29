@@ -40,11 +40,12 @@ tap 2880 0-15
 
 
 def _config(ini: str = ""):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        JudgeTimingConfig,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.judge_timing_config import (  # noqa: E501
         compile_judge_timing_ini,
+    )
+
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        JudgeTimingConfig,
     )
 
     return JudgeTimingConfig.from_bytes(compile_judge_timing_ini(ini.encode()))
@@ -52,12 +53,13 @@ def _config(ini: str = ""):
 
 def _load(pattern: str = _PATTERN, ini: str = ""):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         spawn_steps,
         parse_lxchu_score,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_chart import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_chart import (
         adapt_play_score,
         play_note_objects,
     )
@@ -86,7 +88,7 @@ def _load(pattern: str = _PATTERN, ini: str = ""):
 
 
 def _touch(ms: float, mask: int, hold: float = 30.0):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayControlInput,
     )
 
@@ -97,7 +99,7 @@ def _touch(ms: float, mask: int, hold: float = 30.0):
 
 
 def _raise_air(ms: float, hold: float = 30.0):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayControlInput,
     )
 
@@ -131,7 +133,7 @@ def _play(
     skip_until: float = -1,
     chart=None,
 ):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOutput,
         PlayerOptions,
         create_player,
@@ -191,12 +193,13 @@ def test_skipped_play_matches_automatic_lifecycle_for_every_note_family():
     played = _play([], None, math.inf, chart)
     assert len({obj.class_name for obj in chart["objects"]}) == 10
     assert played["finished"]
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
+        LxchuJudgePart,
+    )
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         LxchuRenderSettings,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_lifecycle import (  # noqa: E501
-        LxchuJudgePart,
     )
 
     lifecycle = LxchuLifecycle(
@@ -242,28 +245,28 @@ def test_missed_notes_sample_within_uv_range_at_sub_step(fraction):
     ``c51d089593d211e877a6deaa283f2fc13ae2f739``，
     ``packages/chunithm-chart-engine/src/chart/play/player.test.ts``。
     """
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
+        NoteSpaceState,
+    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         LxchuLifecycle,
         LxchuRenderSettings,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
-        NoteSpaceState,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
-        PlayerOutput,
-        create_player,
-    )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_parts import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_parts import (
         GROUND_MAIN_PART,
         motion_parts,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.notes_tables import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.notes_tables import (
         speed_for_row_index,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.live_playback import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
+        PlayerOutput,
+        create_player,
+    )
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.live_playback import (
         create_live_playback,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_score_adapter import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_score_adapter import (
         adapt_note_chart,
     )
 
@@ -458,7 +461,7 @@ def test_flick_grades_touch_and_slash_with_late_attack_fallback():
         ).grade
         == 2
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
@@ -486,13 +489,13 @@ def test_hold_tick_grades_break_since_release():
 
 
 def test_touchscreen_flick_requires_same_finger_swipe():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
     options = PlayerOptions(touch_mode=True, flick_needs_motion=True)
     head_value = _touch(5500, 1 << 12)[0]
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayFlickInput,
         PlayControlInput,
     )
@@ -535,7 +538,7 @@ def test_touchscreen_flick_requires_same_finger_swipe():
 
 
 def test_air_hold_sustains_ticks_but_actions_need_fresh_gesture():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
@@ -598,7 +601,7 @@ def test_air_takes_gesture_after_note_not_before_window():
 
 
 def test_full_play_of_justices_scores_1010000():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_score_keeper import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_score_keeper import (
         create_score_keeper,
     )
 
@@ -619,7 +622,7 @@ def test_full_play_of_justices_scores_1010000():
 
 
 def test_effects_keep_identity_and_restart_gets_new_sequence():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_effects import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_effects import (
         create_play_effects,
     )
 
@@ -649,13 +652,13 @@ def test_missing_first_ex_note_can_show_second_direction():
         LxchuLifecycle,
         LxchuRenderSettings,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_effects import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_effects import (
         create_play_effects,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_requests import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_requests import (
         build_effect_requests,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_schedule import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_schedule import (
         effect_sweep,
     )
 
@@ -693,13 +696,13 @@ def test_missing_first_ex_note_can_show_second_direction():
 
 
 def test_play_session_preserves_late_clocks_until_explicit_restart():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_worker import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_worker import (
         handle_chart_request,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_session import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_session import (
         create_play_session,
     )
 
@@ -771,7 +774,7 @@ def test_nearby_ex_tap_only_protects_overlapping_lanes():
 
 
 def _surface(ms: float, touch: int, beams: int = 0):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlaySurfaceInput,
     )
 
@@ -779,7 +782,7 @@ def _surface(ms: float, touch: int, beams: int = 0):
 
 
 def test_surface_second_electrode_hits_next_tap():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
@@ -798,7 +801,7 @@ def test_surface_second_electrode_hits_next_tap():
 
 
 def test_surface_flick_tracks_movement_and_combines_grades():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
@@ -829,7 +832,7 @@ def test_surface_flick_tracks_movement_and_combines_grades():
 
 
 def test_surface_hold_remembers_interruption_until_next_tick():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
@@ -851,7 +854,7 @@ def test_surface_hold_remembers_interruption_until_next_tick():
 
 
 def test_surface_mine_brief_touch_is_released():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 
@@ -880,7 +883,7 @@ def test_surface_mine_brief_touch_is_released():
 
 
 def test_surface_air_uses_motion_between_nonneutral_beams():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_player import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_player import (
         PlayerOptions,
     )
 

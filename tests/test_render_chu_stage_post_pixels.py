@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """落雪 Stage post 像素与着色语义的合成合同。
 
 来源：maimai-prober-frontend commit
@@ -23,7 +22,7 @@ def _image(
     height: int,
     pixel: Callable[[int, int], list[float]],
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         PostImage,
     )
 
@@ -75,7 +74,7 @@ def _plane_tex(plane, u: float, v: float, linear: bool) -> list[float]:
 
 
 def _post_image_from_plane(plane):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         PostImage,
     )
 
@@ -139,7 +138,7 @@ def _dof_fixtures():
 
 def test_dof_copy_sharp_primary_ignores_gaussian_slot():
     """来源：stageDof.test.ts，copies sharp primary image."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         dof_copy_pixel,
         dof_gaussian_pixel,
     )
@@ -169,7 +168,7 @@ def test_dof_copy_sharp_primary_ignores_gaussian_slot():
 
 def test_dof_depth_interpolates_without_linear_depth_filter():
     """来源：stageDof.test.ts，interpolates magnified depth."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         sample_image,
         dof_linear_depth,
     )
@@ -197,7 +196,7 @@ def test_dof_depth_interpolates_without_linear_depth_filter():
 
 def test_dof_down_derives_near_and_far_circle_of_confusion():
     """来源：stageDof.test.ts，derives near/far CoC."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         dof_down_pixel,
     )
 
@@ -245,7 +244,7 @@ def test_dof_down_derives_near_and_far_circle_of_confusion():
 
 def test_dof_near_expands_foreground_and_small_has_native_offsets():
     """来源：stageDof.test.ts，expands foreground and copies small."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         dof_near_pixel,
         dof_small_pixel,
     )
@@ -267,7 +266,7 @@ def test_dof_near_expands_foreground_and_small_has_native_offsets():
 
 def test_dof_combine_blends_by_depth_and_excludes_sky():
     """来源：stageDof.test.ts，blends by depth excludes sky."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         dof_combine_pixel,
     )
 
@@ -316,7 +315,7 @@ def test_dof_combine_blends_by_depth_and_excludes_sky():
 
 def test_dof_gaussian_two_directions_and_focus_no_blur_rule():
     """来源：stageDof.test.ts，both Gaussian directions/focus rule."""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         dof_gaussian_pixel,
     )
 
@@ -455,7 +454,7 @@ def _fxaa_reference(data: np.ndarray, x: int, y: int) -> list[float]:
 
 def test_fxaa3_matches_reference_every_pixel_and_changes_edges():
     """来源：stageFxaa3.test.ts，每像素参考一致。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         PostImage,
         fxaa3_pixel,
     )
@@ -483,7 +482,7 @@ def test_fxaa3_matches_reference_every_pixel_and_changes_edges():
 
 def test_fxaa3_leaves_flat_image_unchanged():
     """来源：stageFxaa3.test.ts，flat image unchanged。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         PostImage,
         fxaa3_pixel,
     )
@@ -674,7 +673,7 @@ def _max_difference(left, right) -> float:
 
 def test_mlaa_edge_pass_matches_reference():
     """来源：stageMlaa.test.ts，edge pass。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         mlaa_edges,
     )
 
@@ -689,10 +688,10 @@ def test_mlaa_edge_pass_matches_reference():
 @pytest.mark.parametrize("distance", [9, 33])
 def test_mlaa_weight_and_blend_match_reference(distance):
     """来源：stageMlaa.test.ts，weight/blend 9 与 33。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_plan import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_plan import (
         build_mlaa_area,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         mlaa_blend,
         mlaa_edges,
         mlaa_weights,
@@ -749,7 +748,7 @@ def test_mlaa_weight_and_blend_match_reference(distance):
 
 def test_mlaa_flat_image_has_no_edges_or_weights():
     """来源：stageMlaa.test.ts，flat image unchanged。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         PostImage,
         mlaa_edges,
     )
@@ -762,7 +761,7 @@ def test_mlaa_flat_image_has_no_edges_or_weights():
 
 def test_stage_color2_pixel_matches_shader_formula():
     """补充 Stage post Color2 shader 的纯像素合同。"""
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_post_pixels import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_post_pixels import (
         color2_pixel,
     )
 

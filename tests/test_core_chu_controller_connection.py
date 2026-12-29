@@ -108,7 +108,8 @@ async def test_hid_request_rejects_missing_or_ambiguous_yubideck_before_open(
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.controller_connection import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.controller_connection import (  # noqa: E501
         request_hid_controller,
     )
 
@@ -123,7 +124,8 @@ async def test_hid_read_controller_opens_yubideck_and_closes_types_without_outpu
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.controller_connection import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.controller_connection import (  # noqa: E501
         ControllerConnection,
         read_controller,
     )
@@ -229,7 +231,8 @@ async def test_usb_read_controller_sends_tasoller_off_frame_and_closes():
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.abort import (
         AbortController,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.controller_connection import (  # noqa: E501
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.controller_connection import (  # noqa: E501
         ControllerConnection,
         read_controller,
     )

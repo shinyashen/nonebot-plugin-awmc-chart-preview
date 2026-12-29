@@ -102,7 +102,7 @@ class ControlledWorker:
 
 
 def _options(worker=None, **overrides):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         LoadChartOptions,
     )
 
@@ -119,7 +119,7 @@ def _options(worker=None, **overrides):
 
 
 async def test_load_chart_resolves_timeline_and_terminates_worker():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -130,7 +130,7 @@ async def test_load_chart_resolves_timeline_and_terminates_worker():
 
 
 async def test_load_chart_surfaces_parse_error_identity_and_line():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -145,7 +145,7 @@ async def test_load_chart_surfaces_parse_error_identity_and_line():
             },
         }
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         WorkerLoadError,
     )
 
@@ -157,7 +157,7 @@ async def test_load_chart_surfaces_parse_error_identity_and_line():
 
 
 async def test_load_chart_ignores_wrong_id_until_abort():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortController,
         load_chart,
     )
@@ -180,7 +180,7 @@ async def test_load_chart_ignores_wrong_id_until_abort():
 
 
 async def test_load_chart_abort_terminates_and_ignores_late_reply():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortController,
         load_chart,
     )
@@ -199,7 +199,7 @@ async def test_load_chart_abort_terminates_and_ignores_late_reply():
 
 
 async def test_load_chart_rejects_already_aborted_without_posting():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortController,
         load_chart,
     )
@@ -214,7 +214,7 @@ async def test_load_chart_rejects_already_aborted_without_posting():
 
 
 async def test_load_chart_timeout_terminates_worker():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         DEFAULT_TIMEOUT_MS,
         load_chart,
     )
@@ -227,7 +227,7 @@ async def test_load_chart_timeout_terminates_worker():
 
 
 async def test_load_chart_uses_explicit_deadline_beyond_default(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -248,7 +248,7 @@ async def test_load_chart_uses_explicit_deadline_beyond_default(monkeypatch):
 
 
 async def test_load_chart_builds_request_fields_and_copies_buffers():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -280,7 +280,7 @@ async def test_load_chart_builds_request_fields_and_copies_buffers():
 
 
 async def test_load_chart_handles_worker_error_and_message_error():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -309,7 +309,7 @@ async def test_load_chart_handles_worker_error_and_message_error():
 
 
 async def test_load_chart_rejects_render_score_when_missing():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -336,7 +336,7 @@ async def test_load_chart_rejects_render_score_when_missing():
 async def test_load_chart_rejects_invalid_timeout_before_worker_creation(
     timeout_ms,
 ):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -356,7 +356,7 @@ async def test_load_chart_rejects_invalid_timeout_before_worker_creation(
 
 
 async def test_load_chart_rejects_invalid_speed_before_worker_creation():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -380,7 +380,7 @@ async def test_load_chart_rejects_invalid_speed_before_worker_creation():
 
 
 async def test_load_chart_terminates_when_posting_fails():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         load_chart,
     )
 
@@ -396,7 +396,7 @@ async def test_load_chart_terminates_when_posting_fails():
 
 
 def _session_options(workers, reply=_ok_score_reply, timeout_ms=30_000):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         LoadChartOptions,
     )
 
@@ -416,7 +416,7 @@ def _session_options(workers, reply=_ok_score_reply, timeout_ms=30_000):
 
 
 async def test_session_reuses_one_worker_and_sends_chart_once():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         open_chart_session,
     )
 
@@ -440,7 +440,7 @@ async def test_session_reuses_one_worker_and_sends_chart_once():
 
 
 async def test_session_aborted_queued_row_not_sent_and_active_keeps_worker():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortController,
         open_chart_session,
     )
@@ -457,7 +457,7 @@ async def test_session_aborted_queued_row_not_sent_and_active_keeps_worker():
     assert [request.speedRow for request in worker.posted] == [1]
     first_abort.abort()
     queued_abort.abort()
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortError,
     )
 
@@ -479,7 +479,7 @@ async def test_session_aborted_queued_row_not_sent_and_active_keeps_worker():
 
 
 def _session_factory(worker):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         LoadChartOptions,
     )
 
@@ -493,7 +493,7 @@ def _session_factory(worker):
 
 
 async def test_session_stalled_abandoned_deadline_restarts_worker():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortController,
         open_chart_session,
     )
@@ -518,7 +518,7 @@ async def test_session_stalled_abandoned_deadline_restarts_worker():
     controller = AbortController()
     first = session.compute(1, controller.signal)
     controller.abort()
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortError,
     )
 
@@ -540,7 +540,7 @@ async def test_session_stalled_abandoned_deadline_restarts_worker():
 
 
 async def test_session_worker_failure_restarts_with_chart_bytes():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         open_chart_session,
     )
 
@@ -576,7 +576,7 @@ async def test_session_worker_failure_restarts_with_chart_bytes():
 
 
 async def test_session_dispose_rejects_pending_and_refuses_future_compute():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         open_chart_session,
     )
 
@@ -587,7 +587,7 @@ async def test_session_dispose_rejects_pending_and_refuses_future_compute():
     )
     pending = session.compute(0)
     session.dispose()
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortError,
     )
 
@@ -600,7 +600,7 @@ async def test_session_dispose_rejects_pending_and_refuses_future_compute():
 
 
 async def test_session_serves_concurrent_computations_in_order():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         open_chart_session,
     )
 
@@ -620,7 +620,7 @@ async def test_session_serves_concurrent_computations_in_order():
 
 
 async def test_session_active_row_failure_keeps_queued_computation():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         WorkerLoadError,
         open_chart_session,
     )
@@ -652,7 +652,7 @@ async def test_session_active_row_failure_keeps_queued_computation():
 
 
 async def test_session_dispose_rejects_active_and_queued_computations():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         AbortError,
         open_chart_session,
     )
@@ -671,7 +671,7 @@ async def test_session_dispose_rejects_active_and_queued_computations():
 
 
 async def test_session_active_deadline_terminates_worker():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.chart_load import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.chart_load import (
         WorkerLoadError,
         open_chart_session,
     )

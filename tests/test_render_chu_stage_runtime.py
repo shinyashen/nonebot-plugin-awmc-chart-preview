@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 运行时、controller、排序与 element 状态测试。"""
 
 from __future__ import annotations
@@ -45,22 +44,22 @@ def _f32(graph: SimpleNamespace, at: int, value: float) -> None:
 
 
 def test_stage_blend_clock_order_and_random_snapshot():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_blend import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_blend import (
         StageBlend,
         stage_node_blend,
         stage_blend_sort_flags,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_clock import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_clock import (
         STAGE_LEAD_IN_TICKS,
         stage_frame_for_seconds,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_order import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_order import (
         stage_draw_key,
         stage_mesh_pass,
         stage_node_layer,
         stage_model_depth,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
         floor_f32,
         seeded_value,
@@ -121,15 +120,15 @@ def test_stage_blend_clock_order_and_random_snapshot():
 
 
 def test_runtime_controller_schedules_child_and_state_machine_steps():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageNodeRecord,
         StageStateRecord,
         StageControllerRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageHeldState,
         StageSceneOptions,
         set_state,
@@ -198,10 +197,10 @@ def test_runtime_controller_schedules_child_and_state_machine_steps():
 
 
 def test_elements_keep_zero_count_lists_lazy_and_publish_camera_animation_words():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         ModelElement,
         CameraElement,
         AnimationElement,
@@ -252,14 +251,14 @@ def test_elements_keep_zero_count_lists_lazy_and_publish_camera_animation_words(
 
 
 def test_material_element_initializes_property_order_and_avoids_partial_register():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageElementRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_elements import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_elements import (
         MaterialElement,
         CollisionElement,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_collision import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_collision import (
         bind_stage_collisions,
         run_collision_queries,
     )
@@ -292,15 +291,15 @@ def test_material_element_initializes_property_order_and_avoids_partial_register
 
 
 def test_stage_scene_options_reject_invalid_light_groups():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageNodeRecord,
         StageStateRecord,
         StageControllerRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_random import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_random import (
         StageRandom,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageLightGroups,
         StageSceneOptions,
         StageRuntimeRangeError,
@@ -331,11 +330,11 @@ def test_stage_scene_options_reject_invalid_light_groups():
 
 
 def test_sibling_state_search_starts_at_the_identity_not_the_first_sibling():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_graph import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_graph import (
         StageNodeRecord,
         StageStateRecord,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_runtime import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_runtime import (
         StageNode,
         _search_siblings,
     )

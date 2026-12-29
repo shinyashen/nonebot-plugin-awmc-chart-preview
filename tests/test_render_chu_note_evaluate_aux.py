@@ -11,7 +11,7 @@ import pytest
 
 
 def _model(model_id: int, *, units=16, meshes=()):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate import (
         ModelPlan,
     )
 
@@ -29,7 +29,7 @@ def _model(model_id: int, *, units=16, meshes=()):
 
 
 def test_motion_clock_and_extap_match_generic_float32_ticks():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_clock import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_clock import (
         MotionTick,
         MotionBinding,
         MotionClockError,
@@ -115,11 +115,11 @@ class _Tracks:
 
 
 def test_baked_speed_and_recorded_or_computed_motion_frames():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.baked_speed import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.baked_speed import (
         BakedSpeedMismatchError,
         assert_baked_speed,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.motion_frames import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.motion_frames import (
         motion_frames_of,
         create_motion_frames,
     )
@@ -191,7 +191,7 @@ def test_baked_speed_and_recorded_or_computed_motion_frames():
 
 
 def test_air_slide_plan_colour_models_band_and_pink_rejection():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_slide_parts import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_slide_parts import (
         plan_air_slide,
     )
 
@@ -231,10 +231,10 @@ def test_air_slide_plan_colour_models_band_and_pink_rejection():
 
 
 def test_air_hold_plan_parents_elements_models_and_frames():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_matrix import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_matrix import (
         NOTE_WIDTHS,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_hold_parts import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_hold_parts import (
         plan_air_hold,
     )
 
@@ -339,17 +339,17 @@ def test_air_hold_plan_parents_elements_models_and_frames():
 
 
 def test_air_hold_frame_depths_and_matrix_shapes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollRow,
         ScrollTable,
         NoteSpaceState,
         depth_at,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimelineScore,
         effective_time,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_hold_parts import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_hold_parts import (
         AirHoldVisibility,
         plan_air_hold,
         air_hold_frame,
@@ -426,15 +426,15 @@ def test_air_hold_frame_depths_and_matrix_shapes():
 
 
 def test_ladder_elements_models_regions_and_matrix():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollRow,
         ScrollTable,
         NoteSpaceState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_timing import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_timing import (
         NoteTimelineScore,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.ladder_elements import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.ladder_elements import (
         REST,
         FIRST,
         height_y,
@@ -502,7 +502,7 @@ def test_ladder_elements_models_regions_and_matrix():
 
 
 def _pack(models):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -549,7 +549,7 @@ def _tap_with_air():
 
 
 def test_record_plans_models_validation_air_and_draw_order_metadata():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.record_plans import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.record_plans import (
         build_record_plans,
     )
 
@@ -669,10 +669,10 @@ def test_record_plans_models_validation_air_and_draw_order_metadata():
 
 
 def test_record_plans_instance_group_validation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.record_plans import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.record_plans import (
         build_record_plans,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.instance_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.instance_groups import (
         InstanceGroup,
     )
 

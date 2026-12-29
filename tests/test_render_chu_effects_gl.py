@@ -60,11 +60,11 @@ def _synthetic_effect_texture_set(
     manifest_mip_size: tuple[int, int] = (2, 2),
     corrupt_base_sha: bool = False,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.resources import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.resources import (
         EffectBundleSet,
         select_effect_bundle_urls,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_decoder import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_decoder import (
         EffectBundle,
         EffectManifestEntry,
         EffectResourceManifest,
@@ -191,7 +191,7 @@ def _synthetic_effect_texture_set(
 
 
 def test_particle_tangent_rings_match_upstream_seeded_layout():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         particle_tangent_rings,
     )
 
@@ -221,7 +221,7 @@ def test_particle_tangent_rings_match_upstream_seeded_layout():
 
 
 def test_effect_png_batch_loader_shares_assets_and_ignores_tiers():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         load_effect_texture_pngs,
         upload_effect_texture_pngs,
     )
@@ -280,10 +280,10 @@ def test_effect_png_batch_loader_shares_assets_and_ignores_tiers():
     ],
 )
 def test_effect_png_batch_loader_rejects_dimension_chain_and_sha(kwargs, error):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         load_effect_texture_pngs,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_decoder import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_decoder import (
         EffectFormatError,
     )
 
@@ -300,7 +300,7 @@ def test_effect_png_batch_loader_rejects_dimension_chain_and_sha(kwargs, error):
 
 
 def test_effect_png_upload_facade_connects_to_texture_png():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
         load_effect_texture_pngs,
     )
@@ -328,7 +328,7 @@ def test_effect_png_upload_facade_connects_to_texture_png():
 
 
 def test_effect_png_upload_allocates_exact_manifest_mip_levels():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
 

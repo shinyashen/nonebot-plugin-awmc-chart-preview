@@ -66,7 +66,7 @@ class _Renderer:
         self.models.append(set(models))
 
     def prepare(self, frame, order):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
             PreparedNoteFrame,
         )
@@ -74,14 +74,14 @@ class _Renderer:
         return PreparedNoteFrame(entries=(), stats=DrawStats())
 
     def frame(self, frame):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
         )
 
         return DrawStats()
 
     def bands(self):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
             create_band_buffer,
         )
 
@@ -138,7 +138,7 @@ class _Layer:
 
 
 def _setup(*, first=None, take_pack=None, build_layer=None, inject_layer=True):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         NoteHostInput,
     )
 
@@ -150,7 +150,7 @@ def _setup(*, first=None, take_pack=None, build_layer=None, inject_layer=True):
     disposed_assets = []
 
     async def default_load(_chart, speed_row, _signal):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
             ScrollTable,
         )
 
@@ -232,7 +232,7 @@ def _frame_input(seconds=1.0, speed_row=0):
 
 @pytest.mark.asyncio
 async def test_host_registers_sortable_producer_and_disposes_once():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -259,7 +259,7 @@ async def test_host_registers_sortable_producer_and_disposes_once():
 
 @pytest.mark.asyncio
 async def test_host_passes_live_effect_camera_position_to_each_prepare():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -280,7 +280,7 @@ async def test_host_passes_live_effect_camera_position_to_each_prepare():
 
 @pytest.mark.asyncio
 async def test_host_reuses_already_started_chart_and_pack_request():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -317,7 +317,7 @@ async def test_host_reuses_already_started_chart_and_pack_request():
 
 @pytest.mark.asyncio
 async def test_host_abort_unregisters_producer_and_releases_assets():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -333,7 +333,7 @@ async def test_host_abort_unregisters_producer_and_releases_assets():
 
 @pytest.mark.asyncio
 async def test_host_releases_assets_when_layer_construction_fails():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -351,7 +351,7 @@ async def test_host_releases_assets_when_layer_construction_fails():
 
 @pytest.mark.asyncio
 async def test_host_retains_assets_until_successful_host_disposal():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -364,7 +364,7 @@ async def test_host_retains_assets_until_successful_host_disposal():
 
 @pytest.mark.asyncio
 async def test_host_invalidates_shared_gl_bindings_when_construction_fails():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
 
@@ -381,10 +381,10 @@ async def test_host_invalidates_shared_gl_bindings_when_construction_fails():
 
 @pytest.mark.asyncio
 async def test_host_default_create_layer_uses_note_layer_and_injected_renderer():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_host import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_host import (
         create_note_host,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteLayer,
     )
 

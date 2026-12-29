@@ -22,14 +22,14 @@ class _Timeline:
 
 class _Renderer:
     def __init__(self):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
             create_band_buffer,
         )
 
         self._bands = create_band_buffer(1024)
 
     def frame(self, frame):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
         )
 
@@ -53,7 +53,7 @@ class _Renderer:
 
 
 def _state(now_frames=0.0, speed=1.0, depth_scale=1.0):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         NoteSpaceState,
     )
 
@@ -61,7 +61,7 @@ def _state(now_frames=0.0, speed=1.0, depth_scale=1.0):
 
 
 def _score(records=()):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
     )
 
@@ -73,7 +73,7 @@ def _score(records=()):
 
 
 def test_band_states_columns_queries_and_validation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.band_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.band_assembler import (
         BAND_ENDED,
         BandStateColumns,
         band_columns_of,
@@ -148,7 +148,7 @@ def test_band_states_columns_queries_and_validation():
 
 
 def test_band_frame_rejects_short_output():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.band_frame import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.band_frame import (
         BandPlan,
         write_band_frame_words,
     )
@@ -165,13 +165,13 @@ def test_band_frame_rejects_short_output():
 
 
 def test_band_assembler_skips_unframed_ended_and_clears_output():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.band_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.band_assembler import (
         BAND_ENDED,
         BandStateColumns,
         create_band_states,
         create_band_assembler,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         create_band_buffer,
     )
 
@@ -248,15 +248,15 @@ def test_band_assembler_skips_unframed_ended_and_clears_output():
 
 
 def test_band_assembler_carries_zero_depth_per_record():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hold_band import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hold_band import (
         ZeroDepthState,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.band_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.band_assembler import (
         BandStateColumns,
         create_band_states,
         create_band_assembler,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         create_band_buffer,
     )
 
@@ -334,11 +334,11 @@ def _band_args(state, head_delta, head_own, tail_delta, tail_own, clock):
 
 
 def test_band_writer_decode_write_and_state_validation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hold_band import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hold_band import (
         ZeroDepthState,
         create_hold_band,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.band_writer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.band_writer import (
         BAND_STATE,
         BAND_FRAME_WORDS,
         read_band_frame,
@@ -434,7 +434,7 @@ def test_band_writer_decode_write_and_state_validation():
 
 
 def test_air_band_rejects_small_vertex_buffer():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_band import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_band import (
         create_air_band,
     )
 
@@ -472,7 +472,7 @@ def test_air_band_rejects_small_vertex_buffer():
 
 
 def _slide_setup(kind=0):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
@@ -543,10 +543,10 @@ def _slide_setup(kind=0):
 
 
 def test_slide_assembler_layers_lifecycle_and_buffer_preservation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         create_band_buffer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.slide_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.slide_assembler import (
         create_slide_band_assembler,
     )
 
@@ -591,13 +591,13 @@ def test_slide_assembler_layers_lifecycle_and_buffer_preservation():
 
 
 def test_slide_assembler_kind_one_key_and_missing_sort_metadata():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         create_band_buffer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.slide_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.slide_assembler import (
         create_slide_band_assembler,
     )
 
@@ -632,7 +632,7 @@ def test_slide_assembler_kind_one_key_and_missing_sort_metadata():
 
 
 def test_note_layer_appends_slide_geometry_through_injected_renderer():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteLayerInput,
         create_note_layer,
     )
@@ -657,17 +657,17 @@ def test_note_layer_appends_slide_geometry_through_injected_renderer():
 
 
 def test_air_slide_band_plans_and_assembler_use_record_resources():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         create_band_buffer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_slide_parts import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_slide_parts import (
         air_slide_band_plans,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.air_band_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.air_band_assembler import (
         create_air_band_assembler,
     )
 
@@ -750,11 +750,11 @@ def test_air_slide_band_plans_and_assembler_use_record_resources():
 
 
 def test_ladder_band_plans_select_colour_rows_and_skip_no_tint():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.ladder_assembler import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.ladder_assembler import (
         ladder_band_plans,
     )
 

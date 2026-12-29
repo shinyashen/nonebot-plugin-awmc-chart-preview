@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage snapshot rewind、对象克隆与帧间显示插值测试。"""
 
 from __future__ import annotations
@@ -39,7 +38,7 @@ def _finish(behavior, callback):
 
 
 def test_rewind_keeps_motion_state_in_checkpoints_and_held_displays_only():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         create_stage_rewind,
     )
 
@@ -110,7 +109,7 @@ def test_rewind_keeps_motion_state_in_checkpoints_and_held_displays_only():
 
 
 def test_rewind_samples_repeated_fractions_forward_steps_and_rewinds():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         create_stage_rewind,
     )
 
@@ -159,7 +158,7 @@ def test_rewind_samples_repeated_fractions_forward_steps_and_rewinds():
 
 
 def test_rewind_holds_looping_transforms_and_children_across_reset():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         create_stage_rewind,
     )
 
@@ -219,14 +218,14 @@ def test_rewind_holds_looping_transforms_and_children_across_reset():
 
 
 def test_clone_stage_scene_isolates_material_uv_cells():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvTrack,
         UvAnimation,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         clone_stage_scene,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material_uv import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material_uv import (
         StageUvDraw,
         StageMaterialUvState,
         bind_stage_material_uv,
@@ -292,7 +291,7 @@ def test_clone_stage_scene_isolates_material_uv_cells():
 
 
 def test_rewind_leaves_packed_integer_words_unblended_between_ticks():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         create_stage_rewind,
     )
 
@@ -330,7 +329,7 @@ def test_rewind_leaves_packed_integer_words_unblended_between_ticks():
 
 
 def test_rewind_reuses_display_storage_without_mutating_rewind_snapshots():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         create_stage_rewind,
     )
 
@@ -381,7 +380,7 @@ def test_rewind_reuses_display_storage_without_mutating_rewind_snapshots():
     [("vertices", 6), ("normal_vertices", 9)],
 )
 def test_rewind_interpolates_packed_vertices_and_colour_words(key, stride):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_snapshot import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_snapshot import (
         create_stage_rewind,
     )
 

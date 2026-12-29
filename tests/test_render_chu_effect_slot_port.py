@@ -33,7 +33,7 @@ async def _settled() -> None:
 
 
 async def test_effect_slot_reports_loading_until_host_arrives():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_slot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_slot import (
         create_effect_slot,
     )
 
@@ -42,7 +42,7 @@ async def test_effect_slot_reports_loading_until_host_arrives():
 
 
 async def test_effect_slot_draws_once_host_arrives_and_requests_frame():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_slot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_slot import (
         create_effect_slot,
     )
 
@@ -59,7 +59,7 @@ async def test_effect_slot_draws_once_host_arrives_and_requests_frame():
 
 
 async def test_effect_slot_reports_load_failure_on_frame():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_slot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_slot import (
         create_effect_slot,
     )
 
@@ -79,7 +79,7 @@ async def test_effect_slot_reports_load_failure_on_frame():
 
 
 async def test_effect_slot_releases_late_host_after_dispose_without_change():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_slot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_slot import (
         create_effect_slot,
     )
 
@@ -95,7 +95,7 @@ async def test_effect_slot_releases_late_host_after_dispose_without_change():
 
 
 async def test_effect_slot_disposes_loaded_host():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effect_slot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effect_slot import (
         create_effect_slot,
     )
 

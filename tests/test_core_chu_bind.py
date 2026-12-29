@@ -9,6 +9,7 @@ import pytest
 
 def _score(*body: str, header: tuple[str, ...] = ()):
     from nonebot_plugin_awmc_helper.core.games.chunithm.enums import ChuDifficulty
+
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
         parse_lxchu,
         parse_lxchu_score,
@@ -230,11 +231,12 @@ def test_crush_waits_for_last_joint_time_before_removal():
 
 
 def test_barline_ticks_follow_beat_changes_and_duplicate_last_wins():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
-        chart_last_tick,
-    )
     from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.lxchu_events import (  # noqa: E501
         barline_ticks,
+    )
+
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview import (
+        chart_last_tick,
     )
 
     score = _score(
@@ -253,13 +255,14 @@ def test_barline_ticks_follow_beat_changes_and_duplicate_last_wins():
 def test_bind_score_unknown_types_are_counted_and_note_widths_match_parser():
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_chart import (  # noqa: E501
+    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s.score.common import (  # noqa: E501
+        real_width,
+    )
+
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_chart import (
         NOTE_WIDTHS,
         play_note_objects,
         unsupported_note_type_counts,
-    )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.c2s.score.common import (  # noqa: E501
-        real_width,
     )
 
     assert unsupported_note_type_counts(

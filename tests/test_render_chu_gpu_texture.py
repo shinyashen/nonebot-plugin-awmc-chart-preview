@@ -40,11 +40,11 @@ def _ktx2(
 
 
 def test_parse_ktx2_reads_levels_and_rejects_invalid_shapes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Ktx2FormatError,
         parse_ktx2,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_texture_upload import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_texture_upload import (
         VK_FORMAT_BC3_UNORM,
         VK_FORMAT_BC1_RGBA_UNORM,
     )
@@ -165,10 +165,10 @@ ASTC = {
 
 
 def test_upload_ktx2_compressed_bc_and_rgba_paths():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         TextureChoice,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_texture_upload import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_texture_upload import (
         RGBA8,
         TEXTURE_2D,
         VK_FORMAT_BC2_UNORM,
@@ -211,10 +211,10 @@ def test_upload_ktx2_compressed_bc_and_rgba_paths():
 
 
 def test_upload_ktx2_drops_top_mip_and_uploads_all_cube_faces():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         TextureChoice,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_texture_upload import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_texture_upload import (
         TEXTURE_CUBE_MAP,
         VK_FORMAT_R8G8B8A8_UNORM,
         TEXTURE_CUBE_MAP_POSITIVE_X,
@@ -258,10 +258,10 @@ def test_upload_ktx2_drops_top_mip_and_uploads_all_cube_faces():
 
 
 def test_upload_ktx2_validates_before_allocation_and_missing_extensions():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.texture_format import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.texture_format import (
         TextureChoice,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_texture_upload import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_texture_upload import (
         VK_FORMAT_R8G8B8A8_UNORM,
         VK_FORMAT_ASTC_4x4_UNORM,
         upload_ktx2,

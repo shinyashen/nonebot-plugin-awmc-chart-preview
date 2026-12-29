@@ -11,7 +11,7 @@ ROOT = Path(__file__).parents[1]
 
 
 def test_hud_number_layout_preserves_digit_width_and_spacing():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _layout_hud_digits,
     )
 
@@ -40,7 +40,7 @@ def test_hud_number_layout_preserves_digit_width_and_spacing():
 
 
 def test_hud_gauge_projection_matches_normal_play_rules():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _resolve_hud_gauge,
     )
 
@@ -63,7 +63,7 @@ def test_hud_luminance_alpha_uses_red_and_alpha_channels():
     """RG8 luminance-alpha 在 CPU 路径按 shader ``rrrg`` 展开。"""
     import numpy as np
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         HudOverlay,
         _sample_texture,
     )
@@ -104,7 +104,7 @@ def test_hud_luminance_alpha_uses_red_and_alpha_channels():
 
 
 def test_hud_material_decodes_min_and_mag_filters_independently():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         HudOverlay,
     )
 
@@ -162,7 +162,7 @@ def test_hud_sampler_selects_min_and_mag_filters_from_footprint(
 ):
     import numpy as np
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _HudTexture,
         _sample_texture,
     )
@@ -197,7 +197,7 @@ def test_hud_file_texture_uses_prefetched_bytes():
     import numpy as np
     from PIL import Image
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _load_texture_image,
     )
 
@@ -232,7 +232,7 @@ def test_hud_triangle_uses_four_sample_multisample_coverage(blend):
     import numpy as np
     from PIL import Image
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _Material,
         _draw_hud_triangle,
     )
@@ -275,7 +275,7 @@ def test_hud_quad_union_coverage_has_no_diagonal_seam():
     import numpy as np
     from PIL import Image
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         _Material,
         _draw_hud_quad,
     )
@@ -323,7 +323,7 @@ def test_hud_premultiplied_composite_preserves_additive_rgb():
     import numpy as np
     from PIL import Image
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud import (
         composite_hud_over,
     )
 
@@ -338,7 +338,7 @@ def test_hud_premultiplied_composite_preserves_additive_rgb():
 def test_production_renderer_uses_gl_hud_draw_and_composite():
     from types import SimpleNamespace
 
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
 

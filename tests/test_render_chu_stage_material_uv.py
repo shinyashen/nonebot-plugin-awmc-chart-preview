@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 材质 UV 绑定与参数单元测试。"""
 
 from __future__ import annotations
@@ -15,7 +14,7 @@ def _track(
     texture: str = "image",
     values: tuple[float, float, float, float] = (0, 0, 1, 1),
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvTrack,
     )
 
@@ -33,10 +32,10 @@ def _shape(name: str, textures: list[tuple[str, str]]) -> SimpleNamespace:
 
 
 def test_material_uv_routes_tracks_offsets_and_rejects_invalid_bindings():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimation,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_material_uv import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_material_uv import (
         StageUvDraw,
         StageUvBinding,
         StageMaterialUvState,

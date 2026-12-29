@@ -10,7 +10,7 @@ SNAPSHOTS = Path(__file__).parent / "data" / "snapshots" / "simai"
 
 @pytest.fixture
 def ca():
-    from nonebot_plugin_awmc_helper.core.render import chart_audio as mod
+    from nonebot_plugin_awmc_chart_preview.maimai import audio as mod
 
     return mod
 

@@ -207,7 +207,7 @@ def _u32_view(output: np.ndarray) -> list[int]:
 
 
 def test_uv_reads_tracks_samples_cubic_and_owns_decoded_values():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         sample_uv_track,
         read_uv_animation,
     )
@@ -243,7 +243,7 @@ def test_uv_reads_tracks_samples_cubic_and_owns_decoded_values():
     ["UV1", "Specular", "Normal", "Incandescence"],
 )
 def test_uv_shared_channels_only_accepted_in_stage_layout(channel):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -260,7 +260,7 @@ def test_uv_shared_channels_only_accepted_in_stage_layout(channel):
 
 
 def test_uv_cubic_bits_match_keys_and_segment_sides():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         sample_uv_track,
         read_uv_animation,
     )
@@ -302,7 +302,7 @@ def test_uv_cubic_bits_match_keys_and_segment_sides():
     [-0.000001, 8.00000001, math.nan, math.inf, -math.inf],
 )
 def test_uv_rejects_out_of_range_frame(frame):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         sample_uv_track,
         read_uv_animation,
@@ -317,7 +317,7 @@ def test_uv_rejects_out_of_range_frame(frame):
 
 @pytest.mark.parametrize("value", [0xFF, 0x80])
 def test_uv_rejects_non_utf8_magic(value):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -401,7 +401,7 @@ def test_uv_rejects_non_utf8_magic(value):
     ],
 )
 def test_uv_rejects_malformed_resources(name, mutate):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -415,7 +415,7 @@ def test_uv_rejects_malformed_resources(name, mutate):
 
 @pytest.mark.parametrize("frame_count", [0, 65537])
 def test_uv_rejects_invalid_metadata_frame_count(frame_count):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -425,7 +425,7 @@ def test_uv_rejects_invalid_metadata_frame_count(frame_count):
 
 
 def test_uv_rejects_track_disagreement_and_truncation():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -439,7 +439,7 @@ def test_uv_rejects_track_disagreement_and_truncation():
 
 
 def test_uv_decoded_tracks_are_recursively_immutable():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvKey,
         read_uv_animation,
     )
@@ -453,7 +453,7 @@ def test_uv_decoded_tracks_are_recursively_immutable():
 
 
 def test_uv_final_mode_zero_only_in_bounded_shared_stage_layout():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         sample_uv_track,
         read_uv_animation,
@@ -495,7 +495,7 @@ def _compact_fixture(**overrides):
 
 
 def test_uv_compact_keys_and_per_frame_samples():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         read_uv_animation,
     )
 
@@ -516,7 +516,7 @@ def test_uv_compact_keys_and_per_frame_samples():
 
 @pytest.mark.parametrize("mode", [1, 3])
 def test_uv_rejects_invalid_compact_key_modes(mode):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -528,7 +528,7 @@ def test_uv_rejects_invalid_compact_key_modes(mode):
 
 
 def test_uv_rejects_compact_shape_curve_and_pool_errors():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         read_uv_animation,
     )
@@ -550,7 +550,7 @@ def test_uv_rejects_compact_shape_curve_and_pool_errors():
 
 
 def test_uv_compact_final_mode_zero_only_in_shared_layout():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.uv_animation import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.uv_animation import (
         UvAnimationError,
         sample_uv_track,
         read_uv_animation,

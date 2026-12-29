@@ -1,4 +1,3 @@
-# ruff: noqa: E501
 """Stage 回放 provider 到主 renderer ``StageFrameProvider`` 的集成合同测试。"""
 
 from __future__ import annotations
@@ -43,7 +42,7 @@ def _scene(draw_index: int, target_scene: str, node_types: tuple[int, ...]):
 
 
 def _pack() -> Any:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_pack import (
         StagePack,
     )
 
@@ -99,22 +98,22 @@ class _Compiler:
 def test_stage_gpu_provider_collects_all_render_semantics_before_compiling(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuDraw,
         StageGpuFrame,
         StageMirrorPass,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_device_state import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_device_state import (
         compile_device_state,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         StageWind,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageFrameResult,
         StageGpuFrameProvider,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageRimCameraPlan,
         StageShadowCameraPlan,
         StageReflectionCameraPlan,
@@ -122,7 +121,7 @@ def test_stage_gpu_provider_collects_all_render_semantics_before_compiling(
     )
 
     module = __import__(
-        "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider",
+        "nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider",
         fromlist=["*"],
     )
     field = _scene(
@@ -362,21 +361,21 @@ def test_stage_gpu_provider_collects_all_render_semantics_before_compiling(
 def test_stage_gpu_provider_hidden_background_and_invalid_compiler_result(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuFrame,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         StageWind,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageGpuFrameProvider,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StagePresentationCameraPlan,
     )
 
     module = __import__(
-        "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider",
+        "nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider",
         fromlist=["*"],
     )
     field = _scene(0, "MainScene", ())
@@ -459,7 +458,7 @@ def test_stage_gpu_provider_hidden_background_and_invalid_compiler_result(
 
 
 def test_stage_gpu_provider_attaches_after_upload_and_owns_compiler_dispose():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageGpuFrameProvider,
     )
 
@@ -541,22 +540,22 @@ def test_stage_gpu_provider_attaches_after_upload_and_owns_compiler_dispose():
 def test_stage_gpu_provider_retains_disabled_effect_keys_and_resets_histories(
     monkeypatch,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu import (
         StageGpuFrame,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_nodes_basic import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_nodes_basic import (
         StageWind,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider import (
         StageGpuFrameProvider,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_presentation import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.stage_presentation import (
         StageReflectionCameraPlan,
         StagePresentationCameraPlan,
     )
 
     module = __import__(
-        "nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.stage_gpu_provider",
+        "nonebot_plugin_awmc_chart_preview.chunithm.render.stage_gpu_provider",
         fromlist=["*"],
     )
     field = _scene(0, "MainScene", ())

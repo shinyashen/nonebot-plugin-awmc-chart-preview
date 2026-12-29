@@ -29,7 +29,7 @@ def _number_profile(**overrides):
 
 
 def test_hud_digit_run_grouping_padding_and_speed_follow_upstream_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_values import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_values import (
         layout_hud_speed,
         layout_hud_digits,
         create_hud_digit_run,
@@ -87,11 +87,11 @@ def test_hud_digit_run_grouping_padding_and_speed_follow_upstream_order():
 
 
 def test_hud_scene_read_unpacks_primitive_columns_fonts_and_capacity():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HUD_SCENE_ENTRY,
         read_hud_scene,
         primitive_columns,
@@ -167,7 +167,7 @@ def test_hud_scene_read_unpacks_primitive_columns_fonts_and_capacity():
 
 
 def test_hud_scene_prepare_chart_uses_js_choices_and_reports_missing():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudChart,
         HudScene,
         prepare_hud_chart,
@@ -238,7 +238,7 @@ def test_hud_scene_prepare_chart_uses_js_choices_and_reports_missing():
 
 
 def test_hud_scene_assemble_covers_fixed_zero_choice_gauge_number_and_y_down():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudScene,
         HudValues,
         HudGeometry,
@@ -367,7 +367,7 @@ def test_hud_scene_assemble_covers_fixed_zero_choice_gauge_number_and_y_down():
 
 
 def test_hud_scene_text_assembly_uses_prepared_glyph_and_fallback_colors():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudScene,
         HudValues,
         HudGeometry,
@@ -375,7 +375,7 @@ def test_hud_scene_text_assembly_uses_prepared_glyph_and_fallback_colors():
         HudPreparedText,
         assemble_hud,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_text_layout import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_text_layout import (
         HudFont,
         HudTextGlyph,
     )
@@ -499,7 +499,7 @@ def test_hud_scene_text_assembly_uses_prepared_glyph_and_fallback_colors():
 
 
 def test_hud_scene_typed_contracts_drive_prepare_geometry_and_assembly():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudView,
         HudChart,
         HudScene,
@@ -567,7 +567,7 @@ def test_hud_scene_typed_contracts_drive_prepare_geometry_and_assembly():
     state = prepare_hud_chart(scene, chart)
     assert state.choices["difficulty"] == "MASTER"
     geometry = create_hud_geometry(scene)
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudValues,
     )
 

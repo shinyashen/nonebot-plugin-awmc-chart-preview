@@ -107,7 +107,7 @@ class DepthFake:
 
 
 def test_structural_depth_snapshot_resizes_blits_restores_and_disposes():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_depth_snapshot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_depth_snapshot import (
         create_depth_snapshot,
     )
 
@@ -257,7 +257,7 @@ class ColorFake:
 
 
 def test_structural_color_snapshot_selects_float_format_blits_and_reuses():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gpu_color_snapshot import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gpu_color_snapshot import (
         create_color_snapshot,
     )
 

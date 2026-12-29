@@ -17,16 +17,16 @@ def _png(size=(2, 2), color=(12, 34, 56, 78)) -> bytes:
 
 
 async def test_load_hud_texture_images_handles_packed_encoded_file_and_jacket():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudTexture,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_renderer import (
         HudTextureImage,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_textures import (
         load_hud_texture_images,
     )
 
@@ -88,13 +88,13 @@ async def test_load_hud_texture_images_handles_packed_encoded_file_and_jacket():
 
 
 async def test_load_hud_texture_images_closes_siblings_on_decode_failure():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_scene import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_scene import (
         HudTexture,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_textures import (
         load_hud_texture_images,
     )
 
@@ -152,11 +152,11 @@ async def test_load_hud_texture_images_closes_siblings_on_decode_failure():
 
 
 async def test_load_hud_texture_images_rejects_preexisting_abort():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_loader import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_loader import (
         CancellationSignal,
         HudLoadAbortedError,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.hud_textures import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.hud_textures import (
         load_hud_texture_images,
     )
 

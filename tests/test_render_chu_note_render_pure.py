@@ -9,7 +9,7 @@ import pytest
 
 
 def _at(layer, priority, depth):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_groups import (
         sort_key,
     )
 
@@ -20,7 +20,7 @@ def _at(layer, priority, depth):
 
 
 def test_draw_groups_sort_key_ranges_and_bit_fields():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_groups import (
         layer_of,
         sort_key,
         priority_of,
@@ -43,7 +43,7 @@ def test_draw_groups_sort_key_ranges_and_bit_fields():
 
 
 def test_draw_groups_modes_group_runs_and_reusable_order():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_groups import (
         layer_of,
         sort_key,
         priority_of,
@@ -125,7 +125,7 @@ def test_draw_groups_modes_group_runs_and_reusable_order():
 
 
 def test_draw_groups_order_instances_matches_materialised_groups():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.draw_groups import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.draw_groups import (
         build_groups,
         order_instances,
         create_group_order,
@@ -216,7 +216,7 @@ def test_draw_groups_order_instances_matches_materialised_groups():
 
 
 def test_instance_and_band_buffers_capacity_transpose_and_reset():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         INSTANCE_BYTES,
         INSTANCE_FLOATS,
         HOLD_VERTEX_BYTES,
@@ -282,14 +282,14 @@ def test_instance_and_band_buffers_capacity_transpose_and_reset():
 
 
 def test_instance_layout_stride_order_and_gl_application():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_programs import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_programs import (
         INSTANCED_FLOATS,
         INSTANCED_ATTRIBUTES,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
         INSTANCE_FLOATS,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.instance_layout import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.instance_layout import (
         apply_instance_layout,
         instance_stride_bytes,
         instance_attribute_layout,
@@ -357,7 +357,7 @@ def test_instance_layout_stride_order_and_gl_application():
 
 
 def test_instance_uv_quantization_identity_and_clamping():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.instance_uv import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.instance_uv import (
         instance_uv_bytes,
     )
 
@@ -376,7 +376,7 @@ def test_instance_uv_quantization_identity_and_clamping():
 
 
 def test_note_programs_split_comments_and_instanced_rewrite():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_programs import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_programs import (
         INSTANCED_FLOATS,
         INSTANCED_ATTRIBUTES,
         split_shader,

@@ -9,10 +9,10 @@ _CONTROLS = "tests/chunithm-controls.test.ts"
 
 
 def test_each_finger_can_strike_same_lane_while_another_holds_it():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_controls import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_controls import (
         create_controls,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         TouchPosition,
         create_touch_gestures,
     )
@@ -35,10 +35,10 @@ def test_each_finger_can_strike_same_lane_while_another_holds_it():
 
 
 def test_repeated_hold_changes_nothing():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_input import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_input import (
         ButtonHold,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_controls import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_controls import (
         create_controls,
     )
 
@@ -48,10 +48,10 @@ def test_repeated_hold_changes_nothing():
 
 
 def test_half_lane_swipe_stays_in_lane_and_reversal_starts_new_swipe():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_controls import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_controls import (
         create_controls,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         TouchPosition,
         create_touch_gestures,
     )
@@ -74,10 +74,10 @@ def test_half_lane_swipe_stays_in_lane_and_reversal_starts_new_swipe():
 
 
 def test_air_motion_repeats_without_release_and_other_finger_sustains():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_controls import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_controls import (
         create_controls,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         TouchPosition,
         create_touch_gestures,
     )
@@ -102,14 +102,14 @@ def test_air_motion_repeats_without_release_and_other_finger_sustains():
 
 
 def test_release_all_releases_every_lane_and_air_once():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.play_input import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.play_input import (
         ButtonHold,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_controls import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_controls import (
         NO_HOLD,
         create_controls,
     )
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_keyboard import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_keyboard import (
         DEFAULT_KEY_BINDINGS,
         key_hold,
     )
@@ -125,7 +125,7 @@ def test_release_all_releases_every_lane_and_air_once():
 
 
 def _camera():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_camera import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_camera import (
         NOTE_CAMERA,
         camera_view_projection,
     )
@@ -145,7 +145,7 @@ def _project(camera, x: float, z: float):
 
 
 def test_touch_on_judgment_line_holds_lane_drawn_under_it():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         GROUND_HEIGHT,
         touch_position,
     )
@@ -164,7 +164,7 @@ def test_touch_on_judgment_line_holds_lane_drawn_under_it():
 
 
 def test_touch_further_up_field_follows_perspective():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         GROUND_HEIGHT,
         touch_position,
     )
@@ -183,7 +183,7 @@ def test_touch_further_up_field_follows_perspective():
 
 
 def test_touch_beside_field_holds_outer_lane_and_outside_is_null():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         touch_position,
     )
 
@@ -199,7 +199,7 @@ def test_touch_beside_field_holds_outer_lane_and_outside_is_null():
 
 @pytest.mark.parametrize("percent", [8, 17, 45])
 def test_slider_height_moves_bottom_of_six_air_bands(percent):
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_touch_zones import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_touch_zones import (
         AIR_TOP,
         touch_position,
     )
@@ -218,7 +218,7 @@ def test_slider_height_moves_bottom_of_six_air_bands(percent):
 
 
 def test_keyboard_labels_bindings_and_clear_previous_lane():
-    from nonebot_plugin_awmc_helper.core.games.chunithm.chart_preview.page_keyboard import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.playback.page_keyboard import (
         DEFAULT_KEY_BINDINGS,
         bind_key,
         key_hold,

@@ -24,7 +24,7 @@ class _Timeline:
 
 class _Renderer:
     def __init__(self):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.render_buffers import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.render_buffers import (
             create_band_buffer,
         )
 
@@ -37,7 +37,7 @@ class _Renderer:
         self.view_projection = None
 
     def prepare(self, frame, order):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
             PreparedNoteFrame,
         )
@@ -58,7 +58,7 @@ class _Renderer:
         )
 
     def _draw_instance(self, instance):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
         )
 
@@ -66,7 +66,7 @@ class _Renderer:
         return DrawStats(draws=1, instances=1)
 
     def frame(self, frame):
-        from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (  # noqa: E501
+        from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
             DrawStats,
         )
 
@@ -118,15 +118,15 @@ def _layer(
     lifetimes=None,
     renderer=None,
 ):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Pack,
         PackEntry,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteLayerInput,
         create_note_layer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_space import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_space import (
         ScrollTable,
     )
 
@@ -321,7 +321,7 @@ def test_note_layer_result_visibility_and_air_tail_after_parent_hidden():
 
 
 def test_note_layer_object_lifetimes_override_visibility_and_never_scan(monkeypatch):
-    import nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer as module  # noqa: E501
+    import nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer as module
 
     lifetimes = SimpleNamespace(
         records=(0,),
@@ -350,7 +350,7 @@ def test_note_layer_object_lifetimes_override_visibility_and_never_scan(monkeypa
 
 
 def test_note_layer_bounded_visibility_scans_half_open_blocks(monkeypatch):
-    import nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer as module  # noqa: E501
+    import nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer as module
 
     calls = []
     real = module.compute_appear
@@ -397,9 +397,9 @@ def test_note_layer_rejects_invalid_visibility_block(size):
 
 
 def test_note_layer_ground_observed_runs_widen_visible_blocks(monkeypatch):
-    import nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.appear as appear
-    import nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer as module  # noqa: E501
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.appear import (
+    import nonebot_plugin_awmc_chart_preview.chunithm.render.appear as appear
+    import nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer as module
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.appear import (
         VisibleIntervals,
     )
 
@@ -445,8 +445,8 @@ def test_note_layer_ground_observed_runs_widen_visible_blocks(monkeypatch):
 
 
 def test_note_layer_prepare_counts_records_and_passes_camera():
-    import nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.evaluate as evaluate  # noqa: E501
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer import (
+    import nonebot_plugin_awmc_chart_preview.chunithm.render.evaluate as evaluate
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer import (
         NoteFrameOrder,
     )
 
@@ -460,7 +460,7 @@ def test_note_layer_prepare_counts_records_and_passes_camera():
 
     # evaluate.py is imported by NoteLayer as a function; monkeypatch the module
     # binding directly.
-    import nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_layer as module  # noqa: E501
+    import nonebot_plugin_awmc_chart_preview.chunithm.render.note_layer as module
 
     old = module.evaluate_instances
     module.evaluate_instances = capture
@@ -504,7 +504,7 @@ def test_note_layer_strict_resource_contracts():
 
 
 def test_note_layer_strict_recorded_motion_windows():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.baked_speed import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.baked_speed import (
         BakedSpeedMismatchError,
     )
 

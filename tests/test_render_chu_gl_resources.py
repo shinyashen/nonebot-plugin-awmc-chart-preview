@@ -57,7 +57,7 @@ class _FakeModerngl:
 
 
 def _renderer():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_renderer import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_renderer import (
         ChunithmGlRenderer,
     )
 
@@ -71,7 +71,7 @@ def _renderer():
 
 
 def _capture_gl_sampler_calls(monkeypatch) -> list[tuple[int, int, int]]:
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render import (
         gl_sampler,
     )
 
@@ -85,7 +85,7 @@ def _capture_gl_sampler_calls(monkeypatch) -> list[tuple[int, int, int]]:
 
 
 def test_ktx2_uploads_declared_mip_chain_without_generating_fake_levels():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Ktx2Image,
         Ktx2Level,
     )
@@ -123,7 +123,7 @@ def test_ktx2_uploads_declared_mip_chain_without_generating_fake_levels():
 
 
 def test_ktx2_single_level_bounds_texture_to_level_zero():
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.pack import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.pack import (
         Ktx2Image,
         Ktx2Level,
     )
@@ -182,7 +182,7 @@ def test_field_anisotropic_repeat_sampler_matches_pack_state():
 
 
 def test_field_mirrored_sampler_sets_native_open_gl_address_modes(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_sampler import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_sampler import (
         GL_CLAMP_TO_EDGE,
         GL_TEXTURE_WRAP_S,
         GL_TEXTURE_WRAP_T,
@@ -224,15 +224,15 @@ def test_field_mirrored_sampler_sets_native_open_gl_address_modes(monkeypatch):
 
 
 def test_note_and_band_sampler_accepts_double_axis_mirror(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_sampler import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_sampler import (
         GL_TEXTURE_WRAP_S,
         GL_TEXTURE_WRAP_T,
         GL_MIRRORED_REPEAT,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_material import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_material import (
         NoteSampler,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.note_gl_bindings import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.note_gl_bindings import (
         sampler_key,
     )
 
@@ -270,16 +270,16 @@ def test_note_and_band_sampler_accepts_double_axis_mirror(monkeypatch):
 
 
 def test_effect_sampler_maps_raw_mirrored_and_clamped_axes(monkeypatch):
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_gl import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_gl import (
         EffectGlRenderer,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.gl_sampler import (
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.gl_sampler import (
         GL_CLAMP_TO_EDGE,
         GL_TEXTURE_WRAP_S,
         GL_TEXTURE_WRAP_T,
         GL_MIRRORED_REPEAT,
     )
-    from nonebot_plugin_awmc_helper.core.render.chunithm_chart_video.effects_program import (  # noqa: E501
+    from nonebot_plugin_awmc_chart_preview.chunithm.render.effects_program import (
         Sampler,
     )
 
